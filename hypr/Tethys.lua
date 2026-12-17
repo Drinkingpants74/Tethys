@@ -1,5 +1,13 @@
 -- Learn how to configure Hyprland: https://wiki.hypr.land/Configuring/Start/
 
+-- Launch Quickshell
+hl.on("hyprland.start", function()
+    hl.exec_cmd("qs -p /usr/share/Tethys")
+end)
+
+
+
+
 -- Global Variables
 Blur = true
 
