@@ -1,0 +1,9 @@
+{
+  "id": "tethys.networkmanager",
+  "name": "Network Manager",
+  "version": "1.0.0",
+  "author": "DrinkingPants74",
+  "description": "Network Manager",
+  "panel_file": "NetworkWidget.qml",
+  "popup_file": "NetworkPopup.qml"
+}

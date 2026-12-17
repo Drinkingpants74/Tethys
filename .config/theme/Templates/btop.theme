@@ -1,0 +1,63 @@
+# Main background, empty for terminal default, need to be empty if you want transparent background
+theme[main_bg]=""
+
+# Main text color
+theme[main_fg]="{{ text }}"
+
+# Title color for boxes
+theme[title]="{{ cyan }}"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="{{ cyan }}"
+
+# Background color of selected item in processes box
+theme[selected_bg]="{{ magenta }}"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="{{ text }}"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="{{ magenta }}"
+
+# Misc colors for processes box including mini cpu graphs, details memory graph and details status text
+theme[proc_misc]="{{ cyan }}"
+
+# Box outline and divider line color
+theme[cpu_box]="{{ yellow }}"
+theme[mem_box]="{{ yellow }}"
+theme[net_box]="{{ yellow }}"
+theme[proc_box]="{{ yellow }}"
+theme[div_line]="{{ magenta }}"
+
+# Gradient for all meters and graphs
+theme[temp_start]="{{ cyan }}"
+theme[temp_mid]="{{ cyan }}"
+theme[temp_end]="{{ blue }}"
+
+theme[cpu_start]="{{ cyan }}"
+theme[cpu_mid]="{{ yellow }}"
+theme[cpu_end]="{{ red }}"
+
+theme[free_start]="{{ accent }}"
+theme[free_mid]="{{ yellow }}"
+theme[free_end]="{{ red }}"
+
+theme[cached_start]="{{ accent }}"
+theme[cached_mid]="{{ yellow }}"
+theme[cached_end]="{{ red }}"
+
+theme[available_start]="{{ accent }}"
+theme[available_mid]="{{ yellow }}"
+theme[available_end]="{{ red }}"
+
+theme[used_start]="{{ accent }}"
+theme[used_mid]="{{ yellow }}"
+theme[used_end]="{{ red }}"
+
+theme[download_start]="{{ accent }}"
+theme[download_mid]="{{ yellow }}"
+theme[download_end]="{{ red }}"
+
+theme[upload_start]="{{ accent }}"
+theme[upload_mid]="{{ yellow }}"
+theme[upload_end]="{{ red }}"

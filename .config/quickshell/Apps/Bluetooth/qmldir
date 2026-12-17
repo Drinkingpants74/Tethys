@@ -1,0 +1,2 @@
+module qs.Apps.Bluetooth
+singleton BluetoothManager 1.0 BluetoothManager.qml

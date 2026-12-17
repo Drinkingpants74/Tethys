@@ -1,0 +1,9 @@
+{
+  "id": "tethys.audio",
+  "name": "Audio",
+  "version": "1.0.0",
+  "author": "DrinkingPants74",
+  "description": "Audio Icon and Mixer",
+  "panel_file": "Audio.qml",
+  "popup_file": "Mixer.qml"
+}

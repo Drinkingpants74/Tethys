@@ -1,0 +1,9 @@
+{
+  "id": "tethys.workspaces",
+  "name": "Workspaces",
+  "version": "1.0.0",
+  "author": "DrinkingPants74",
+  "description": "Workspace Counter",
+  "panel_file": "Counter.qml",
+  "popup_file": "Switcher.qml"
+}

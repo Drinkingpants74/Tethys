@@ -1,0 +1,9 @@
+{
+  "id": "tethys.battery",
+  "name": "Battery",
+  "version": "1.0.0",
+  "author": "DrinkingPants74",
+  "description": "Battery and Power Widget",
+  "panel_file": "BatteryIcon.qml",
+  "popup_file": "Performance.qml"
+}

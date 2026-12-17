@@ -1,0 +1,9 @@
+{
+  "id": "tethys.applauncher",
+  "name": "App Launcher",
+  "version": "1.0.0",
+  "author": "DrinkingPants74",
+  "description": "App Launcher with Search",
+  "panel_file": null,
+  "popup_file": null
+}

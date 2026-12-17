@@ -1,0 +1,9 @@
+# QML
+.qmlls.ini
+.qmllint.ini
+
+# Testing Scripts
+start_test.sh
+
+# Python Venv
+.venv

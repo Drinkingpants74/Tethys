@@ -1,0 +1,134 @@
+import QtQuick
+import Quickshell
+import Quickshell.DBusMenu
+import Quickshell.Services.SystemTray
+import Quickshell.Widgets
+import qs.Universe
+import "Tooltip.qml" as TooltipLib
+
+Row {
+    id: root
+
+    property Item triggerItem: null
+    property var panelWindow: null
+
+    readonly property string barPosition: (Theme.config.panel?.position) ?? "bottom"
+    readonly property int iconSize: Theme.icon_size
+
+    // System tray model — reactive to D-Bus StatusNotifier items
+    readonly property var systray: SystemTray.items
+
+    signal clicked()
+    signal right_clicked()
+
+    // Container — only visible if there are tray items
+    visible: systray.length > 0
+
+    // Tooltip popup — shown on hover for a tray item
+    TooltipLib.Tooltip {
+        id: trayTooltip
+        visible: false
+    }
+
+    Repeater {
+            model: systray
+
+            Item {
+                width: iconSize
+                height: iconSize
+
+                property var trayItem: modelData
+
+                // Icon source — StatusNotifierItem icon can be:
+                //   • an icon name (resolved via theme)
+                //   • an absolute file path
+                //   • a base64-encoded image
+                //   • a file:// URI
+                property string iconSource: {
+                    const raw = trayItem.icon
+                    if (!raw) return ""
+                    if (raw.startsWith("file://")) return raw
+                    if (raw.startsWith("/")) return "file://" + raw
+                    // return "image://icon/" + raw
+                    return raw
+                }
+
+                IconImage {
+                    id: trayIcon
+                    // anchors.centerIn: parent
+                    anchors.fill: parent
+                    source: parent.iconSource
+                    asynchronous: true
+                    opacity: trayItem.status === Status.NeedsAttention ? 1.0 : 0.85
+                }
+
+                // Status indicator dot (NeedsAttention)
+                Rectangle {
+                    anchors.top: parent.top
+                    anchors.right: parent.right
+                    width: 6
+                    height: 6
+                    radius: 3
+                    color: Theme.colors.red
+                    visible: trayItem.status === Status.NeedsAttention
+
+                    NumberAnimation on opacity {
+                        running: visible
+                        to: 0.3
+                        duration: 400
+                        easing.type: Easing.InOutSine
+                        loops: Animation.Infinite
+                    }
+                }
+
+                MouseArea {
+                    id: trayIconMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+
+                    onHoveredChanged: {
+                        if (containsMouse && trayItem.title !== "") {
+                            trayTooltip.text = trayItem.tooltipTitle || trayItem.title
+                            trayTooltip.panelWindow = root.panelWindow
+                            trayTooltip.triggerItem = root.triggerItem
+                            trayTooltip.visible = true
+                        } else if (trayTooltip.visible) {
+                            trayTooltip.visible = false
+                        }
+                    }
+
+                    onClicked: {
+                        if (mouse.button === Qt.RightButton) {
+                            if (trayItem.hasMenu) {
+                                trayItem.menuHandle.menu.sendOpened()
+                            } else {
+                                trayItem.secondaryActivate()
+                            }
+                        } else {
+                            trayItem.activate()
+                        }
+                    }
+
+                    onDoubleClicked: {
+                        trayItem.secondaryActivate()
+                    }
+
+                    onPositionChanged: {
+                        if (trayItem.hasMenu && trayItem.menuHandle) {
+                            trayItem.menuHandle.menu.sendOpened()
+                        }
+                    }
+
+                    onExited: {
+                        if (trayItem.hasMenu && trayItem.menuHandle) {
+                            trayItem.menuHandle.menu.sendClosed()
+                        }
+                    }
+
+                    cursorShape: Qt.PointingHandCursor
+                }
+            }
+        }
+    // }
+}

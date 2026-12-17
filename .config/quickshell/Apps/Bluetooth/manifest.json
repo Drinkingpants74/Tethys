@@ -1,0 +1,9 @@
+{
+  "id": "tethys.bluetooth",
+  "name": "Bluetooth",
+  "version": "1.0.0",
+  "author": "DrinkingPants74",
+  "description": "Bluetooth Widget",
+  "panel_file": null,
+  "popup_file": null
+}

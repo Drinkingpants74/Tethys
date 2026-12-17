@@ -1,0 +1,19 @@
+{
+  "name": "Unity",
+  "colors": {
+    "base": "#e95420",
+    "surface": "#300a24",
+    "text": "#e0e0e0",
+    "accent": "#77216f"
+  },
+  "palette": {
+    "black": "#2e3436",
+    "red": "#c01c28",
+    "green": "#26a269",
+    "yellow": "#f6e72b",
+    "blue": "#009de0",
+    "magenta": "#77216f",
+    "cyan": "#5e5c64",
+    "white": "#eeeeec"
+  }
+}

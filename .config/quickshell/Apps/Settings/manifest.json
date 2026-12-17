@@ -1,0 +1,9 @@
+{
+  "id": "tethys.settings",
+  "name": "Settings",
+  "version": "1.0.0",
+  "author": "DrinkingPants74",
+  "description": "Settings App",
+  "panel_file": null,
+  "popup_file": "Settings.qml"
+}

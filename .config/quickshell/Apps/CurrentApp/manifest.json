@@ -1,0 +1,9 @@
+{
+  "id": "tethys.currentApp",
+  "name": "Current App",
+  "version": "1.0.0",
+  "author": "DrinkingPants74",
+  "description": "Shows Current App Name on Panel",
+  "panel_file": "Panel.qml",
+  "popup_file": null
+}

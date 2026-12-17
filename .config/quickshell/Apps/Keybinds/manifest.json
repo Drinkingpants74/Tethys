@@ -1,0 +1,9 @@
+{
+  "id": "tethys.keybinds",
+  "name": "Keybinds",
+  "version": "1.0.0",
+  "author": "DrinkingPants74",
+  "description": "Keybind Viewer",
+  "panel_file": null,
+  "popup_file": null
+}

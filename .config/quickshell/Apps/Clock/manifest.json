@@ -1,0 +1,9 @@
+{
+  "id": "tethys.clock",
+  "name": "Clock",
+  "version": "1.0.0",
+  "author": "DrinkingPants74",
+  "description": "Customizable Clock",
+  "panel_file": "Clock.qml",
+  "popup_file": "Calendar.qml"
+}

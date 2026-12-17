@@ -1,0 +1,44 @@
+{
+  "panel": {
+    "position": "top",
+    "extend": false,
+    "float": true,
+    "height": 28,
+    "width": 550,
+    "layout": {
+      "left": [
+        {
+          "id": "tethys.workspaces"
+        },
+        {
+          "id": "tethys.systemTray"
+        }
+      ],
+      "center": [
+        {
+          "id": "tethys.clock"
+        }
+      ],
+      "right": [
+        {
+          "id": "tethys.audio"
+        },
+        {
+          "id": "tethys.networkmanager"
+        },
+        {
+          "id": "tethys.battery"
+        }
+      ]
+    }
+  },
+  "settings": {
+    "theme": "unity",
+    "blur": true,
+    "transparency": 8,
+    "borderWidth": 2,
+    "cornerRadius": 16,
+    "timeFormat": "h:mm AP",
+    "iconStyle": "Rounded"
+  }
+}

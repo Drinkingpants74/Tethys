@@ -1,0 +1,9 @@
+{
+  "id": "tethys.osd",
+  "name": "OSD",
+  "version": "1.0.0",
+  "author": "DrinkingPants74",
+  "description": "On-Screen Display for Volume and Brightness",
+  "panel_file": null,
+  "popup_file": null
+}

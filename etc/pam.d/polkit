@@ -1,0 +1,15 @@
+# /etc/pam.d/polkit — Polkit authentication for PiOS
+#
+# This PAM config allows fingerprint auth (pam_fprintd) as a
+# sufficient method, falling back to system password (pam_unix).
+
+# --- Authentication ---
+auth    [success=done default=ignore]    pam_fprintd.so
+auth    sufficient                        pam_unix.so nullok
+auth    required                          pam_deny.so
+
+# --- Account ---
+account sufficient                        pam_unix.so
+
+# --- Session ---
+session sufficient                        pam_unix.so

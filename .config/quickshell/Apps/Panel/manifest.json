@@ -1,0 +1,9 @@
+{
+  "id": "tethys.panel",
+  "name": "Panel",
+  "version": "1.0.0",
+  "author": "DrinkingPants74",
+  "description": "Top Panel for Widgets",
+  "panel_file": "Panel.qml",
+  "popup_file": null
+}

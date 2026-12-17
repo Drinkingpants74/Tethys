@@ -1,0 +1,19 @@
+{
+  "name": "Forest",
+  "colors": {
+    "base": "#1b2e23",
+    "surface": "#0f1f16",
+    "text": "#c8d6c0",
+    "accent": "#50fa7b"
+  },
+  "palette": {
+    "black": "#142119",
+    "red": "#ff5555",
+    "green": "#50fa7b",
+    "yellow": "#f1fa8c",
+    "blue": "#8be9fd",
+    "magenta": "#bd93f9",
+    "cyan": "#8be9fd",
+    "white": "#b9c7a8"
+  }
+}
