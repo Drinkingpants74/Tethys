@@ -14,6 +14,7 @@ PanelWindow {
     focusable: true
     color: "transparent" // Rectangle is Base
 
+    property int activePage: 0 // 0=Theme, 1=Network, 2=Display, 3=Power
     property var display: Hyprland.monitorFor(screen)
 
     implicitWidth: display.width * 0.65
@@ -50,25 +51,12 @@ PanelWindow {
             }
         }
 
-        // Row {
-        //     id: mainWindow
-        //     anchors.top: header.bottom
-        //     anchors.left: parent.left
-        //     anchors.right: parent.right
-        //     anchors.bottom: parent.bottom
-        //     spacing: 16
 
-//         Column {
-//             id: sideBar
-//             spacing: 16
-//             anchors.top: header.bottom
-//             anchors.left: parent.left
-//             // anchors.right: parent.right
-//             anchors.bottom: parent.bottom
-//
-//             // implicitHeight:
-//             width: 175
+        // function showPage(index) {
+        //     root.activePage = index
+        // }
 
+        // Sidebar buttons
         Widgets.Button {
             id: networkButton
             anchors.top: header.bottom
@@ -77,6 +65,8 @@ PanelWindow {
             text: "Network"
             width: 150
             height: 75
+            onClicked: root.activePage = 1
+            enabled: root.activePage !== 1
         }
 
         Widgets.Button {
@@ -87,6 +77,8 @@ PanelWindow {
             text: "Display"
             width: 150
             height: 75
+            onClicked: root.activePage = 2
+            enabled: root.activePage !== 2
         }
 
         Widgets.Button {
@@ -97,6 +89,8 @@ PanelWindow {
             text: "Theme"
             width: 150
             height: 75
+            onClicked: root.activePage = 0
+            enabled: root.activePage !== 0
         }
 
         Widgets.Button {
@@ -107,6 +101,8 @@ PanelWindow {
             text: "Power"
             width: 150
             height: 75
+            onClicked: root.activePage = 3
+            enabled: root.activePage !== 3
         }
 
         Widgets.Button {
@@ -119,7 +115,7 @@ PanelWindow {
             height: 75
             onClicked: {
                 root.visible = false
-                Hyprland.dispatch('hl.dsp.exec_raw "foot --title=TETHYS_AboutWindow --hold -e fastfetch"')
+                Hyprland.dispatch('hl.dsp.exec_raw "foot --title=fastfetch_about --hold -e fastfetch"')
             }
         }
 
@@ -150,11 +146,11 @@ PanelWindow {
             }
         }
 
-        // }
-
+        // Page content area
+        // Each page is loaded into its own Loader; only the active one is in the tree.
+        // Pages anchor to the content area (the parent Rectangle) so they share geometry.
         Rectangle {
-            id: networkPanel
-            // anchors.fill: parent
+            id: contentArea
             anchors.top: header.bottom
             anchors.left: networkButton.right
             anchors.right: parent.right
@@ -164,96 +160,43 @@ PanelWindow {
             border.width: 5
             radius: Theme.config.settings.cornerRadius
 
-            Row {
-                id: themeDropdown
-                anchors.top: parent.top
-                anchors.left: parent.left
-                anchors.margins: 16
-                spacing: 12
-                Text {
-                    text: "Theme:"
-                    color: Theme.colors.text
-
-                }
-
-                Widgets.Dropdown {
-                    currentItem: Theme.config.settings.theme
-                    items: Theme.availableThemes
-                    onItemSelected: function(index) {
-                        Theme.set_theme(Theme.availableThemes[index])
-                    }
-                }
+            Loader {
+                id: themeLoader
+                anchors.fill: parent
+                active: root.activePage === 0
+                source: "Themes.qml"
+                visible: root.activePage === 0
+                // onLoaded: {
+                //     // Set all dropdown menus to float above the content area
+                //     // so z-order works at the contentArea level, not the Row level
+                //     // themeLoader.item.contentAreaZParent = contentArea
+                // }
             }
 
-            Row {
-                id: blurToggle
-                anchors.top: themeDropdown.bottom
-                anchors.left: parent.left
-                anchors.margins: 16
-                spacing: 12
-                Text {
-                    text: "Blur:"
-                    color: Theme.colors.text
-
-                }
-
-                Widgets.Button {
-                    text: Theme.config.settings.blur ? "True" : "False"
-                    onClicked: {
-                        Theme.toggle_blur(true)
-                    }
-                }
+            Loader {
+                id: networkLoader
+                anchors.fill: parent
+                active: root.activePage === 1
+                source: "Network.qml"
+                visible: root.activePage === 1
             }
 
-            Row {
-                id: transparencySlider
-                anchors.top: blurToggle.bottom
-                anchors.left: parent.left
-                anchors.margins: 16
-                spacing: 12
-                Text {
-                    id: transText
-                    text: "Transparency (" + root.get_transparency(Theme.config.settings.transparency) + ") :"
-                    color: Theme.colors.text
-
-                }
-
-                Slider {
-                    from: 0
-                    to: 15
-                    stepSize: 1
-                    value: Theme.config.settings.transparency
-                    onValueChanged: {
-                        transText.text = "Transparency (" + root.get_transparency(value) + ") :"
-                        Theme.update_transparency(value)
-                    }
-                }
+            Loader {
+                id: displayLoader
+                anchors.fill: parent
+                active: root.activePage === 2
+                source: "Display.qml"
+                visible: root.activePage === 2
             }
 
-            Row {
-                id: timeDropdown
-                anchors.top: transparencySlider.bottom
-                anchors.left: parent.left
-                anchors.margins: 16
-                spacing: 12
-                Text {
-                    text: "Clock Style:"
-                    color: Theme.colors.text
-
-                }
-
-                Widgets.Dropdown {
-                    currentItem: Theme.config.settings.timeFormat
-                    items: ["h:mm AP", "hh:mm AP", "hh:mm", "hh:mm:ss"]
-                    onItemSelected: function(index) {
-                        Theme.set_clock(items[index])
-                    }
-                }
+            Loader {
+                id: powerLoader
+                anchors.fill: parent
+                active: root.activePage === 3
+                source: "Power.qml"
+                visible: root.activePage === 3
             }
-
         }
-
-        // }
 
     }
 
@@ -282,21 +225,8 @@ PanelWindow {
         root.visible ? root.hide() : root.show()
     }
 
-    function get_transparency(value) {
-        let transparency = 1 - (value / 15.0)
-        transparency *= 100
-        return String(Math.round(transparency)) + "%"
-    }
-
     Shortcut {
         sequence: "Escape"
         onActivated: root.hide()
     }
-
-    // GlobalShortcut {
-    //     name: "ClosePopUp"
-    //     appid: "PiOS_SHELL"
-    //     description: "Closes PopUp Window/Widget"
-    //     onPressed: root.hide()
-    // }
 }

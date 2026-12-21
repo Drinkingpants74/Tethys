@@ -5,14 +5,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("qs -p /usr/share/Tethys")
 end)
 
-
-
-
 -- Global Variables
 Blur = true
-
--- set default path -- Rename to "Tethys"
-dofile((os.getenv("TETHYS_PATH") or "/usr/share/omarchy") .. "/default/hypr/bootstrap.lua")
 
 -- Blur the Panel
 hl.layer_rule({ match = { namespace = "blurPanel" }, blur = false, ignore_alpha = 0.3 })
@@ -27,7 +21,7 @@ hl.layer_rule({ match = { initial_title = "btop_about" }, blur = true, ignore_al
 -- hl.layer_rule({ match = { namespace = "tethys.osd" }, blur = true, ignore_alpha = 0.3 })
 
 -- External Files
-require("/home/steve/Projects/Tethys/.config/hypr/keybinds.lua")
+require("/home/steve/Projects/Tethys/hypr/keybinds.lua")
 
 
 -- Helper Functions

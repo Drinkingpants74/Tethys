@@ -49,7 +49,8 @@ Rectangle {
         id: selected
         text: root.currentItem
         anchors.centerIn: parent
-        color: "white"
+        color: Theme.colors.surface
+        font.weight: 600
     }
 
     // Dropdown list background
@@ -58,7 +59,7 @@ Rectangle {
         anchors.top: parent.bottom
         anchors.left: parent.left
         anchors.right: parent.right
-        height: root.listOpen ? Math.max(root.items.length * root.itemHeight, root.itemHeight) : 0
+        height: root.listOpen ? Math.min(root.items.length * root.itemHeight, 90) : 0
         topLeftRadius: 0
         topRightRadius: 0
         bottomLeftRadius: Theme.config.settings.cornerRadius
@@ -76,7 +77,7 @@ Rectangle {
         anchors.top: parent.bottom
         anchors.left: parent.left
         anchors.right: parent.right
-        height: root.listOpen ? Math.max(root.items.length * root.itemHeight, root.itemHeight) : 0
+        height: root.listOpen ? Math.min(root.items.length * root.itemHeight, 90) : 0
         model: root.items
         orientation: ListView.Vertical
         boundsBehavior: Flickable.StopAtBounds
@@ -99,9 +100,9 @@ Rectangle {
                 }
                 onHoveredChanged: {
                     if (mouse_list.containsMouse) {
-                        itemBg.color = Theme.get_color(Theme.colors.accent)
+                        itemLabel.color = Theme.colors.surface//Theme.get_color(Theme.colors.accent)
                     } else {
-                        itemBg.color = "transparent"
+                        itemLabel.color = Theme.colors.text
                     }
                 }
             }
@@ -110,13 +111,26 @@ Rectangle {
                 id: itemBg
                 anchors.fill: parent
                 color: "transparent"
+                radius: {
+                    topLeftRadius = Theme.config.settings.cornerRadius
+                    topRightRadius = Theme.config.settings.cornerRadius
+                    bottomLeftRadius = Theme.config.settings.cornerRadius
+                    bottomRightRadius = Theme.config.settings.cornerRadius
+                    // if (root.listOpen){
+                    //     bottomLeftRadius = 0
+                    //     bottomRightRadius = 0
+                    // } else {
+                    // }
+                }
             }
 
             Text {
+                id: itemLabel
                 anchors.centerIn: parent
                 text: modelData
                 color: "white"
                 font.pixelSize: 14
+                font.weight: 600
             }
 
             // Separator line between items

@@ -1,0 +1,4 @@
+module qs.Universe
+singleton Theme 1.0 Theme.qml
+ThemeLogic 1.0 ThemeLogic.js
+WidgetLoader 1.0 WidgetLoader.qml

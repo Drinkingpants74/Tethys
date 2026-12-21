@@ -1,9 +1,5 @@
 import QtQuick
-import QtQuick.Controls as Controls
-import QtQuick.Shapes
 import Quickshell
-import Quickshell.Hyprland
-import Quickshell.Wayland
 import qs.Universe
 
 Text {

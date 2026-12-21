@@ -1,0 +1,3 @@
+module qs.Apps.Notifications
+singleton NotificationManager 1.0 NotificationManager.qml
+Notifcation 1.0 Notifcation.qml

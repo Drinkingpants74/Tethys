@@ -17,13 +17,8 @@ PanelWindow {
     color: "transparent"
     exclusiveZone: 0
 
-    property var display: Hyprland.monitorFor(screen)
-
-    // anchors.bottom: true
-    // margins.bottom: 80
-
-    anchors.top: true
-    margins.top: 80
+    anchors.bottom: true
+    margins.bottom: 80
 
     implicitWidth: 400
     implicitHeight: 60

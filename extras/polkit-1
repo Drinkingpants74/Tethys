@@ -4,7 +4,7 @@
 # sufficient method, falling back to system password (pam_unix).
 
 # --- Authentication ---
-auth    [success=done default=ignore]    pam_fprintd.so
+auth    sufficient                        pam_fprintd.so
 auth    sufficient                        pam_unix.so nullok
 auth    required                          pam_deny.so
 

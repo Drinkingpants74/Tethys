@@ -1,176 +1,118 @@
+import QtQuick
+import QtQuick.Controls
+import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Wayland
-import Quickshell.Wayland._BackgroundEffect
 import Quickshell.Io
 import qs.Universe
-import QtQuick
+import qs.Apps.Polkit
 
-// ============================================================================
-// ScreenSaver — a full-screen image with a sine-wave color tint animation
-// ============================================================================
-//
-// Usage (in shell.qml):
-//
-//   import qs.Services
-//
-//   ScreenSaver {
-//       source: "file:///home/steve/Pictures/wallpaper.png"
-//       image: null  // or a pre-loaded Image/Rectangle component
-//
-//       tintMode: ScreenSaver.Mix    // Mix | Multiply | Colorize | Hue
-//       tintColor: Theme.accent
-//
-//       speed: 0.3                    // animation speed (seconds per cycle)
-//       amplitude: 0.4                // color shift intensity (0–1)
-//       brightness: 0.1               // brightness oscillation (-1 to 1)
-//
-//       onStarted: function() { console.log("Screen saver started") }
-//       onFinished: function() { console.log("Screen saver finished") }
-//   }
-// ============================================================================
-
-Item {
+WlSessionLock {
     id: root
 
-    // === Customizable Properties ===
+    Connections { target: PAMService }
 
-    /** Image source file path (e.g. "file:///path/to/wallpaper.png") */
-    property url source: ""
+    property bool sessionLocked: false
 
-    /** Tint color mixed into the image (default: theme accent) */
-    property color tintColor: Theme.colors.accent
+    // implicitWidth: display.width * 0.25
+    // implicitHeight: 128
 
-    /** How the tint color is mixed with the image */
-    /** Mix = standard blend, Multiply = darker, Colorize = hue shift, Hue = hue-only */
-    property int tintMode: ScreenSaver.Mix
+    // WlrLayershell.layer: WlrLayer.Overlay
+    // WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
-    /** Animation cycle length in seconds (default 8) */
-    property real speed: 8.0
+    WlSessionLockSurface {
+        id: lockSurface
 
-    /** How far the tint color shifts from neutral (0=no tint, 1=max tint) */
-    property real amplitude: 0.4
+        color: "transparent"
 
-    /** Brightness oscillation amount (-1 = dark, 1 = bright, 0 = no change) */
-    property real brightness: 0.1
+        Image {
+            id: backgroundImage
+            anchors.fill: parent
+            asynchronous: true
+            source: root.get_screensaver()
+            fillMode: Image.FillMode.Stretch
+            visible: true
+        }
 
-    /** Whether the screen saver is active */
-    property bool active: false
+        // Clock overlay
+        SystemClock {
+            id: clock
+            precision: SystemClock.Seconds
+        }
 
-    /** Emitted when the screen saver starts animating */
-    signal started()
+        Text {
+            anchors.top: parent.top
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.topMargin: Math.round(lockSurface.height * 0.05)
+            text: Qt.formatDateTime(clock.date, Theme.config.settings.timeFormat)
+            color: Theme.colors.base
+            font.family: Theme.textFont
+            font.weight: 600
+            font.pixelSize: parseInt(Math.round(lockSurface.height * 0.10))
+            wrapMode: Text.WrapAnywhere
+        }
 
-    /** Emitted when the screen saver stops animating */
-    signal finished()
+        // Password {}
 
-    /** Tint mode enum */
-    enum TintMode { Mix, Multiply, Colorize, Hue }
+        // Password Prompt
 
+        Rectangle {
+            id: bkg
 
-    // === Fullscreen container ===
+            visible: sessionLocked
+            color: Theme.get_color(Theme.colors.base)
+            anchors.centerIn: parent
+            width: parent.width * 0.25
+            height: 64
+            radius: Theme.config.settings.cornerRadius
+            border.width: 3
+            border.color: Theme.get_color(Theme.colors.accent)
 
-    anchors.fill: parent
-    visible: root.active
+            TextField {
+                id: passField
 
-
-    // === Background image ===
-
-    Loader {
-        id: imageLoader
-        anchors.fill: parent
-        asynchronous: true
-        source: root.source
-
-        // Default: full-screen black rectangle as fallback
-        Component {
-            id: fallbackBg
-            Rectangle {
+                focus: true
+                enabled: sessionLocked
+                visible: sessionLocked
                 anchors.fill: parent
-                color: "#111"
+                anchors.margins: 12
+                height: parent.height
+
+                placeholderText: "Enter Password..."
+                passwordCharacter: "*"
+                echoMode: TextField.Password
+                font.pixelSize: 14
+                background: Rectangle {
+                    color: Theme.colors.base.darker(2)
+                    border.width: 1
+                    border.color: Theme.colors.surface
+                    radius: 6
+                }
+                onAccepted: {
+                    enabled = false
+                    root.sendPassword(text)
+                }
             }
         }
+
     }
 
 
-    // === Sine-wave color overlay ===
-
-    Rectangle {
-        anchors.fill: parent
-        color: root.tintColor
-
-        // Animated opacity based on sine wave
-        property real phase: (timer.running ? timer.progress : 0) * (2 * Math.PI)
-        property real tintIntensity: root.amplitude * (0.5 + 0.5 * Math.sin(root.phase))
-        property real brightIntensity: root.brightness * (0.5 + 0.5 * Math.sin(root.phase + Math.PI))
-
-        opacity: root.tintMode === ScreenSaver.Mix ? root.tintIntensity :
-                 root.tintMode === ScreenSaver.Multiply ? root.tintIntensity * 0.7 :
-                 root.tintMode === ScreenSaver.Colorize ? root.tintIntensity * 0.5 :
-                 root.tintMode === ScreenSaver.Hue ? root.tintIntensity * 0.3 : 0
-
-        // Brightness overlay (white for brightening, black for darkening)
-        Rectangle {
-            anchors.fill: parent
-            color: brightIntensity > 0 ? "white" : "black"
-            opacity: Math.abs(brightIntensity) * 0.3
-            visible: Math.abs(brightIntensity) > 0.01
-        }
-
-        BackgroundEffect {
-            effect: BackgroundEffect.Colorize
-            enabled: root.tintMode === ScreenSaver.Colorize || root.tintMode === ScreenSaver.Hue
-            color: root.tintColor
-            intensity: tintIntensity
-        }
+    function set_locked() {
+        root.locked = true
     }
 
-
-    // === Animation timer ===
-
-    Timer {
-        id: timer
-        running: root.active
-        // Use elapsed time to compute phase — no repeat needed
-        interval: 50
-        triggeredOnStart: true
-
-        onTriggered: {
-            // progress goes 0→1 over `speed` seconds
-            // We use elapsed / (speed * 1000) as the normalized phase
-            running = true
-        }
+    function set_unlocked() {
+        root.locked = false
     }
 
-
-    // === Continuous sine animation via QtQuick Animation ===
-
-    NumberAnimation {
-        id: sineAnim
-        target: root
-        property: "phase"
-        from: 0
-        to: 6.28318530718  // 2π
-        duration: root.speed * 1000
-        running: root.active
-        loops: Animation.Infinite
+    function get_screensaver() {
+        return Theme.config.screensaver ?? "../../../extras/BKG.png"
     }
 
-
-    // === Phase property (drives the sine wave) ===
-
-    property real phase: 0
-
-    // Use phase directly for sine calculations
-    property real currentTint: root.amplitude * (0.5 + 0.5 * Math.sin(root.phase))
-    property real currentBright: root.brightness * (0.5 + 0.5 * Math.sin(root.phase + Math.PI))
-
-
-    // === On/Off control ===
-
-    onActiveChanged: {
-        if (root.active) {
-            root.started()
-        } else {
-            root.finished()
-        }
+    function sendPassword(text){
+        PAMService.getPassword(text)
+        // parent.passPassword(text)
     }
 
 }

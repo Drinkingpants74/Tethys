@@ -52,6 +52,19 @@ PanelWindow {
             radius: 6
         }
         onTextChanged: root.filterApps(text)
+        onAccepted: {
+            if (resultsList.count > 0 && resultsList.currentIndex >= 0) {
+                const entry = resultsModel.get(resultsList.currentIndex)
+                if (entry && entry.id && entry.exec) {
+                    root.appLaunchRequested({
+                        id: entry.id,
+                        name: entry.name,
+                        icon: entry.icon,
+                        exec: entry.exec
+                    })
+                }
+            }
+        }
     }
 
     // Filtered results
@@ -250,6 +263,24 @@ PanelWindow {
     Shortcut {
         sequence: "Escape"
         onActivated: root.hide()
+    }
+
+    Shortcut {
+        sequence: "Enter"
+        onActivated: {
+            if (resultsList.count > 0 && resultsList.currentIndex >= 0) {
+                const entry = resultsModel.get(resultsList.currentIndex)
+                if (entry && entry.id && entry.exec) {
+                    root.appLaunchRequested({
+                        id: entry.id,
+                        name: entry.name,
+                        icon: entry.icon,
+                        exec: entry.exec
+                    })
+                }
+            }
+            root.hide()
+        }
     }
 
 

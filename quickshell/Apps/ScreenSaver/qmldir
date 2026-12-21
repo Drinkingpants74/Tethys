@@ -1,2 +1,3 @@
 module qs.Apps.ScreenSaver
 ScreenSaver 1.0 ScreenSaver.qml
+singleton IdleHandler 1.0 IdleHandler.qml

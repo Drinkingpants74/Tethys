@@ -3,10 +3,10 @@
 -- bind = SUPER, Alt, A, exec: hyprctl clients -j | python3 -c "import sys, json; d = json.load(sys.stdin); print('open' if any(c['initialTitle']=='fastfetch_about' for c in d) else 'closed')"
 
 -- Testing Keybind
-hl.bind("Super + Alt + T", hl.dsp.global("TETHYS_SHELL:VolumeUp"), "Testing")
+hl.bind("Super + Alt + T", hl.dsp.global("TETHYS_SHELL:TEST"), "Testing")
 
 -- Quick Launch/Dismiss Keybinds
-hl.bind("Super + H", hl.dsp.global("TETHYS_SHELL:OpenLauncher"), "App Launcher") -- Move to Space
+hl.bind("Super + Space", hl.dsp.global("TETHYS_SHELL:OpenLauncher"), "App Launcher") -- Move to Space
 hl.bind("Super + Comma", hl.dsp.global("TETHYS_SHELL:OpenSettings"), "Settings")
 hl.bind("XF86Poweroff", hl.dsp.global("TETHYS_SHELL:OpenPower"), "Power Menu")
 hl.bind("Ctrl + Alt + T", hl.dsp.exec_raw("foot"), "Foot (Terminal)")
@@ -205,6 +205,9 @@ hl.bind("XF86AudioMute", hl.dsp.global("TETHYS_SHELL:VolumeMute"), "Mute Volume"
 -- hl.bind("XF86LogGrabInfo")
 
 
+-- ChromeOS EC laptops (Googlebooks, Chromebooks) report their lid through cros_ec_buttons.
+o.bind("switch:on:cros_ec_buttons", nil, "omarchy-system-lid-close", { locked = true })
+o.bind("switch:off:cros_ec_buttons", nil, "omarchy-system-lid-open", { locked = true })
 
 -- Gestures
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })

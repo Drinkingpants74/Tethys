@@ -100,7 +100,10 @@ Singleton {
     Connections {
         target: Hyprland
 
-        function onMonitorsChanged() {
+        function onRawEvent(event) {
+            if (!event.name.includes("mon"))
+                return
+
             // Rebuild BrightnessMonitor list to match Hyprland monitors
             const newNames = new Set()
             for (let i = 0; i < Hyprland.monitors.length; i++) {

@@ -39,6 +39,10 @@
     "borderWidth": 2,
     "cornerRadius": 16,
     "timeFormat": "h:mm AP",
-    "iconStyle": "Rounded"
-  }
+    "iconStyle": "Rounded",
+    "lockTime": 5,
+    "idleTime": 20
+  },
+"wallpaper": "/home/steve/Projects/Tethys/extras/BKG.png",
+"screensaver": "/home/steve/Projects/Tethys/extras/SS.png"
 }

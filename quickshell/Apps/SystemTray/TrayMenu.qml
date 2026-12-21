@@ -110,7 +110,6 @@ PopupWindow {
                             onClicked: {
                                 if (modelData.hasChildren) {
                                     // Submenu — open nested menu
-                                    console.log("Submenu:", modelData.text)
                                 } else {
                                     modelData.triggered()
                                 }

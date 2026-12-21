@@ -1,2 +1,5 @@
 module qs.Apps.Polkit
 PolkitDialog 1.0 PolkitDialog.qml
+singleton PolkitService 1.0 PolkitService.qml
+singleton PAMService 2.0 PAMService.qml
+Password 1.0 Password.qml

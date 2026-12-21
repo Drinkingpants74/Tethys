@@ -1,11 +1,12 @@
 pragma Singleton
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Controls
 import Qt.labs.folderlistmodel
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
-import "ThemeLogic.js" as ThemeLogic
+// import "ThemeLogic.js" as ThemeLogic
 
 Singleton {
     id: root
@@ -107,7 +108,7 @@ Singleton {
     // Panel icon size
     property int icon_size: 18
 
-    // Available Themes — auto-populated from ~/.config/quickshell/themes/*.json
+    // Available Themes — auto-populated from `quickshell/themes/*.json`
     FolderListModel {
         id: themeFolder
         folder: "file://" + Quickshell.shellDir + "/themes"

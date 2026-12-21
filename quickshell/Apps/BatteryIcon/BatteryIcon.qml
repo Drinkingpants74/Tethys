@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Services.UPower as UPower
 import qs.Universe
 
@@ -19,6 +20,16 @@ Item {
     width: height
 
     visible: true
+
+    onChargingChanged: {
+        if (batteryPercent.hasBattery) {
+            if (!batteryPercent.charging) {
+                Hyprland.dispatch('hl.dsp.exec_raw "powerprofilesctl set power-saver"')
+            } else if (UPower.PowerProfiles.profile === UPower.PowerProfile.PowerSaver) {
+                Hyprland.dispatch('hl.dsp.exec_raw "powerprofilesctl set balanced"')
+            }
+        }
+    }
 
     Text {
         id: label
