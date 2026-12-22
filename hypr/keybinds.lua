@@ -16,11 +16,7 @@ hl.bind("Super + Alt + R", hl.dsp.exec_raw("foot --title=btop_about --hold -e bt
 -- To Add:
 
 -- MacOS Keybinds
--- hl.bind("Super + S", hl.dsp.event("ESC_GRAB")) -- Save (MacOS Like)
--- hl.bind("Super + C", hl.dsp.event("ESC_GRAB")) -- Copy (MacOS Like)
--- hl.bind("Super + X", hl.dsp.event("ESC_GRAB")) -- Cut (MacOS Like)
--- hl.bind("Super + V", hl.dsp.event("ESC_GRAB")) -- Paste (MacOS Like)
-
+-- hl.bind("Super + S", hl.Keybind("Ctrl + S")) -- Fix
 -- System Keybinds
 
 -- Display Controls

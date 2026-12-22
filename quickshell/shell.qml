@@ -177,11 +177,11 @@ ShellRoot {
 
         Connections {
             target: loader_PowerMenu.item
-            function onVisibilityChanged() {
-                if (!loader_PowerMenu.item.visible && loader_PowerMenu.active) {
-                    loader_PowerMenu.active = false
-                }
-            }
+            // function onVisibilityChanged() {
+            //     if (!loader_PowerMenu.item.visible && loader_PowerMenu.active) {
+            //         loader_PowerMenu.active = false
+            //     }
+            // }
         }
     }
 
@@ -324,6 +324,16 @@ ShellRoot {
         onPressed: function() {
             is_OSD_active()
             AudioService.audio_decrease()
+        }
+    }
+
+    GlobalShortcut {
+        name: "VolumeMute"
+        appid: "TETHYS_SHELL"
+        description: "Mute volume"
+        onPressed: function() {
+            is_OSD_active()
+            AudioService.audio_muted()
         }
     }
 }

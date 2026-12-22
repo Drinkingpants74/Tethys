@@ -50,7 +50,6 @@ Singleton {
 
     function audio_muted() {
         if (!Pipewire.defaultAudioSink) return
-        Pipewire.defaultAudioSink.audio.volume = 0.0
         Pipewire.defaultAudioSink.audio.muted = true
         doUpdate()
     }

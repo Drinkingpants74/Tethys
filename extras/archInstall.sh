@@ -34,6 +34,7 @@ if [ "$installType" == "desktop" ]; then
     if [ "$desktop" == "hyperland" ]; then
         echo "Did you perhaps mean 'hyprland' you dumbass?"
         desktop="hyprland"
+    fi
     if [ "$desktop" == "cosmic" ]; then
         extraInstall="cosmic"
     elif [ "$desktop" == "kde" ]; then
@@ -52,7 +53,7 @@ if [ "$installType" == "desktop" ]; then
         extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper"
     else:
         echo "No Desktop matched: ${desktop}"
-    fi      
+    fi
 elif [ "$installType" == "server" ] || [ "$installType" == "both" ]; then
     extraInstall="${extraInstall} openssh"
 fi
@@ -99,7 +100,7 @@ read -s userPass
 if [ "$cpuBrand" == "amd" ]; then
     echo -e "\033[1;31m### WARNING: Enables AUR ###\033[0m"
     printf "Install ROCm: "
-    read 
+    read
     extraInstall="${extraInstall} rocm-gfx1152-bin"
     installType=$(echo "$installType" | tr '[:upper:]' '[:lower:]')
 fi
@@ -136,6 +137,7 @@ if [ $doEncrypt ]; then
     mount /dev/mapper/root_install /mnt
 else
     mount ${driveName}p2 /mnt
+fi
 mount --mkdir ${driveName}p1 /mnt/boot
 
 trap 'echo -e "\033[1;31m### Failed: Mount Failed ###\033[0m" >&2' ERR

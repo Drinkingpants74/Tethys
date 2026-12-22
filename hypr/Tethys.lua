@@ -1,8 +1,15 @@
 -- Learn how to configure Hyprland: https://wiki.hypr.land/Configuring/Start/
 
+hl.monitor({
+    output   = "",
+    mode     = "preferred",
+    position = "auto",
+    scale    = "auto",
+})
+
 -- Launch Quickshell
 hl.on("hyprland.start", function()
-    hl.exec_cmd("qs -p /usr/share/Tethys")
+    hl.exec_cmd("qs -p /usr/share/Tethys/quickshell")
 end)
 
 -- Global Variables
@@ -22,6 +29,8 @@ hl.layer_rule({ match = { initial_title = "btop_about" }, blur = true, ignore_al
 
 -- External Files
 require("/home/steve/Projects/Tethys/hypr/keybinds.lua")
+require("/home/steve/Projects/Tethys/hypr/clipboard.lua") -- MacOS Keybinds
+require("/home/steve/Projects/Tethys/hypr/theme.lua")
 
 
 -- Helper Functions

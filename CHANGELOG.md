@@ -1,5 +1,9 @@
 # Changelog
 
+## 12/22/26
+* Audio Controls - Fixed Mute Key | Mute only Stops sound, no longer sets Volume to `0`
+* Hyprland - Added Border Theme & Animations | Added `theme.lua` and `clipboard.lua` to imports
+
 ## 12/21/26 - Update 2
 * Network Widget - Now Supports 2+ Connections (Wired + Wireless)
 * Idle - Fixed Display turning back on immediately after turning off
