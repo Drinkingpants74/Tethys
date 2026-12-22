@@ -92,18 +92,29 @@ echo "Creating User:"
 printf "Username: "
 read userName
 
-printf "Password: "
-read -s userPass
+echo -n "Password:"
+userPass=""
+
+while IFS= read -r -s -n1 char; do
+    if [[ $char == $'\0' ]]; then
+        break
+    fi
+    if [[ $char == $'\177' ]]; then
+        if [ ${#userPass} -gt 0 ]; then
+            userPass="${userPass%?}"
+            printf "\b \b"
+        fi
+    else
+        userPass+="$char"
+        printf '*'
+    fi
+done
+
+echo ""
 
 
 # Install CUDA/ROCm
-if [ "$cpuBrand" == "amd" ]; then
-    echo -e "\033[1;31m### WARNING: Enables AUR ###\033[0m"
-    printf "Install ROCm: "
-    read
-    extraInstall="${extraInstall} rocm-gfx1152-bin"
-    installType=$(echo "$installType" | tr '[:upper:]' '[:lower:]')
-fi
+## To Fix
 
 ## Main Script
 
@@ -123,12 +134,12 @@ trap 'echo -e "\033[1;31m### Failed: fdisk Setup ###\033[0m" >&2' ERR
 if [ $doEncrypt ]; then
     echo -n "$encKey"  | cryptsetup luksFormat --type luks2 -q ${driveName}p2 --key-file -
     cryptsetup open ${driveName}p2 root_install
-    mkfs.fat -F 32 /dev/mapper/root_install
+    mkfs.fat -F 32 ${driveName}p1
+    mkfs.ext4 /dev/mapper/root_install
 else
     mkfs.fat -F 32 ${driveName}p1
+    mkfs.ext4 ${driveName}p2
 fi
-
-mkfs.ext4 ${driveName}p2
 
 trap 'echo -e "\033[1;31m### Failed: mkfs Setup ###\033[0m" >&2' ERR
 
@@ -143,7 +154,7 @@ mount --mkdir ${driveName}p1 /mnt/boot
 trap 'echo -e "\033[1;31m### Failed: Mount Failed ###\033[0m" >&2' ERR
 
 # Install Base System
-pacstrap -K /mnt base linux linux-headers linux-firmware networkmanager nano sudo git clang gcc python3 ${cpuBrand}-ucode
+pacstrap -K /mnt base linux linux-headers linux-firmware networkmanager nano sudo git clang gcc python3 ${cpuBrand}-ucode ${extraInstall}
 
 trap 'echo -e "\033[1;31m### Failed: pacstrap Install ###\033[0m" >&2' ERR
 
@@ -159,10 +170,10 @@ trap 'echo -e "\033[1;31m### Failed: Entering chroot ###\033[0m" >&2' ERR
 
 # Set Time & NTP Server
 ln -sf /usr/share/zoneinfo/America/New_York /etc/localtime
-hwclock --systohctrap 'echo -e "\033[1;31m### Failed: System ###\033[0m" >&2' ERR
+hwclock --systohc
 timedatectl set-ntp true
 
-trap 'echo -e "\033[1;31m### Failed: Time and NTP'
+trap 'echo -e "\033[1;31m### Failed: Time and NTP ###\033[0m" >&2' ERR
 
 # Generate Locale
 sed -i '/en_US.UTF-8 UTF-8/s/^#//g' /etc/locale.gen
@@ -190,9 +201,14 @@ EOF
 trap 'echo -e "\033[1;31m### Failed: Installing Bootloader ###\033[0m" >&2' ERR
 
 # Gets UUID of Root from Drive Path
-uuid=`lsblk -f | grep -i "${driveName#/dev/}p1" | grep -iEo "[^ ]*-[^ ]*"`
+uuid=`lsblk -f | grep -i "${driveName#/dev/}p2" | grep -iEo "[^ ]*-[^ ]*"`
 
 trap 'echo -e "\033[1;31m### Failed: No UUID Found ###\033[0m" >&2' ERR
+
+rootLine="options root=UUID=${uuid} rw"
+if [ $doEncrypt ]; then
+    rootLine="options rd.luks.name=${uuid}=root root=/dev/mapper/root"
+fi
 
 # Create Arch Boot Entry
 cat <<EOF | sudo tee /boot/loader/entries/arch.conf
@@ -203,7 +219,7 @@ title Arch Linux
 linux /vmlinuz-linux
 initrd /${cpuBrand}-ucode.img
 initrd /initramfs-linux.img
-options root=UUID=$uuid rw
+${rootLine}
 EOF
 
 trap 'echo -e "\033[1;31m### Failed: Adding Arch Boot Entry ###\033[0m" >&2' ERR
