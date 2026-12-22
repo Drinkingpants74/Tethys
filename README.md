@@ -45,3 +45,15 @@ cd Tethys
 exec install.sh
 ```
 3. Reboot
+
+
+## Roadmap
+### 1. *(You Are Here)* Get it Working
+- [x] Build Essential Quickshell Widgets
+- [ ] Build Hyprland Configs
+### 2. Polish UX
+- [ ] Improve Widgets
+- [ ] Finish Keybinds
+### 3. Polish UI
+- [ ] More Themes
+- [ ] Improve Glassy/Transparent look

@@ -41,8 +41,8 @@
     "timeFormat": "h:mm AP",
     "iconStyle": "Rounded",
     "lockTime": 5,
-    "idleTime": 20
+    "idleTime": 300
   },
-"wallpaper": "/home/steve/Projects/Tethys/extras/BKG.png",
-"screensaver": "/home/steve/Projects/Tethys/extras/SS.png"
+"wallpaper": "~/.config/tethys/BKG.png",
+"screensaver": "~/.config/tethys/SS.png"
 }

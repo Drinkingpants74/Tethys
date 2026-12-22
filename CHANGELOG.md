@@ -1,6 +1,10 @@
 # Changelog
 
-## 12/21/26
+## 12/21/26 - Update 2
+* Network Widget - Now Supports 2+ Connections (Wired + Wireless)
+* Idle - Fixed Display turning back on immediately after turning off
+
+## 12/21/26 - Update 1
 * App Launcher - Now supports `Enter to Open`
 * Battery - Switches to `Power Saving` when unplugged from a charger, and goes back to `Balanced` when plugged in
 * Idle - `IdleHandler` Replaced `IdleScreen` for better Idle handling and ScreenSaver summoning

@@ -1,4 +1,3 @@
-
 import QtQuick
 import QtQuick.Controls// as Controls
 import Quickshell
@@ -10,19 +9,19 @@ import qs.Widgets as Widgets
 // import "NetworkManager.qml"
 
 // NetworkPanel — Wi-Fi / wired network manager popup.
-// Shows network status, available Wi-Fi networks, lets you connect, disconnect,
-// toggle Wi‑Fi, and enter a PSK for secured networks.
+// Shows per-connection status cards for each active adapter, plus
+// a Wi‑Fi network list for scanning/connecting.
 //
-// Properties
-//   opened          – bindable open/close (default false)
-//   panelWidth      – panel width (default 360)
-//   panelHeight     – panel height (default 480)
+// Layout (when both active):
+//   [Ethernet card — Connected]
+//   [Wi‑Fi card — Connected to X]
+//   -------------------------
+//   Available Wi‑Fi Networks list
 //
-// Signals
-//   networkActivated(networkName)  – emitted on successful connect
-//   networkDisconnected()          – emitted on disconnect
-//
-// To-Do: Support Multiple Connections in Widget
+// Layout (Wi‑Fi only):
+//   [Wi‑Fi card — Connected to X]
+//   -------------------------
+//   Available Wi‑Fi Networks list
 
 PopupWindow {
     id: root
@@ -108,102 +107,86 @@ PopupWindow {
         }
         spacing: 0
 
-        // === Header: current status ===
+        // === Per-connection status cards ===
 
-        Rectangle {
-            width: parent.width
-            height: 80
-            radius: 12
-            color: Theme.colors.base
+        Repeater {
+            model: root.net.connectionStatusList
 
-            Row {
-                anchors { left: parent.left; top: parent.top; bottom: parent.top; leftMargin: 12; topMargin: 10 }
-                spacing: 10
+            delegate: Rectangle {
+                required property var modelData
+                width: parent ? parent.width : 360
+                height: 64
+                color: Theme.colors.base
+                radius: 12
 
-                // Status icon
-                Text {
-                    text: { // dynamic
-                        if (NetworkManager.wiredConnected) return "\ue8be" // Material Symbols: ethernet
-                        if (NetworkManager.activeWifiNetwork) { // Material Symbols: wifi
-                            if (NetworkManager.activeWifiNetwork == null) {
-                                return "\ue648"
+                // Separator between cards
+                Rectangle {
+                    anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+                    height: 1
+                    color: Theme.colors.text + "22"
+                    visible: index < root.net.connectionStatusList.length - 1
+                }
+
+                Row {
+                    anchors { left: parent.left; right: parent.right; top: parent.top; bottom: parent.top; leftMargin: 12; topMargin: 10; bottomMargin: 10 }
+                    spacing: 10
+
+                    // Icon
+                    Text {
+                        text: modelData.icon
+                        font.family: Theme.iconFont.name
+                        font.pixelSize: 28
+                        color: modelData.connected ? Theme.colors.green : Theme.colors.text + "66"
+                    }
+
+                    Column {
+                        spacing: 2
+
+                        Row {
+                            spacing: 8
+                            Text {
+                                text: modelData.label
+                                color: Theme.colors.text
+                                font.pixelSize: 14
+                                font.bold: true
+                                elide: Text.ElideRight
                             }
-                            if (NetworkManager.activeWifiNetwork.signalStrength <= 0.35){
-                                return "\ue4ca"
-                            } else if (NetworkManager.activeWifiNetwork.signalStrength <= 0.70){
-                                return "\ue4d9"
+                            Text {
+                                text: modelData.connected ? "Connected" : "Disconnected"
+                                color: modelData.connected ? Theme.colors.green : Theme.colors.text + "66"
+                                font.pixelSize: 11
+                                font.bold: true
                             }
-                            return "\ue63e"
                         }
-                        return "\ueb31" // Material Symbols: no wifi
-                    }
 
-                    // root.net.mainIcon
-                    font.family: Theme.iconFont.name
-                    font.pixelSize: 28
-                    color: root.net.wiredConnected ? Theme.colors.green :
-                           root.net.activeWifiNetwork ? Theme.colors.blue :
-                           root.net.wifiEnabled ? Theme.colors.text : Theme.colors.text + "66"
-                }
-
-                Column {
-                    spacing: 2
-
-                    Text {
-                        text: root.net.statusLabel
-                        color: Theme.colors.text
-                        font.pixelSize: 14
-                        font.bold: true
-                        elide: Text.ElideRight
-                        width: parent ? 200 : 0
-                    }
-
-                    Text {
-                        text: root.net.statusSubLabel
-                        color: Theme.colors.text + "AA"
-                        font.pixelSize: 11
-                        visible: text !== ""
+                        Text {
+                            text: modelData.subLabel
+                            color: Theme.colors.text + "AA"
+                            font.pixelSize: 11
+                            elide: Text.ElideRight
+                            width: parent ? 200 : 0
+                        }
                     }
                 }
-            }
 
-            // Wi‑Fi toggle (top‑right)
-            Text {
-                anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                text: root.net.wifiEnabled ? "Wi‑Fi ON" : "Wi‑Fi OFF"
-                color: Theme.colors.text
-                font.pixelSize: 11
-                font.bold: true
+                // Disconnect button (only when connected)
+                Text {
+                    anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                    text: "Disconnect"
+                    color: Theme.colors.red
+                    font.pixelSize: 11
+                    font.bold: true
+                    visible: modelData.connected
 
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: root.net.toggleWifi()
-                    cursorShape: Qt.PointingHandCursor
-                }
-            }
-
-            // Disconnect button (when connected)
-            Text {
-                anchors { right: parent.right; rightMargin: 100; verticalCenter: parent.verticalCenter }
-                text: "Disconnect"
-                color: Theme.colors.red
-                font.pixelSize: 11
-                font.bold: true
-                visible: root.net.wiredConnected || root.net.activeWifiNetwork
-
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: {
-                        if (root.net.wiredConnected) root.net.disconnectWired()
-                        else if (root.net.activeWifiNetwork) root.net.disconnectActive()
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: {
+                            modelData.disconnect()
+                            root.connectState = { status: "disconnected" }
+                        }
+                        cursorShape: Qt.PointingHandCursor
                     }
-                    cursorShape: Qt.PointingHandCursor
                 }
-            }
-
-            Component.onCompleted: {
-                // Don't round the bottom edge so it blends with the list below
-                clip = true
             }
         }
 
@@ -217,7 +200,7 @@ PopupWindow {
 
             Text {
                 anchors { left: parent.left; verticalCenter: parent.verticalCenter; leftMargin: 12 }
-                text: "Available Wi‑Fi Networks"  // wifi icon
+                text: "Available Wi‑Fi Networks"
                 font.family: Theme.textFont
                 font.pixelSize: 14
                 font.bold: true
@@ -246,7 +229,7 @@ PopupWindow {
 
         ListView {
             width: parent.width
-            height: Math.min(root.net.wifiNetworks.length * 56, root.panelHeight - 200)
+            height: Math.min(root.net.wifiNetworks.length * 56, root.panelHeight - 240)
             model: root.net.wifiNetworks
             currentIndex: -1
             clip: true
@@ -364,7 +347,6 @@ PopupWindow {
                             if (network.connected) {
                                 network.disconnect()
                                 root.connectState = { status: "disconnected" }
-                                // root.visible = false
                             } else {
                                 root.pendingNetwork = network
                                 root.connectState = root.net.activateNetwork(network)
@@ -388,8 +370,6 @@ PopupWindow {
                     visible: root.net.wifiNetworks && index < root.net.wifiNetworks.length - 1
                 }
             }
-
-            property int __signalBars: 0
         }
 
         // === Password prompt ===
@@ -418,7 +398,6 @@ PopupWindow {
 
                     TextField {
                         id: pwField
-                        // flexItem.fillWidth: true
                         width: parent ? parent.width - 80 : 280
                         height: 32
                         placeholderText: "Enter Wi‑Fi password"
@@ -546,9 +525,6 @@ PopupWindow {
                 interval: 2000
                 onTriggered: {
                     root.connectState = { status: "idle" }
-                    // if (root.connectState.status === "connected") {
-                    //     root.opened = false
-                    // }
                 }
             }
         }
@@ -560,7 +536,6 @@ PopupWindow {
         target: null
 
         function onActiveWifiNetworkChanged() {
-            // Re‑evaluate connect state when the active network changes
             if (root.connectState.status === "connecting" || root.connectState.status === "needs-password") {
                 const nw = root.net.activeWifiNetwork
                 if (nw && nw.connected) {
@@ -589,12 +564,10 @@ PopupWindow {
 
     function show() {
         visible = true
-        // opened = true
     }
 
     function hide() {
         visible = false
-        // opened = false
     }
 
     function toggle() {

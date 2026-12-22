@@ -17,7 +17,7 @@ Singleton {
     property bool sessionLocked: false
     property bool displayOff: false
 
-    property int idleTime: Theme.config.settings?.idleTime ?? 300
+    property int idleTime: Theme.config.settings?.idleTime ?? 20
 
     onSessionLockedChanged: {
         if ((screensaver.active) && (screensaver.item)) {
@@ -75,14 +75,22 @@ Singleton {
     IdleMonitor {
         id: idleCheck
         timeout: idleTime
+
+        onTimeoutChanged: {
+            enabled = false
+            enabled = true
+        }
+
         onIsIdleChanged: {
             if (isIdle) {
+                console.log("SCREENSAVER: ON")
                 screensaver.active = true
             } else {
                 if (root.displayOff) {
                     root.turnon_display()
                 }
                 if (!root.sessionLocked) {
+                    console.log("SCREENSAVER: OFF")
                     if ((screensaver.active) && (screensaver.item)) {
                         screensaver.item.set_unlocked()
                     }
@@ -113,7 +121,6 @@ Singleton {
                 Qt.callLater(function() {
                     if (screensaver.active && screensaver.item) {
                         root.sessionLocked = true
-                        displayOffTimer.start()
                         PAMService.start()
                         PAMService.startFingerprint()
                     }
@@ -122,27 +129,19 @@ Singleton {
         }
     }
 
-    // Display Off Timer
-    Timer {
-        id: displayOffTimer
-        interval: 30000 // 30 Seconds
-        repeat: false
-        onTriggered: {
-            if (screensaver.active){
-                root.turnoff_display()
-            }
-        }
-    }
-
 
     function turnoff_display() {
+        console.log("DISPLAY: OFF")
         Hyprland.dispatch('hl.dsp.dpms "off"')
+        // Hyprland.dispatch('hl.dsp.dpms {{ action == "disable" }}')
         root.displayOff = true
         PAMService.stop()
     }
 
     function turnon_display() {
+        // console.log("DISPLAY: ON")
         Hyprland.dispatch('hl.dsp.dpms "on"')
+        // Hyprland.dispatch('hl.dsp.dpms {{ action == "enable" }}')
         root.displayOff = false
         PAMService.start()
         PAMService.startFingerprint()

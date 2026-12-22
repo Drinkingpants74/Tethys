@@ -52,8 +52,6 @@ WlSessionLock {
             wrapMode: Text.WrapAnywhere
         }
 
-        // Password {}
-
         // Password Prompt
 
         Rectangle {

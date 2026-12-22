@@ -23,7 +23,7 @@ ShellRoot {
 
     FileView {
         id: configFile
-        path: Quickshell.shellDir + "/config.json"
+        path: "~/.config/tethys/config.json"
         // preload: true
         blockLoading: true
         watchChanges: true
@@ -199,6 +199,13 @@ ShellRoot {
         source: "Apps/Polkit/Password.qml"
     }
 
+    // Login Screen
+    Loader {
+        id: loader_Login
+        active: false
+        source: "Apps/Login/Login.qml"
+    }
+
     // Notifications — NotificationManager displays them automatically
     // via Repeater(activeNotifications). No Loader needed.
     Connections { target: NotificationManager }
@@ -221,7 +228,7 @@ ShellRoot {
         appid: "TETHYS_SHELL"
         description: "Used to Test"
         onPressed: {
-            loader_Pass.active = true
+            loader_Login.active = true
         }
     }
 

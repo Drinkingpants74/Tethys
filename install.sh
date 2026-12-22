@@ -32,4 +32,20 @@ if [ ! -f /usr/bin/start-tethys ]; then
     cp extras/start-tethys /usr/bin/
 fi
 
+if [ ! -d "${HOME}/.config/tethys/" ]; then
+    mkdir -p "${HOME}/.config/tethys/"
+fi
+
+if [ ! -f "${HOME}/.config/tethys/config.json" ]; then
+    cp extras/config.json "${HOME}/.config/tethys/"
+fi
+
+if [ ! -f "${HOME}/.config/tethys/BKG.png" ]; then
+    cp extras/BKG.png "${HOME}/.config/tethys/"
+fi
+
+if [ ! -f "${HOME}/.config/tethys/SS.png" ]; then
+    cp extras/SS.png "${HOME}/.config/tethys/"
+fi
+
 ## Add greetd support or place `exec start-tethys` in `.bashrc`
