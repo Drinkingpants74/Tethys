@@ -168,7 +168,6 @@ trap 'echo -e "\033[1;31m### Failed: fstab Generation ###\033[0m" >&2' ERR
 # Set Time & NTP Server
 arch-chroot -S /mnt ln -sf /usr/share/zoneinfo/America/New_York /etc/localtime
 arch-chroot -S /mnt hwclock --systohc
-arch-chroot -S /mnt timedatectl set-ntp true
 
 trap 'echo -e "\033[1;31m### Failed: Time and NTP ###\033[0m" >&2' ERR
 
@@ -230,6 +229,7 @@ fi
 # Enable systemd Services
 arch-chroot -S /mnt systemctl enable NetworkManager
 arch-chroot -S /mnt systemctl enable systemd-boot-update
+arch-chroot -S /mnt systemctl enable systemd-timesyncd # Replaces `timedatectl set-ntp true`
 if [ "$installType" == "server" ]; then
     arch-chroot -S /mnt systemctl enable sshd
 fi
