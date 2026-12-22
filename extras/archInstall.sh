@@ -159,40 +159,37 @@ pacstrap -K /mnt base linux linux-headers linux-firmware networkmanager nano sud
 trap 'echo -e "\033[1;31m### Failed: pacstrap Install ###\033[0m" >&2' ERR
 
 # Genertate fstab
-genfstab -U /mnt >> /mnt/fstab
+genfstab -U /mnt >> /mnt/etc/fstab
 
 trap 'echo -e "\033[1;31m### Failed: fstab Generation ###\033[0m" >&2' ERR
 
-# Enter chroot
-arch-chroot -S /mnt
-
-trap 'echo -e "\033[1;31m### Failed: Entering chroot ###\033[0m" >&2' ERR
+# Execute as chroot `arch-chroot -S /mnt <command>
 
 # Set Time & NTP Server
-ln -sf /usr/share/zoneinfo/America/New_York /etc/localtime
-hwclock --systohc
-timedatectl set-ntp true
+arch-chroot -S /mnt ln -sf /usr/share/zoneinfo/America/New_York /etc/localtime
+arch-chroot -S /mnt hwclock --systohc
+arch-chroot -S /mnt timedatectl set-ntp true
 
 trap 'echo -e "\033[1;31m### Failed: Time and NTP ###\033[0m" >&2' ERR
 
 # Generate Locale
-sed -i '/en_US.UTF-8 UTF-8/s/^#//g' /etc/locale.gen
-locale-gen
+arch-chroot -S /mnt sed -i '/en_US.UTF-8 UTF-8/s/^#//g' /etc/locale.gen
+arch-chroot -S /mnt locale-gen
 
 trap 'echo -e "\033[1;31m### Failed: Locale Setup ###\033[0m" >&2' ERR
 
 # Make sudo account
-useradd -m -G wheel ${userName}
-echo -n "$userPass" | passwd ${userName} -s
-echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/10-wheel
-chmod 0440 /etc/sudoers.d/10-wheel
-visudo -cf /etc/sudoers.d/10-wheel
+arch-chroot -S /mnt useradd -m -G wheel ${userName}
+arch-chroot -S /mntecho -n "$userPass" | passwd ${userName} -s
+arch-chroot -S /mnt echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/10-wheel
+arch-chroot -S /mnt chmod 0440 /etc/sudoers.d/10-wheel
+arch-chroot -S /mnt visudo -cf /etc/sudoers.d/10-wheel
 
 trap 'echo -e "\033[1;31m### Failed: sudo Setup ###\033[0m" >&2' ERR
 
 # Install bootloader
-bootctl install
-cat <<EOF | sudo tee /boot/loader/loader.conf
+arch-chroot -S /mnt bootctl install
+arch-chroot -S /mnt cat <<EOF | sudo tee /boot/loader/loader.conf
 default arch.conf
 timeout 3
 editor no
@@ -211,7 +208,7 @@ if [ $doEncrypt ]; then
 fi
 
 # Create Arch Boot Entry
-cat <<EOF | sudo tee /boot/loader/entries/arch.conf
+arch-chroot -S /mnt cat <<EOF | sudo tee /boot/loader/entries/arch.conf
 default arch.conf
 timeout 3
 editor no
@@ -226,17 +223,15 @@ trap 'echo -e "\033[1;31m### Failed: Adding Arch Boot Entry ###\033[0m" >&2' ERR
 
 # Install Tethys
 if [ "$desktop" == "tethys" ]; then
-    cd /usr/share/
-    git clone https://github.com/Drinkingpants74/Tethys
-    cd Tethys
-    exec install.sh
+    arch-chroot -S /mnt git clone https://github.com/Drinkingpants74/Tethys /usr/share/Tethys
+    arch-chroot -S /mnt exec /usr/share/Tethys/install.sh
 fi
 
 # Enable systemd Services
-systemctl enable NetworkManager
-systemctl enable systemd-boot-update
+arch-chroot -S /mnt systemctl enable NetworkManager
+arch-chroot -S /mnt systemctl enable systemd-boot-update
 if [ "$installType" == "server" ]; then
-    systemctl enable sshd
+    arch-chroot -S /mnt systemctl enable sshd
 fi
 
 echo -e "\033[1;32m### Install Complete! ###\033[0m"
