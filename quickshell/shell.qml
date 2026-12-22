@@ -23,7 +23,7 @@ ShellRoot {
 
     FileView {
         id: configFile
-        path: "~/.config/tethys/config.json"
+        path: Quickshell.env("HOME") + "/.config/tethys/config.json"
         // preload: true
         blockLoading: true
         watchChanges: true

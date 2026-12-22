@@ -4,9 +4,6 @@ The Tethys Shell is a single Quickshell instance that handles everything in the 
 
 Currently in **Alpha** status while still being built and tested.
 
-### Known Hiccups
-* `config.json` partially ignored - Certain settings aren't being set properly from the file (*Top Priority*)
-
 ## File Locations
 #### [Extras](extras/README.md) - Extra Files for managing the system
 #### [Hyprland](hypr/README.md) - Hyperland Config Files

@@ -14,11 +14,6 @@ WlSessionLock {
 
     property bool sessionLocked: false
 
-    // implicitWidth: display.width * 0.25
-    // implicitHeight: 128
-
-    // WlrLayershell.layer: WlrLayer.Overlay
-    // WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
     WlSessionLockSurface {
         id: lockSurface
