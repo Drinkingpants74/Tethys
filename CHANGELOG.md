@@ -5,6 +5,7 @@
 * Hyprland - Added Border Theme & Animations | Added `theme.lua` and `clipboard.lua` to imports
 * `archInstall.sh` - Fixed missing `fi` for if statements
 * Rename Directory - Renamed to `shell` to differentiate for when the `login` shell is added
+* `install.sh` - Split into two files; `root-install.sh` for Arch Installer, `local-install.sh` for existing systems
 
 ## 12/21/26 - Update 2
 * Network Widget - Now Supports 2+ Connections (Wired + Wireless)
