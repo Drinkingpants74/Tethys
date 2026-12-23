@@ -222,7 +222,7 @@ trap 'echo -e "\033[1;31m### Failed: Adding Arch Boot Entry ###\033[0m" >&2' ERR
 
 # Install Tethys
 if [ "$desktop" == "tethys" ]; then
-    git clone https://github.com/Drinkingpants74/Tethys /mnt/usr/share/Tethys
+    arch-chroot -S /mnt git clone https://github.com/Drinkingpants74/Tethys /usr/share/Tethys
     exec /mnt/usr/share/Tethys/extras/root-install.sh ${userName}
 fi
 
