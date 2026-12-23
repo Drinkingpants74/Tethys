@@ -10,7 +10,15 @@ import qs.Apps.Polkit
 WlSessionLock {
     id: root
 
-    Connections { target: PAMService }
+    Connections {
+        target: PAMService
+
+        function onFailed(reason) {
+            console.log("PAM LOGIN: FAIL")
+            passField.enabled = true
+            passField.text = ""
+        }
+    }
 
     property bool sessionLocked: false
 

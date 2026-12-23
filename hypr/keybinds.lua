@@ -5,6 +5,10 @@
 -- Testing Keybind
 hl.bind("Super + Alt + T", hl.dsp.global("TETHYS_SHELL:TEST"), "Testing")
 
+-- Window Controls
+hl.bind("Super + Q", hl.dsp.window.close())
+hl.bind("Super + W", hl.dsp.send_shortcut({ mods = "Ctrl", key = "W" }))
+
 -- Quick Launch/Dismiss Keybinds
 hl.bind("Super + Space", hl.dsp.global("TETHYS_SHELL:OpenLauncher"), "App Launcher") -- Move to Space
 hl.bind("Super + Comma", hl.dsp.global("TETHYS_SHELL:OpenSettings"), "Settings")
@@ -16,7 +20,7 @@ hl.bind("Super + Alt + R", hl.dsp.exec_raw("foot --title=btop_about --hold -e bt
 -- To Add:
 
 -- MacOS Keybinds
--- hl.bind("Super + S", hl.Keybind("Ctrl + S")) -- Fix
+hl.bind("Super + S", hl.dsp.send_shortcut({ mods = "Ctrl", key = "S" }))
 -- System Keybinds
 
 -- Display Controls
@@ -37,7 +41,7 @@ hl.bind("XF86AudioMute", hl.dsp.global("TETHYS_SHELL:VolumeMute"), "Mute Volume"
 -- hl.bind("XF86AudioRecord")
 
 -- Hotkeys
--- hl.bind("XF86XK_PowerDown")
+-- hl.bind("XF86PowerDown")
 -- hl.bind("XF86Standby")
 -- hl.bind("XF86HomePage")
 -- hl.bind("XF86Mail")
@@ -47,9 +51,9 @@ hl.bind("XF86AudioMute", hl.dsp.global("TETHYS_SHELL:VolumeMute"), "Mute Volume"
 -- hl.bind("XF86Memo")
 -- hl.bind("XF86ToDoList")
 -- hl.bind("XF86Calendar")
--- hl.bind("XF86Back")
+-- hl.bind("XF86Back", hl.dsp.ke)
 -- hl.bind("XF86Forward")
--- hl.bind("XF86Refresh")
+hl.bind("XF86Refresh", hl.dsp.send_shortcut({ mods = "", key = "F5" }))
 
 -- hl.bind("XF86RockerUp")
 -- hl.bind("XF86RockerDown")
@@ -87,7 +91,7 @@ hl.bind("XF86AudioMute", hl.dsp.global("TETHYS_SHELL:VolumeMute"), "Mute Volume"
 -- hl.bind("XF86Launch7")
 -- hl.bind("XF86Launch8")
 -- hl.bind("XF86Launch9")
--- hl.bind("XF86LaunchA")
+-- hl.bind("XF86LaunchA") -- Chromebook Overview - Launch Overview/Expo when Built
 -- hl.bind("XF86LaunchB")
 -- hl.bind("XF86LaunchC")
 -- hl.bind("XF86LaunchD")
@@ -148,7 +152,7 @@ hl.bind("XF86AudioMute", hl.dsp.global("TETHYS_SHELL:VolumeMute"), "Mute Volume"
 -- hl.bind("XF86WheelButton")
 -- hl.bind("XF86Word")
 -- hl.bind("XF86Xfer")
--- hl.bind("XF86ZoomIn")
+hl.bind("XF86ZoomIn", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))
 -- hl.bind("XF86ZoomOut")
 -- hl.bind("XF86Away")
 -- hl.bind("XF86Messenger")
@@ -202,8 +206,8 @@ hl.bind("XF86AudioMute", hl.dsp.global("TETHYS_SHELL:VolumeMute"), "Mute Volume"
 
 
 -- ChromeOS EC laptops (Googlebooks, Chromebooks) report their lid through cros_ec_buttons.
-o.bind("switch:on:cros_ec_buttons", nil, "omarchy-system-lid-close", { locked = true })
-o.bind("switch:off:cros_ec_buttons", nil, "omarchy-system-lid-open", { locked = true })
+hl.bind("switch:on:cros_ec_buttons", hl.dsp.global("TETHYS_SHELL:LidClose"), "Lid Close")
+hl.bind("switch:off:cros_ec_buttons", hl.dsp.global("TETHYS_SHELL:LidOpen"), "Lid Open")
 
 -- Gestures
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })

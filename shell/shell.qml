@@ -336,4 +336,22 @@ ShellRoot {
             AudioService.audio_muted()
         }
     }
+
+    GlobalShortcut {
+        name: "LidClose"
+        appid: "TETHYS_SHELL"
+        description: "Lid Closed"
+        onPressed: function() {
+            IdleHandler.lid_closed()
+        }
+    }
+
+    GlobalShortcut {
+        name: "LidOpen"
+        appid: "TETHYS_SHELL"
+        description: "Lid Closed"
+        onPressed: function() {
+            IdleHandler.lid_opened()
+        }
+    }
 }

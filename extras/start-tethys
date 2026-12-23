@@ -1,3 +1,9 @@
 #!/bin/bash
 
+## Update System before Start
+cd /usr/share/Tethys
+git pull
+
+cd
+
 start-hyprland -- --config /usr/share/Tethys/Tethys.lua

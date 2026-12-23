@@ -551,10 +551,14 @@ PopupWindow {
 
     function submitPassword() {
         if (!root.pendingNetwork) return
-        if (!root.passwordText || root.passwordText.length < 8) {
-            root.errorMsg = "Password must be at least 8 characters"
+        if (!root.passwordText) {
+            root.errorMsg = "Password cannot be blank"
             return
         }
+        // if (!root.passwordText || root.passwordText.length < 8) {
+        //     root.errorMsg = "Password must be at least 8 characters"
+        //     return
+        // }
         root.errorMsg = ""
         NetworkManager.connectWithPassword(root.pendingNetwork, root.passwordText)
         root.connectState = { status: "connecting" }

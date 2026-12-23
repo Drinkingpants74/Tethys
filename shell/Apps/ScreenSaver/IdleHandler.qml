@@ -131,21 +131,41 @@ Singleton {
 
 
     function turnoff_display() {
-        console.log("DISPLAY: OFF")
         Hyprland.dispatch('hl.dsp.dpms "off"')
-        // Hyprland.dispatch('hl.dsp.dpms {{ action == "disable" }}')
         root.displayOff = true
         PAMService.stop()
     }
 
     function turnon_display() {
-        // console.log("DISPLAY: ON")
         Hyprland.dispatch('hl.dsp.dpms "on"')
-        // Hyprland.dispatch('hl.dsp.dpms {{ action == "enable" }}')
         root.displayOff = false
         PAMService.start()
         PAMService.startFingerprint()
     }
 
+    // Lid Overrides
+    function lid_closed() {
+        console.log("DISPLAY: CLOSED")
+        idleCheck.enabled = false
+        displayIdleCheck.enabled = false
+        lockoutTimer.stop()
+
+        screensaver.active = true
+        sessionLocked = true
+        Hyprland.dispatch('hl.dsp.dpms "off"')
+        root.displayOff = true
+        PAMService.stop()
+    }
+
+    function lid_opened() {
+        console.log("DISPLAY: OPEN")
+        idleCheck.enabled = true
+        displayIdleCheck.enabled = true
+
+        Hyprland.dispatch('hl.dsp.dpms "on"')
+        root.displayOff = false
+        PAMService.start()
+        PAMService.startFingerprint()
+    }
 
 }

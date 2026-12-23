@@ -50,7 +50,7 @@ if [ "$installType" == "desktop" ]; then
     elif [ "$desktop" == "hyprland" ]; then
         extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper"
     elif [ "$desktop" == "tethys" ]; then
-        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper"
+        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon"
     else
         echo "No Desktop matched: ${desktop}"
     fi
@@ -154,7 +154,7 @@ mount --mkdir ${driveName}p1 /mnt/boot
 trap 'echo -e "\033[1;31m### Failed: Mount Failed ###\033[0m" >&2' ERR
 
 # Install Base System
-pacstrap -K /mnt base linux linux-headers linux-firmware networkmanager nano sudo git clang gcc python3 ${cpuBrand}-ucode ${extraInstall}
+pacstrap -K /mnt base linux linux-headers linux-firmware networkmanager nano sudo git clang gcc python3 bash-completion ${cpuBrand}-ucode ${extraInstall}
 
 trap 'echo -e "\033[1;31m### Failed: pacstrap Install ###\033[0m" >&2' ERR
 
@@ -204,6 +204,7 @@ trap 'echo -e "\033[1;31m### Failed: No UUID Found ###\033[0m" >&2' ERR
 rootLine="options root=UUID=${uuid} rw"
 if [ $doEncrypt ]; then
     sed -i 's/HOOKS=(base udev/HOOKS=(base udev sd-encrypt/' /mnt/etc/mkinitcpio.conf
+    arch-chroot -S /mnt mkinitcpio -P
     rootLine="options rd.luks.name=${uuid}=root root=/dev/mapper/root rw"
 fi
 
@@ -232,6 +233,8 @@ fi
 arch-chroot -S /mnt systemctl enable NetworkManager
 arch-chroot -S /mnt systemctl enable systemd-boot-update
 arch-chroot -S /mnt systemctl enable systemd-timesyncd # Replaces `timedatectl set-ntp true`
+arch-chroot -S /mnt systemctl enable upower
+arch-chroot -S /mnt systemctl enable power-profiles-daemon
 if [ "$installType" == "server" ]; then
     arch-chroot -S /mnt systemctl enable sshd
 fi
