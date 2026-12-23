@@ -180,7 +180,7 @@ trap 'echo -e "\033[1;31m### Failed: Locale Setup ###\033[0m" >&2' ERR
 # Make sudo account
 arch-chroot -S /mnt useradd -m -G wheel ${userName}
 echo -n "$userPass" | arch-chroot -S /mnt passwd ${userName} -s
-arch-chroot -S /mnt echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/10-wheel
+echo '%wheel ALL=(ALL:ALL) ALL' > /mnt/etc/sudoers.d/10-wheel
 arch-chroot -S /mnt chmod 0440 /etc/sudoers.d/10-wheel
 arch-chroot -S /mnt visudo -cf /etc/sudoers.d/10-wheel
 
@@ -188,7 +188,7 @@ trap 'echo -e "\033[1;31m### Failed: sudo Setup ###\033[0m" >&2' ERR
 
 # Install bootloader
 arch-chroot -S /mnt bootctl install
-arch-chroot -S /mnt cat <<EOF | sudo tee /boot/loader/loader.conf
+cat <<EOF | sudo tee /mnt/boot/loader/loader.conf
 default arch.conf
 timeout 3
 editor no
@@ -207,7 +207,7 @@ if [ $doEncrypt ]; then
 fi
 
 # Create Arch Boot Entry
-arch-chroot -S /mnt cat <<EOF | sudo tee /boot/loader/entries/arch.conf
+cat <<EOF | sudo tee /mnt/boot/loader/entries/arch.conf
 default arch.conf
 timeout 3
 editor no
