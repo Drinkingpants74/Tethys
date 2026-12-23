@@ -11,7 +11,7 @@ fi
 
 # PAM and Polkit files
 if [ ! -f /mnt/etc/pam.d/polkit-1 ]; then
-    cp /mnt/usr/share/Tethys/extras/polkit /mnt/etc/pam.d/
+    cp /mnt/usr/share/Tethys/extras/polkit-1 /mnt/etc/pam.d/
 fi
 
 if [ ! -f /etc/pam.d/tethys-password ]; then
@@ -35,7 +35,7 @@ if [ ! -d "/mnt/home/${1}/.config/tethys/" ]; then
 fi
 
 if [ ! -f "/mnt/home/${1}/.config/tethys/config.json" ]; then
-    cp /mnt/usr/share/Tethys/extras/config.json "${1}/.config/tethys/"
+    cp /mnt/usr/share/Tethys/extras/config.json "/mnt/home/${1}/.config/tethys/"
 fi
 
 if [ ! -f "/mnt/home/${1}/.config/tethys/BKG.png" ]; then

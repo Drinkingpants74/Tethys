@@ -203,7 +203,8 @@ trap 'echo -e "\033[1;31m### Failed: No UUID Found ###\033[0m" >&2' ERR
 
 rootLine="options root=UUID=${uuid} rw"
 if [ $doEncrypt ]; then
-    rootLine="options rd.luks.name=${uuid}=root root=/dev/mapper/root"
+    sed -i 's/HOOKS=(base udev/HOOKS=(base udev sd-encrypt/' /mnt/etc/mkinitcpio.conf
+    rootLine="options rd.luks.name=${uuid}=root root=/dev/mapper/root rw"
 fi
 
 # Create Arch Boot Entry
@@ -223,6 +224,7 @@ trap 'echo -e "\033[1;31m### Failed: Adding Arch Boot Entry ###\033[0m" >&2' ERR
 # Install Tethys
 if [ "$desktop" == "tethys" ]; then
     arch-chroot -S /mnt git clone https://github.com/Drinkingpants74/Tethys /usr/share/Tethys
+    chmod +x /mnt/usr/share/Tethys/extras/root-install.sh
     exec /mnt/usr/share/Tethys/extras/root-install.sh ${userName}
 fi
 
