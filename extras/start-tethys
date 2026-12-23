@@ -6,4 +6,4 @@ git pull
 
 cd
 
-start-hyprland -- --config /usr/share/Tethys/Tethys.lua
+start-hyprland -- --config /usr/share/Tethys/hypr/Tethys.lua
