@@ -5,22 +5,56 @@
 -- Testing Keybind
 hl.bind("Super + Alt + T", hl.dsp.global("TETHYS_SHELL:TEST"), "Testing")
 
--- Window Controls
-hl.bind("Super + Q", hl.dsp.window.close())
-hl.bind("Super + W", hl.dsp.send_shortcut({ mods = "Ctrl", key = "W" }))
-
 -- Quick Launch/Dismiss Keybinds
-hl.bind("Super + Space", hl.dsp.global("TETHYS_SHELL:OpenLauncher"), "App Launcher") -- Move to Space
 hl.bind("Super + Comma", hl.dsp.global("TETHYS_SHELL:OpenSettings"), "Settings")
-hl.bind("XF86Poweroff", hl.dsp.global("TETHYS_SHELL:OpenPower"), "Power Menu")
-hl.bind("Ctrl + Alt + T", hl.dsp.exec_raw("foot"), "Foot (Terminal)")
 hl.bind("Super + Alt + A", hl.dsp.exec_raw("foot --title=fastfetch_about --hold -e fastfetch"), "System Info")
 hl.bind("Super + Alt + R", hl.dsp.exec_raw("foot --title=btop_about --hold -e btop"), "System Monitor")
+hl.bind("Super + Ctrl + Shift + H", hl.dsp.global("TETHYS_SHELL:HidePanel"), "Hide Panel")
+
+-- Window Switching
+hl.bind("Super + Tab", hl.dsp.window.cycle_next())
+
+-- Workspace Switching
+for id = 1, 10 do
+  local key = "code:" .. tostring(id + 9)
+  hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = id }), "Switch to workspace " .. key)
+  hl.bind("SUPER + SHIFT + " .. key, function ()
+      hl.dispatch(hl.dsp.window.move({ workspace = tostring(id), follow = true, window = "address:" .. hl.get_active_window().address }))
+  end, "Move window to workspace " .. key)
+  hl.bind("SUPER + SHIFT + ALT + " .. key, function ()
+	hl.dispatch(hl.dsp.window.move({ workspace = tostring(id), follow = false, window = "address:" .. hl.get_active_window().address }))
+  end, "Move window silently to workspace " .. key)
+end
 
 -- To Add:
 
 -- MacOS Keybinds
+-- Window Controls
+hl.bind("Super + Q", hl.dsp.window.close(), "Close Window")
+hl.bind("Super + W", hl.dsp.send_shortcut({ mods = "Ctrl", key = "W" }), "Close Tab")
+
+-- App Controls
 hl.bind("Super + S", hl.dsp.send_shortcut({ mods = "Ctrl", key = "S" }))
+hl.bind("Super + T", hl.dsp.send_shortcut({ mods = "Ctrl", key = "T" }))
+hl.bind("Super + B", hl.dsp.send_shortcut({ mods = "Ctrl", key = "B" }))
+hl.bind("Super + F", hl.dsp.send_shortcut({ mods = "Ctrl", key = "F" }))
+hl.bind("Super + O", hl.dsp.send_shortcut({ mods = "Ctrl", key = "O" }))
+hl.bind("Super + Z", hl.dsp.send_shortcut({ mods = "Ctrl", key = "Z" }))
+hl.bind("Super + Shift + Z", hl.dsp.send_shortcut({ mods = "Ctrl + Shift", key = "Z" }))
+hl.bind("Super + Backspace", function()
+    -- Shift+Home: select from cursor to beginning of line
+    hl.dispatch(hl.dsp.send_key_state({ mods = "Shift", key = "Home", state = "down" }))
+    hl.timer(function()
+      hl.dispatch(hl.dsp.send_key_state({ mods = "Shift", key = "Home", state = "up" }))
+    end, { timeout = 50, type = "oneshot" })
+
+    -- Backspace: delete the selected text
+    hl.dispatch(hl.dsp.send_key_state({ mods = "", key = "Backspace", state = "down" }))
+    hl.timer(function()
+      hl.dispatch(hl.dsp.send_key_state({ mods = "", key = "Backspace", state = "up" }))
+    end, { timeout = 50, type = "oneshot" })
+end, "Delete Line")
+
 -- System Keybinds
 
 -- Display Controls
@@ -34,37 +68,58 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.global("TETHYS_SHELL:BrightnessDown"), "
 hl.bind("XF86AudioRaiseVolume", hl.dsp.global("TETHYS_SHELL:VolumeUp"), "Volume +")
 hl.bind("XF86AudioLowerVolume", hl.dsp.global("TETHYS_SHELL:VolumeDown"), "Volume -")
 hl.bind("XF86AudioMute", hl.dsp.global("TETHYS_SHELL:VolumeMute"), "Mute Volume")
+
 -- hl.bind("XF86AudioPlay")
 -- hl.bind("XF86AudioStop")
 -- hl.bind("XF86AudioPrev")
 -- hl.bind("XF86AudioNext")
 -- hl.bind("XF86AudioRecord")
 
+-- Power Controls
+hl.bind("XF86Poweroff", hl.dsp.global("TETHYS_SHELL:OpenPower"), "Power Menu")
+hl.bind("XF86PowerDown", hl.dsp.global("TETHYS_SHELL:OpenPower"), "Power Menu")
+hl.bind("XF86Standby", hl.dsp.global("TETHYS_SHELL:OpenPower"), "Power Menu")
+hl.bind("XF86WakeUp", hl.dsp.global("TETHYS_SHELL:OpenPower"), "Power Menu")
+hl.bind("XF86Hibernate", hl.dsp.global("TETHYS_SHELL:OpenPower"), "Power Menu")
+hl.bind("XF86LogOff", hl.dsp.global("TETHYS_SHELL:OpenPower"), "Power Menu")
+hl.bind("Super + Escape", hl.dsp.global("TETHYS_SHELL:OpenPower"), "Power Menu")
+
+hl.bind("XF86ScreenSaver", hl.dsp.global("TETHYS_SHELL:LidClose"), "Suspend System") -- Launch Screensaver
+hl.bind("XF86Suspend", hl.dsp.global("TETHYS_SHELL:LidClose"), "Suspend System")
+
+
+
 -- Hotkeys
--- hl.bind("XF86PowerDown")
--- hl.bind("XF86Standby")
+hl.bind("XF86ZoomIn", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))
+-- hl.bind("XF86WWW") -- Launch Web Browser
+-- hl.bind("XF86LaunchA") -- Chromebook Overview - Launch Overview/Expo when Built
+-- hl.bind("XF86Explorer") -- Launch File Explorer
+-- hl.bind("XF86Calculater")
+-- hl.bind("XF86Sleep")
+hl.bind("Ctrl + Alt + T", hl.dsp.exec_raw("foot"), "Foot (Terminal)")
+hl.bind("XF86Terminal", hl.dsp.exec_raw("foot"), "Foot (Terminal)")
+-- hl.bind("XF86Bluetooth")
+-- hl.bind("XF86WLAN")
+-- hl.bind("XF86TouchpadToggle")
+-- hl.bind("XF86TouchpadOn")
+-- hl.bind("XF86TouchpadOff")
+hl.bind("Super + Space", hl.dsp.global("TETHYS_SHELL:OpenLauncher"), "App Launcher")
+hl.bind("XF86Start", hl.dsp.global("TETHYS_SHELL:OpenLauncher"), "App Launcher") -- Launch App Launcher
+hl.bind("XF86Search", hl.dsp.global("TETHYS_SHELL:OpenLauncher"), "App Launcher") -- Launch App Launcher
+
+
+
+-- XF86 Keys (Not All Used)
 -- hl.bind("XF86HomePage")
 -- hl.bind("XF86Mail")
--- hl.bind("XF86Start")
--- hl.bind("XF86Search")
--- hl.bind("XF86Calculator")
 -- hl.bind("XF86Memo")
 -- hl.bind("XF86ToDoList")
 -- hl.bind("XF86Calendar")
--- hl.bind("XF86Back", hl.dsp.ke)
--- hl.bind("XF86Forward")
-hl.bind("XF86Refresh", hl.dsp.send_shortcut({ mods = "", key = "F5" }))
-
 -- hl.bind("XF86RockerUp")
 -- hl.bind("XF86RockerDown")
 -- hl.bind("XF86RockerEnter")
 -- hl.bind("XF86Stop")
-
--- hl.bind("XF86WakeUp")
 -- hl.bind("XF86Eject")
--- hl.bind("XF86ScreenSaver")
--- hl.bind("XF86WWW")
--- hl.bind("XF86Sleep")
 -- hl.bind("XF86Favorites")
 -- hl.bind("XF86AudioPause")
 -- hl.bind("XF86AudioMedia")
@@ -91,7 +146,6 @@ hl.bind("XF86Refresh", hl.dsp.send_shortcut({ mods = "", key = "F5" }))
 -- hl.bind("XF86Launch7")
 -- hl.bind("XF86Launch8")
 -- hl.bind("XF86Launch9")
--- hl.bind("XF86LaunchA") -- Chromebook Overview - Launch Overview/Expo when Built
 -- hl.bind("XF86LaunchB")
 -- hl.bind("XF86LaunchC")
 -- hl.bind("XF86LaunchD")
@@ -101,7 +155,6 @@ hl.bind("XF86Refresh", hl.dsp.send_shortcut({ mods = "", key = "F5" }))
 -- hl.bind("XF86ApplicationRight")
 -- hl.bind("XF86Book")
 -- hl.bind("XF86CD")
--- hl.bind("XF86Calculater")
 -- hl.bind("XF86Clear")
 -- hl.bind("XF86Close")
 -- hl.bind("XF86Copy")
@@ -110,11 +163,9 @@ hl.bind("XF86Refresh", hl.dsp.send_shortcut({ mods = "", key = "F5" }))
 -- hl.bind("XF86DOS")
 -- hl.bind("XF86Documents")
 -- hl.bind("XF86Excel")
--- hl.bind("XF86Explorer")
 -- hl.bind("XF86Game")
 -- hl.bind("XF86Go")
 -- hl.bind("XF86iTouch")
--- hl.bind("XF86LogOff")
 -- hl.bind("XF86Market")
 -- hl.bind("XF86Meeting")
 -- hl.bind("XF86MenuKB")
@@ -142,7 +193,6 @@ hl.bind("XF86Refresh", hl.dsp.send_shortcut({ mods = "", key = "F5" }))
 -- hl.bind("XF86SplitScreen")
 -- hl.bind("XF86Support")
 -- hl.bind("XF86TaskPane")
--- hl.bind("XF86Terminal")
 -- hl.bind("XF86Tools")
 -- hl.bind("XF86Travel")
 -- hl.bind("XF86UserPB")
@@ -152,7 +202,6 @@ hl.bind("XF86Refresh", hl.dsp.send_shortcut({ mods = "", key = "F5" }))
 -- hl.bind("XF86WheelButton")
 -- hl.bind("XF86Word")
 -- hl.bind("XF86Xfer")
-hl.bind("XF86ZoomIn", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))
 -- hl.bind("XF86ZoomOut")
 -- hl.bind("XF86Away")
 -- hl.bind("XF86Messenger")
@@ -161,8 +210,6 @@ hl.bind("XF86ZoomIn", hl.dsp.window.fullscreen({ action = "toggle", mode = "maxi
 -- hl.bind("XF86Pictures")
 -- hl.bind("XF86Music")
 -- hl.bind("XF86Battery")
--- hl.bind("XF86Bluetooth")
--- hl.bind("XF86WLAN")
 -- hl.bind("XF86UWB")
 -- hl.bind("XF86AudioForward")
 -- hl.bind("XF86AudioRepeat")
@@ -180,11 +227,6 @@ hl.bind("XF86ZoomIn", hl.dsp.window.fullscreen({ action = "toggle", mode = "maxi
 -- hl.bind("XF86Green")
 -- hl.bind("XF86Yellow")
 -- hl.bind("XF86Blue")
--- hl.bind("XF86Suspend")
--- hl.bind("XF86Hibernate")
--- hl.bind("XF86TouchpadToggle")
--- hl.bind("XF86TouchpadOn")
--- hl.bind("XF86TouchpadOff")
 -- hl.bind("XF86Switch_VT_1")
 -- hl.bind("XF86Switch_VT_2")
 -- hl.bind("XF86Switch_VT_3")

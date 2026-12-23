@@ -1,13 +1,9 @@
 # QML
-.qmlls.ini
-.qmllint.ini
+#.qmlls.ini
+#.qmllint.ini
 
 # Testing Scripts
 start_test.sh
 
 # Python Venv
 .venv
-
-# BKGs (Unitl New Ones are made)
-BKG.png
-SS.png

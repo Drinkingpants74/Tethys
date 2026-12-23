@@ -1,5 +1,10 @@
 # Changelog
 
+## 12/23/26
+* Keybinds - Workspace Switching, Hide Panel, MacOS Style App and System Controls
+* Idle - Added Suspend Timer to put system to sleep
+* BKG & SS - Added Background and Screensaver Images
+
 ## 12/22/26
 * Audio Controls - Fixed Mute Key | Mute only Stops sound, no longer sets Volume to `0`
 * Hyprland - Added Border Theme & Animations | Added `theme.lua` and `clipboard.lua` to imports

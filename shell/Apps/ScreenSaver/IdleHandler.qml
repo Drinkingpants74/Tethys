@@ -130,13 +130,28 @@ Singleton {
     }
 
 
+    // Session Lock Timer
+    Timer {
+        id: suspendTimer
+        interval: 60
+        repeat: false
+        onTriggered: {
+            if ((screensaver.active) && (root.displayOff)) {
+                Hyprland.dispatch('hl.dsp.exec_raw "systemctl suspend"')
+            }
+        }
+    }
+
+
     function turnoff_display() {
         Hyprland.dispatch('hl.dsp.dpms "off"')
         root.displayOff = true
         PAMService.stop()
+        suspendTimer.start()
     }
 
     function turnon_display() {
+        suspendTimer.stop()
         Hyprland.dispatch('hl.dsp.dpms "on"')
         root.displayOff = false
         PAMService.start()

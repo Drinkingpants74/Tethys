@@ -50,7 +50,7 @@ if [ "$installType" == "desktop" ]; then
     elif [ "$desktop" == "hyprland" ]; then
         extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper"
     elif [ "$desktop" == "tethys" ]; then
-        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon"
+        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon pi-coding-agent ttfx"
     else
         echo "No Desktop matched: ${desktop}"
     fi
@@ -203,7 +203,7 @@ trap 'echo -e "\033[1;31m### Failed: No UUID Found ###\033[0m" >&2' ERR
 
 rootLine="options root=UUID=${uuid} rw"
 if [ $doEncrypt ]; then
-    sed -i 's/HOOKS=(base udev/HOOKS=(base udev sd-encrypt/' /mnt/etc/mkinitcpio.conf
+    sed -i 's/HOOKS=(base /HOOKS=(base sd-encrypt/' /mnt/etc/mkinitcpio.conf
     arch-chroot -S /mnt mkinitcpio -P
     rootLine="options rd.luks.name=${uuid}=root root=/dev/mapper/root rw"
 fi
@@ -225,6 +225,8 @@ trap 'echo -e "\033[1;31m### Failed: Adding Arch Boot Entry ###\033[0m" >&2' ERR
 # Install Tethys
 if [ "$desktop" == "tethys" ]; then
     arch-chroot -S /mnt git clone https://github.com/Drinkingpants74/Tethys /usr/share/Tethys
+    arch-chroot -S /mnt chown -R ${userName}:${userName} /usr/share/Tethys
+    arch-chroot -S /mnt git config --global --add safe.directory /usr/share/Tethys
     chmod +x /mnt/usr/share/Tethys/extras/root-install.sh
     exec /mnt/usr/share/Tethys/extras/root-install.sh ${userName}
 fi

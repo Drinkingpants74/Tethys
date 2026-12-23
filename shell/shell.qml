@@ -354,4 +354,14 @@ ShellRoot {
             IdleHandler.lid_opened()
         }
     }
+
+    GlobalShortcut {
+        name: "HidePanel"
+        appid: "TETHYS_SHELL"
+        description: "Hide Panel"
+        onPressed: function() {
+            console.log("HIDING PANEL")
+            loader_panel.item.visible = !loader_panel.item.visible
+        }
+    }
 }
