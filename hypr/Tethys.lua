@@ -9,7 +9,7 @@ hl.monitor({
 
 -- Launch Quickshell
 hl.on("hyprland.start", function()
-    hl.exec_cmd("qs -p /usr/share/Tethys/quickshell")
+    hl.exec_cmd("qs -p /usr/share/Tethys/shell")
 end)
 
 -- Global Variables

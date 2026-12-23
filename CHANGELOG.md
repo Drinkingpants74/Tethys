@@ -4,6 +4,7 @@
 * Audio Controls - Fixed Mute Key | Mute only Stops sound, no longer sets Volume to `0`
 * Hyprland - Added Border Theme & Animations | Added `theme.lua` and `clipboard.lua` to imports
 * `archInstall.sh` - Fixed missing `fi` for if statements
+* Rename Directory - Renamed to `shell` to differentiate for when the `login` shell is added
 
 ## 12/21/26 - Update 2
 * Network Widget - Now Supports 2+ Connections (Wired + Wireless)

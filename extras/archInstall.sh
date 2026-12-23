@@ -179,7 +179,7 @@ trap 'echo -e "\033[1;31m### Failed: Locale Setup ###\033[0m" >&2' ERR
 
 # Make sudo account
 arch-chroot -S /mnt useradd -m -G wheel ${userName}
-arch-chroot -S /mnt echo -n "$userPass" | passwd ${userName} -s
+echo -n "$userPass" | arch-chroot -S /mnt passwd ${userName} -s
 arch-chroot -S /mnt echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/10-wheel
 arch-chroot -S /mnt chmod 0440 /etc/sudoers.d/10-wheel
 arch-chroot -S /mnt visudo -cf /etc/sudoers.d/10-wheel

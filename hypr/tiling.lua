@@ -1,3 +1,8 @@
+function ()
+
+end
+
+
 local keyboard = require("default.hypr.keyboard")
 
 o.bind("SUPER + W", "Close window", hl.dsp.window.close())
