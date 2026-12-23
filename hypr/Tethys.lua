@@ -30,14 +30,14 @@ hl.layer_rule({ match = { initial_title = "btop_about" }, blur = true, ignore_al
 -- External Files
 
 -- Real System
--- require("/usr/share/Tethys/hypr/keybinds.lua")
--- require("/usr/share/Tethys/hypr/clipboard.lua") -- MacOS Keybinds
--- require("/usr/share/Tethys/hypr/theme.lua")
+require("/usr/share/Tethys/hypr/keybinds.lua")
+require("/usr/share/Tethys/hypr/clipboard.lua") -- MacOS Keybinds
+require("/usr/share/Tethys/hypr/theme.lua")
 
 -- Test System
-require("/home/steve/Projects/Tethys/hypr/keybinds.lua")
-require("/home/steve/Projects/Tethys/hypr/clipboard.lua") -- MacOS Keybinds
-require("/home/steve/Projects/Tethys/hypr/theme.lua")
+-- require("/home/steve/Projects/Tethys/hypr/keybinds.lua")
+-- require("/home/steve/Projects/Tethys/hypr/clipboard.lua") -- MacOS Keybinds
+-- require("/home/steve/Projects/Tethys/hypr/theme.lua")
 
 -- Helper Functions
 function SetBlur(value)
