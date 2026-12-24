@@ -17,7 +17,7 @@ hl.config({
     misc = {
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
-        disable_hyperland_huiutils_check = true,
+        disable_hyprland_guiutils_check = true,
         background_color = "rgb(000000)"
     },
 

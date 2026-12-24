@@ -111,7 +111,7 @@ ShellRoot {
         anchors.fill: parent
         sourceComponent: PanelWindow {
             anchors.fill: parent
-            color: "ransparent"
+            color: "transparent"
             Image {
                 id: backgroundImage
                 anchors.fill: parent
