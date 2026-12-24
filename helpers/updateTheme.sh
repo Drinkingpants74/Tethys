@@ -6,7 +6,7 @@
 
 
 fileName=`jq -r '.settings.theme' ${HOME}/.config/tethys/config.json`
-exec /usr/share/Tethys/helpers/buildTheme.sh /usr/share/Tethys/theme/Available/${fileName}.json
+/usr/share/Tethys/helpers/buildTheme.sh /usr/share/Tethys/theme/Available/${fileName}.json
 
 if [ ! -d "${HOME}/.pi/agent/themes/" ]; then
     mkdir -p "${HOME}/.pi/agent/themes/"
