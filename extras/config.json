@@ -43,6 +43,6 @@
     "lockTime": 5,
     "idleTime": 300
   },
-"wallpaper": "~/.config/tethys/BKG.png",
-"screensaver": "~/.config/tethys/SS.png"
+"wallpaper": "/usr/share/Tethys/extras/BKG.png",
+"screensaver": "/usr/share/Tethys/extras/SS.png"
 }

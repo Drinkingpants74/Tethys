@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Controls
-import QtQml.Models
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
@@ -167,7 +166,10 @@ ShellRoot {
 
             implicitWidth: display.width
             implicitHeight: display.height
+
             color: "transparent"
+            focusable: true
+
             Image {
                 id: backgroundImage
                 anchors.fill: parent
