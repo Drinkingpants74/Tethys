@@ -15,48 +15,38 @@ Singleton {
     // Config state — defaults loaded at startup
     property var configFile: null
     property var config: {
-      "panel": {
-        "position": "top",
-        "extend": false,
-        "float": true,
-        "height": 24,
-        "width": 550,
-        "layout": {
-          "left": [
-            {
-              "id": "tethys.workspaces"
-            },
-            {
-              "id": "tethys.systemTray"
+        "panel": {
+            "position": "top",
+            "extend": false,
+            "float": true,
+            "height": 28,
+            "width": 550,
+            "layout": {
+                "left": [
+                    { "id": "tethys.workspaces" },
+                    { "id": "tethys.systemTray" }
+                ],
+                "center": [ { "id": "tethys.clock" } ],
+                "right": [
+                    { "id": "tethys.audio" },
+                    { "id": "tethys.networkmanager" },
+                    { "id": "tethys.battery" }
+                ]
             }
-          ],
-          "center": [
-            {
-              "id": "tethys.clock"
-            }
-          ],
-          "right": [
-            {
-              "id": "tethys.audio"
-            },
-            {
-              "id": "tethys.networkmanager"
-            },
-            {
-              "id": "tethys.battery"
-            }
-          ]
-        }
-      },
-      "settings": {
-        "theme": "unity",
-        "blur": true,
-        "transparency": 8,
-        "borderWidth": 2,
-        "cornerRadius": 16,
-        "timeFormat": "h:mm AP",
-        "iconStyle": "Rounded"
-      }
+        },
+        "settings": {
+            "theme": "unity",
+            "blur": true,
+            "transparency": 8,
+            "borderWidth": 2,
+            "cornerRadius": 16,
+            "timeFormat": "h:mm AP",
+            "iconStyle": "Rounded",
+            "lockTime": 5,
+            "idleTime": 300
+        },
+        "wallpaper": "~/.config/tethys/BKG.png",
+        "screensaver": "~/.config/tethys/SS.png"
     }
     property bool configReady: false
     property bool configChange: false
@@ -65,17 +55,8 @@ Singleton {
     signal themeUpdated()
     signal configUpdated()
 
-    property var theme: {}
+    property var theme: ({})
 
-    // FileView {
-    //     id: themeFile
-    //     path: Quickshell.shellDir + "/themes/" + (root.config.settings?.theme || "unity") + ".json"
-    //     blockLoading: true
-    //     watchChanges: true
-    //     onLoaded: root.onThemeLoaded(themeFile.text())
-    //     onLoadFailed: root.onThemeFailed()
-    //     onFileChanged: reload()
-    // }
 
     // Color Holder
     property Item colors: Item {
@@ -111,7 +92,7 @@ Singleton {
     // Available Themes — auto-populated from `quickshell/themes/*.json`
     FolderListModel {
         id: themeFolder
-        folder: "file://" + Quickshell.shellDir + "/themes"
+        folder: "file:///usr/share/Tethys/theme/Available"
         nameFilters: ["*.json"]
         showDotAndDotDot: false
         showDirs: false

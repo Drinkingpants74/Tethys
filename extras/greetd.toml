@@ -1,0 +1,7 @@
+[terminal]
+vt = 1
+text_mode = false
+
+[default_session]
+command = "Hyprland --config /usr/share/Tethys/hypr/Login.lua"
+user = "greeter"

@@ -4,8 +4,4 @@
 cd /usr/share/Tethys
 git pull
 
-python3 helpers/update_wallpaper.py
-
-cd
-
-start-hyprland -- --config /usr/share/Tethys/hypr/Tethys.lua
+exec /usr/share/Tethys/extras/launch-tethys

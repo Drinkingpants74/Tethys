@@ -22,13 +22,19 @@ if [ ! -f /etc/pam.d/tethys-fingerprint ]; then
     cp /mnt/usr/share/Tethys/extras/tethys-fingerprint /mnt/etc/pam.d/
 fi
 
-# Startup Script for Shell
-if [ ! -f /mnt/usr/bin/start-tethys ]; then
-    if [ ! -d /mnt/usr/bin/ ]; then
-        mkdir -p /mnt/usr/bin/
-    fi
-    cp /mnt/usr/share/Tethys/extras/start-tethys /mnt/usr/bin/
+if [ ! -d /etc/greetd/ ]; then
+    mkdir -p /mnt/etc/greetd/
 fi
+cp /mnt/usr/share/Tethys/extras/greetd.toml /mnt/etc/greetd/config.toml
+
+# Deprecated - Launch using `greetd` or `sddm` using direct file path in `/usr/share/Tethys`
+## Startup Script for Shell
+# if [ ! -f /mnt/usr/bin/start-tethys ]; then
+#     if [ ! -d /mnt/usr/bin/ ]; then
+#         mkdir -p /mnt/usr/bin/
+#     fi
+#     cp /mnt/usr/share/Tethys/extras/start-tethys /mnt/usr/bin/
+# fi
 
 if [ ! -d "/mnt/home/${1}/.config/tethys/" ]; then
     mkdir -p "/mnt/home/${1}/.config/tethys/"
@@ -45,5 +51,3 @@ fi
 if [ ! -f "/mnt/home/${1}/.config/tethys/SS.png" ]; then
     cp /mnt/usr/share/Tethys/extras/SS.png "/mnt/home/${1}/.config/tethys/"
 fi
-
-## Add greetd support or place `exec start-tethys` in `.bashrc`

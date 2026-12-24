@@ -29,14 +29,14 @@ declare cyan="$(json_val '.palette.cyan')"
 declare white="$(json_val '.palette.white')"
 
 # Get template directory (same directory as this script)
-template_dir="${0%/*}/Templates"
+template_dir="/usr/share/Tethys/theme/Templates"
 
 # Loop through every template and produce output files
 for tmpl in "$template_dir"/*; do
     [ -f "$tmpl" ] || continue
 
     filename="$(basename "$tmpl")"
-    output_file="${0%/*}/current/$filename"
+    output_file="/usr/share/Tethys/theme/current/$filename"
 
     sed \
         -e "s/{{ base }}/$base/g" \

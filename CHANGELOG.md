@@ -4,6 +4,11 @@
 * Keybinds - Workspace Switching, Hide Panel, MacOS Style App and System Controls
 * Idle - Added Suspend Timer to put system to sleep
 * BKG & SS - Added Background and Screensaver Images
+* `greetd` Login - Launches a `greetd` graphical session for login
+* Moved Files - Theme definitions moved to root folder for Login access
+* `helpers/` - Helper Scripts for setting/updating app themes outside of Quickshell
+* `start-tethys` - Now updates the session before running `launch-tethys`
+* `launch-tethys` - Updates Themes, then Launches shell using `uwsm` after `greetd`
 
 ## 12/22/26
 * Audio Controls - Fixed Mute Key | Mute only Stops sound, no longer sets Volume to `0`

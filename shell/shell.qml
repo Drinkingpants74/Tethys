@@ -41,7 +41,7 @@ ShellRoot {
 
         FileView {
             id: themeFile
-            path: Quickshell.shellDir + "/themes/" + Theme.config.settings.theme + ".json"
+            path: "/usr/share/Tethys/theme/Available/" + Theme.config.settings.theme + ".json"
             blockLoading: true
             watchChanges: true
             onLoaded: Theme.onThemeLoaded(themeFile.text())
