@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
+import Quickshell.Hyprland
 
 import Quickshell.Services.Greetd
 
@@ -110,7 +111,10 @@ ShellRoot {
         active: shell.configReady
         anchors.fill: parent
         sourceComponent: PanelWindow {
-            anchors.fill: parent
+            property var display: Hyprland.monitorFor(screen)
+
+            implicitWidth: display.width
+            implicitHeight: display.height
             color: "transparent"
             Image {
                 id: backgroundImage
