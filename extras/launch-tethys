@@ -1,9 +1,9 @@
 #!/bin/bash
 
 python3 /usr/share/Tethys/helpers/update_wallpaper.py
-exec /usr/share/Tethys/helpers/updateTheme.sh
+/usr/share/Tethys/helpers/updateTheme.sh
 
-exec systemd-cat --identifier=tethys-session uwsm start -g -1 -e -D start-hyprland -- --config /usr/share/Tethys/hypr/Tethys.lua
+exec systemd-cat --identifier=tethys-session uwsm start -g -1 -e -D Hyprland -- start-hyprland -- --config /usr/share/Tethys/hypr/Tethys.lua
 
 ## Deprecated in favor of `greetd` + `uwsm`
 # start-hyprland -- --config /usr/share/Tethys/hypr/Tethys.lua

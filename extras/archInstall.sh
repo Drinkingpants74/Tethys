@@ -50,7 +50,7 @@ if [ "$installType" == "desktop" ]; then
     elif [ "$desktop" == "hyprland" ]; then
         extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper"
     elif [ "$desktop" == "tethys" ]; then
-        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon pi-coding-agent ttfx greetd"
+        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon pi-coding-agent ttfx greetd uwsm"
     else
         echo "No Desktop matched: ${desktop}"
     fi
