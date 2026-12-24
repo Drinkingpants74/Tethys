@@ -12,7 +12,7 @@ ShellRoot {
     readonly property string user: Quickshell.env("USER") ?? ""
 
     property var config: ({})
-    property bool configReady: ({})
+    property bool configReady: false
 
     property string pendingPassword: ""
     property string authState: "idle" // "idle", "prompt", "checking", "failed", "launching"
@@ -110,6 +110,8 @@ ShellRoot {
         active: shell.configReady
         anchors.fill: parent
         sourceComponent: PanelWindow {
+            anchors.fill: parent
+            color: "ransparent"
             Image {
                 id: backgroundImage
                 anchors.fill: parent
