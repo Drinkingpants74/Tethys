@@ -1,5 +1,10 @@
 # Changelog
 
+## 12/24/26
+* Login - Added User Picker
+* Installers - Added `chmod +x` to be applied to relevant scripts on install
+
+
 ## 12/23/26
 * Keybinds - Workspace Switching, Hide Panel, MacOS Style App and System Controls
 * Idle - Added Suspend Timer to put system to sleep

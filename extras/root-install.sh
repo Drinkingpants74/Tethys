@@ -51,3 +51,8 @@ fi
 if [ ! -f "/mnt/home/${1}/.config/tethys/SS.png" ]; then
     cp /mnt/usr/share/Tethys/extras/SS.png "/mnt/home/${1}/.config/tethys/"
 fi
+
+chown ${1}:${1} -R "/mnt/home/${1}/.config/"
+
+chmod +x /mnt/usr/share/Tethys/extras/launch-tethys /mnt/usr/share/Tethys/extras/local-install.sh /mnt/usr/share/Tethys/extras/start-tethys
+chmod +x /mnt/usr/share/Tethys/helpers/buildTheme.sh /mnt/usr/share/Tethys/helpers/updateTheme.sh

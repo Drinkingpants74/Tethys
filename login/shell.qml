@@ -10,11 +10,42 @@ import Quickshell.Services.Greetd
 ShellRoot {
     id: shell
 
-    readonly property string user: Quickshell.env("USER") ?? ""
+
+    Process {
+        id: userProc
+        command: ["getent", "passwd"]
+        running: true
+        stdout: StdioCollector {
+            id: userCollector
+            waitForEnd: true
+            onStreamFinished: {
+                const raw = userCollector.text.trim()
+                if (!raw) return
+                const lines = raw.split("\n")
+                const users = []
+                for (const line of lines) {
+                    const parts = line.split(":")
+                    const uid = parseInt(parts[2])
+                    const userShell = parts[6] ?? ""
+                    if (uid >= 1000 && uid < 65534 && !userShell.endsWith("/nologin") && !userShell.endsWith("/false")) {
+                        users.push(parts[0])
+                    }
+                }
+                shell.users = users
+                shell.usersReady = true
+                shell.user = users.length > 0 ? users[0] : ""
+                console.log("users:", shell.users)
+            }
+        }
+    }
+
+    property string user: Quickshell.env("USER") ?? ""
 
     property var config: ({})
+    property var users: []
     property bool configReady: false
     property bool systemReady: false
+    property bool usersReady: false
 
     property string pendingPassword: ""
     property string authState: "idle" // "idle", "prompt", "checking", "failed", "launching"
@@ -116,8 +147,8 @@ ShellRoot {
     }
 
     onConfigChanged: {
-        if (shell.config !== {}) {
-            themeFile.path = "/usr/share/Tethys/theme/Available/" + shell.config?.settings.theme + ".json" ?? "unity.json"
+        if (shell.config !== {} && shell.config?.settings?.theme) {
+            themeFile.path = "/usr/share/Tethys/theme/Available/" + shell.config.settings.theme + ".json"
             shell.configReady = true
         }
     }
@@ -158,7 +189,7 @@ ShellRoot {
 
     Loader {
         id: loader_login
-        active: shell.systemReady
+        active: shell.systemReady && shell.usersReady
         anchors.fill: parent
 
         sourceComponent: PanelWindow {
@@ -193,13 +224,56 @@ ShellRoot {
                 color: shell.colors.base
                 font.family: "Sans"
                 font.weight: 600
-                font.pixelSize: parseInt(Math.round(shell.height * 0.10))
+                font.pixelSize: Math.round(shell.height * 0.10)
                 wrapMode: Text.WrapAnywhere
             }
 
 
-            // Password Prompt
+            // User picker
+            ComboBox {
+                id: userPicker
+                enabled: shell.authState === "idle"
+                width: parent.width * 0.25
+                height: 64
 
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottom: bkg.top
+                anchors.bottomMargin: 16
+
+                model: shell.users
+                currentIndex: 0
+                editable: true
+                // placeholderText: "Select user..."
+                validator: RegularExpressionValidator { regularExpression: /^[a-zA-Z_][a-zA-Z0-9_-]*$/ }
+                background: Rectangle {
+                    color: shell.colors.base.darker(2)
+                    border.width: 3
+                    border.color: shell.authState === "failed" ? shell.colors.red : shell.colors.accent
+                    radius: shell.config?.settings?.cornerRadius ?? 8
+                }
+                delegate: ItemDelegate {
+                    required property int index
+                    required property var model
+                    text: model[index] ?? ""
+                    width: parent.width
+                    contentItem: Text {
+                        text: model[index] ?? ""
+                        color: shell.colors.text
+                        font.pixelSize: 14
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                    background: Rectangle {
+                        color: (index === userPicker.currentIndex) ? shell.colors.accent : "transparent"
+                        radius: 4
+                    }
+                }
+                onActivated: {
+                    shell.user = model[index]
+                    passField.focus = true
+                }
+            }
+
+            // Password Prompt
             Rectangle {
                 id: bkg
 
