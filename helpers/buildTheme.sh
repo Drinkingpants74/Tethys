@@ -28,8 +28,11 @@ declare magenta="$(json_val '.palette.magenta')"
 declare cyan="$(json_val '.palette.cyan')"
 declare white="$(json_val '.palette.white')"
 
-# Get template directory (same directory as this script)
+# Get template directory (same directory as this script, relative to script location)
 template_dir="/usr/share/Tethys/theme/Templates"
+
+# Ensure output directory exists
+mkdir -p "/usr/share/Tethys/theme/current"
 
 # Loop through every template and produce output files
 for tmpl in "$template_dir"/*; do
@@ -51,7 +54,7 @@ for tmpl in "$template_dir"/*; do
         -e "s/{{ magenta }}/$magenta/g" \
         -e "s/{{ cyan }}/$cyan/g" \
         -e "s/{{ white }}/$white/g" \
-        "$tmpl" > "$output_file"
+        "$tmpl" > "$output_file" || { echo "Error: failed to generate $output_file"; exit 1; }
 
     echo "Generated: $output_file"
 done
