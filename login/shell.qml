@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQml.Models
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
@@ -14,10 +15,27 @@ ShellRoot {
 
     property var config: ({})
     property bool configReady: false
+    property bool systemReady: false
 
     property string pendingPassword: ""
     property string authState: "idle" // "idle", "prompt", "checking", "failed", "launching"
     property var theme: ({})
+
+    // Color Holder
+    property Item colors: Item {
+        property color base: "#000000"
+        property color surface: "#000000"
+        property color text: "#000000"
+        property color accent: "#000000"
+        property color black: "#000000"
+        property color red: "#000000"
+        property color green: "#000000"
+        property color yellow: "#000000"
+        property color blue: "#000000"
+        property color magenta: "#000000"
+        property color cyan: "#000000"
+        property color white: "#000000"
+    }
 
     Connections {
         target: Greetd
@@ -25,16 +43,16 @@ ShellRoot {
         function onAuthMessage(message, error, responseRequired, echoResponse) {
             if (!responseRequired) return
             // greetd asks for the password once. If we have one queued, send it.
-            if (root.pendingPassword !== "") {
-                Greetd.respond(root.pendingPassword)
-                root.pendingPassword = ""
+            if (shell.pendingPassword !== "") {
+                Greetd.respond(shell.pendingPassword)
+                shell.pendingPassword = ""
             } else {
-                root.authState = "prompt"
+                shell.authState = "prompt"
             }
         }
 
         function onReadyToLaunch() {
-            root.authState = "launching"
+            shell.authState = "launching"
             // Launch the user's session — this runs via uwsm as configured
             // in /etc/greetd/config.toml [initial_session].
             Greetd.launch(["/usr/share/Tethys/extras/start-tethys"], [], true)
@@ -42,28 +60,26 @@ ShellRoot {
 
         function onAuthFailure(message) {
             console.warn("Authentication failed:", message)
-            root.authState = "failed"
+            shell.authState = "failed"
             passField.text = ""
             passField.focus = true
         }
 
         function onError(error) {
             console.warn("greetd error:", error)
-            root.authState = "failed"
+            shell.authState = "failed"
         }
     }
 
     FileView {
         id: configFile
-        path: "" // Make `user` config folder inside `Tethys` to store current `config` and theme settings
+        path: "/usr/share/Tethys/extras/config.json" // Make `user` config folder inside `Tethys` to store current `config` and theme settings
         blockLoading: true
-        watchChanges: true
         blockWrites: true
-        onLoaded: {
-
-        } // Enable Greeter
+        onLoaded: shell.config = shell.parseConfig_JSON(configFile.text())
         onLoadFailed: {
-            shell.config = {
+            console.log("FALLBACK")
+            shell.config = shell.parseConfig_JSON(`{
                 "panel": {
                     "position": "top",
                     "extend": false,
@@ -94,22 +110,58 @@ ShellRoot {
                     "lockTime": 5,
                     "idleTime": 300
                 },
-                "wallpaper": "~/.config/tethys/BKG.png",
-                "screensaver": "~/.config/tethys/SS.png"
-            }
-        } // Use Base Theme
+                "wallpaper": "/usr/share/Tethys/extras/BKG.png",
+                "screensaver": "/usr/share/Tethys/extras/SS.png"
+            }`)
+        }
     }
 
     onConfigChanged: {
-        if (config !== {}) {
-            configReady = true
+        if (shell.config !== {}) {
+            themeFile.path = "/usr/share/Tethys/theme/Available/" + shell.config?.settings.theme + ".json" ?? "unity.json"
+            shell.configReady = true
         }
     }
 
     Loader {
-        id: loader_panel
+        id: loader_theme
         active: shell.configReady
+
+        FileView {
+            id: themeFile
+            path: "/usr/share/Tethys/theme/Available/unity.json"
+            blockLoading: true
+            onLoaded: shell.onThemeLoaded(themeFile.text())
+            onLoadFailed: {
+                console.log("LOAD FAIL")
+                shell.onThemeLoaded(`{
+                  "name": "Unity",
+                  "colors": {
+                    "base": "#e95420",
+                    "surface": "#300a24",
+                    "text": "#e0e0e0",
+                    "accent": "#77216f"
+                  },
+                  "palette": {
+                    "black": "#2e3436",
+                    "red": "#c01c28",
+                    "green": "#26a269",
+                    "yellow": "#f6e72b",
+                    "blue": "#009de0",
+                    "magenta": "#77216f",
+                    "cyan": "#5e5c64",
+                    "white": "#eeeeec"
+                  }
+                }`)
+            }
+        }
+    }
+
+    Loader {
+        id: loader_login
+        active: shell.systemReady
         anchors.fill: parent
+
         sourceComponent: PanelWindow {
             property var display: Hyprland.monitorFor(screen)
 
@@ -196,36 +248,55 @@ ShellRoot {
         return shell.config?.screensaver ?? "/usr/share/Tethys/extras/BKG.png"
     }
 
-    // Color Holder
-    property Item colors: Item {
-        property color base: "#000000"
-        property color surface: "#000000"
-        property color text: "#000000"
-        property color accent: "#000000"
-        property color black: "#000000"
-        property color red: "#000000"
-        property color green: "#000000"
-        property color yellow: "#000000"
-        property color blue: "#000000"
-        property color magenta: "#000000"
-        property color cyan: "#000000"
-        property color white: "#000000"
+    function onThemeLoaded(text) {
+        console.log("LOADING THEME")
+        shell.theme = shell.parseTheme_JSON(text)
+
+        shell.colors.base = shell.theme.base
+        shell.colors.surface = shell.theme.surface
+        shell.colors.text = shell.theme.text
+        shell.colors.accent = shell.theme.accent
+        shell.colors.black = shell.theme.black
+        shell.colors.red = shell.theme.red
+        shell.colors.green = shell.theme.green
+        shell.colors.yellow = shell.theme.yellow
+        shell.colors.blue = shell.theme.blue
+        shell.colors.magenta = shell.theme.magenta
+        shell.colors.cyan = shell.theme.cyan
+        shell.colors.white = shell.theme.white
+
+        shell.systemReady = true
     }
 
-    function onThemeLoaded(text) {
-        root.theme = ThemeLogic.parseTheme_JSON(text)
+    function parseTheme_JSON(text) {
+        let defaults = { "base": "#ff1c1c", "surface": "#ff1c1c1c", "text": "ff#cdcdcd", "accent": "#ff6622ba" }
+        var data = {}
+        try { data = JSON.parse(text) || {}; } catch (e) { data = {}; }
+        var src = data.colors || {};
+        var pal = data.palette || {};
+        var out = {};
+        for (var key in defaults) { out[key] = get_valid_color(src[key], key); }
+        // Palette colors: flatten into top-level (Qt handles alpha separately)
+        for (var pk in pal) { out[pk] = get_valid_color(pal[pk], pk); }
+        return out;
+    }
 
-        root.colors.base = root.theme.base
-        root.colors.surface = root.theme.surface
-        root.colors.text = root.theme.text
-        root.colors.accent = root.theme.accent
-        root.colors.black = root.theme.black
-        root.colors.red = root.theme.red
-        root.colors.green = root.theme.green
-        root.colors.yellow = root.theme.yellow
-        root.colors.blue = root.theme.blue
-        root.colors.magenta = root.theme.magenta
-        root.colors.cyan = root.theme.cyan
-        root.colors.white = root.theme.white
+    function get_valid_color(hex, key) {
+        let defaults = { "base": "#ff1c1c", "surface": "#ff1c1c1c", "text": "ff#cdcdcd", "accent": "#ff6622ba" }
+        var m = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec(String(hex || ""));
+        if (!m) { return hex; }
+        var h = m[1];
+        if (h.length === 3) { return ("#" + h[0] + h[0] + h[1] + h[1] + h[2] + h[2]); }
+        if ((h.length === 6) || (h.length === 8)) { return ("#" + h); }
+        return defaults[key]
+    }
+
+    function parseConfig_JSON(text) {
+        try {
+            return JSON.parse(text)
+        } catch (e) {
+            console.log("ThemeLogic: config parse error:", e.message)
+            return {}
+        }
     }
 }
