@@ -10,7 +10,7 @@ hl.monitor({
 -- Launch Quickshell
 hl.on("hyprland.start", function()
     hl.exec_cmd("qs -p /usr/share/Tethys/login")
-    hyprctl dispatch exit
+    -- hyprctl dispatch exit
 end)
 
 misc {
