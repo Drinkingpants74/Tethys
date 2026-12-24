@@ -10,7 +10,7 @@ hl.monitor({
 -- Launch Quickshell
 hl.on("hyprland.start", function()
     hl.exec_cmd("qs -p /usr/share/Tethys/shell")
-    hyprpaper
+    hl.exec_cmd("hyprpaper")
 end)
 
 -- Global Variables
