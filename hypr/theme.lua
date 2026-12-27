@@ -1,10 +1,23 @@
 -- Look and Feel
 
+-- Custom Window Actions - Floating Windows for System Info & Monitor
+hl.window_rule({
+    match = { initial_title = "tethys_info_float" },
+    float = true,
+    center = true,
+    size = { "monitor_w * 0.6", "monitor_h * 0.6" },
+    opacity = "0.9 override"
+})
+hl.layer_rule({
+    match = { initial_title = "tethys_info_float" },
+    blur = true,
+    ignore_alpha = 0.3,
+})
+
 hl.config({
     general = {
         gaps_in  = 5,
         gaps_out = 10,
-
         border_size = 2,
 
         col = {
@@ -22,26 +35,34 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 16,
+        rounding = 24,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
-        active_opacity   = 1.0,
+        active_opacity = 1.0,
         inactive_opacity = 1.0,
 
         shadow = {
-            enabled      = true,
-            range        = 4,
+            enabled = true,
+            range = 4,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color = 0xee1a1a1a,
         },
 
         blur = {
-            enabled   = true,
-            size      = 3,
-            passes    = 1,
-            vibrancy  = 0.1696,
-        },
+            enabled = true,
+            ignore_opacity = false,
+            noise = 0.0,
+            vibrancy = 1.0,
+            size = 3,
+            passes = 1,
+            variant = "acrylic",
+            acrylic = {
+                -- aberration = 0.25
+                bulb = 64,
+                refraction = 24,
+            }
+        }
     },
 
     animations = {

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Templates as T
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
@@ -265,6 +266,27 @@ ShellRoot {
                     background: Rectangle {
                         color: (index === userPicker.currentIndex) ? shell.colors.accent : "transparent"
                         radius: 4
+                    }
+                }
+                popup: T.Popup {
+                    y: userPicker.height
+                    width: userPicker.width
+                    height: Math.min(contentItem.implicitHeight, userPicker.Window.height - topMargin - bottomMargin)
+                    topMargin: 4
+                    bottomMargin: 4
+                    palette: userPicker.palette
+                    background: Rectangle {
+                        color: shell.colors.base.darker(2)
+                        border.width: 3
+                        border.color: shell.colors.accent
+                        radius: shell.config?.settings?.cornerRadius ?? 8
+                    }
+                    contentItem: ListView {
+                        clip: true
+                        implicitHeight: contentHeight
+                        model: userPicker.delegateModel
+                        currentIndex: userPicker.highlightedIndex
+                        highlightMoveDuration: 0
                     }
                 }
                 onActivated: {

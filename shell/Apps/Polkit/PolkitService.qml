@@ -29,10 +29,25 @@ Singleton {
     signal getIsActive(bool active)
 
 
+    // Store connection refs so we can disconnect them when flow changes
+    property var _polkitConnections: []
+
+    function _clearPolkitConnections() {
+        for (var i = 0; i < _polkitConnections.length; i++) {
+            if (_polkitConnections[i] !== null) {
+                _polkitConnections[i].disconnect()
+            }
+        }
+        _polkitConnections = []
+    }
+
     PolkitAgent {
         id: polkitAgent
 
         onFlowChanged: {
+            // Clean up connections from previous flow
+            _clearPolkitConnections()
+
             if (polkitAgent.flow) {
                 var flow = polkitAgent.flow
 
@@ -46,21 +61,25 @@ Singleton {
                 root.getSupplementaryIsError(flow.supplementaryIsError)
                 root.getIsActive(polkitAgent.isActive)
 
-                flow.inputPromptChanged.connect(function() { root.getInputPrompt(flow.inputPrompt) })
-                flow.responseVisibleChanged.connect(function() { root.getResponseVisible(flow.responseVisible) })
-                flow.isResponseRequiredChanged.connect(function() { root.getResponseRequired(flow.isResponseRequired) })
-                flow.supplementaryMessageChanged.connect(function() { root.getSupplementaryMessage(flow.supplementaryMessage) })
-                flow.supplementaryIsErrorChanged.connect(function() { root.getSupplementaryIsError(flow.supplementaryIsError) })
+                var c0 = flow.inputPromptChanged.connect(function() { root.getInputPrompt(flow.inputPrompt) })
+                var c1 = flow.responseVisibleChanged.connect(function() { root.getResponseVisible(flow.responseVisible) })
+                var c2 = flow.isResponseRequiredChanged.connect(function() { root.getResponseRequired(flow.isResponseRequired) })
+                var c3 = flow.supplementaryMessageChanged.connect(function() { root.getSupplementaryMessage(flow.supplementaryMessage) })
+                var c4 = flow.supplementaryIsErrorChanged.connect(function() { root.getSupplementaryIsError(flow.supplementaryIsError) })
+
+                _polkitConnections.push(c0, c1, c2, c3, c4)
 
                 // Use the flow-level authenticationSucceeded/Failed signals
                 // which fire atomically with the completion, before flow transitions.
-                flow.authenticationSucceeded.connect(function() {
+                var c5 = flow.authenticationSucceeded.connect(function() {
                     root.authenticated()
                 })
-                flow.authenticationFailed.connect(function() {
+                var c6 = flow.authenticationFailed.connect(function() {
                     root.failed("Authentication failed")
                     root.authFailed()
                 })
+
+                _polkitConnections.push(c5, c6)
             } else {
                 root.getIsActive(false)
             }

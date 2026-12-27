@@ -101,10 +101,4 @@ PanelWindow {
         onActivated: root.hide()
     }
 
-    // GlobalShortcut {
-    //     name: "ClosePopUp"
-    //     appid: "PiOS_SHELL"
-    //     description: "Closes PopUp Window/Widget"
-    //     onPressed: root.hide()
-    // }
 }

@@ -78,12 +78,14 @@ ShellRoot {
             if (loader_Pass.item) {
                 loader_Pass.item.hide()
                 loader_Pass.item.set_service("none")
+                loader_Pass.active = false
             }
         }
         function onFailed(reason) {
             if (loader_Pass.item) {
                 loader_Pass.item.hide()
                 loader_Pass.item.set_service("none")
+                loader_Pass.active = false
             }
         }
     }

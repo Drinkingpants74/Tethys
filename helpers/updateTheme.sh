@@ -8,6 +8,8 @@
 fileName=`jq -r '.settings.theme' ${HOME}/.config/tethys/config.json`
 /usr/share/Tethys/helpers/buildTheme.sh /usr/share/Tethys/theme/Available/${fileName}.json
 
+python3 /usr/share/Tethys/helpers/update_wallpaper.py
+
 if [ ! -d "${HOME}/.pi/agent/themes/" ]; then
     mkdir -p "${HOME}/.pi/agent/themes/"
 fi

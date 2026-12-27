@@ -7,12 +7,22 @@ hl.bind("Super + Alt + T", hl.dsp.global("TETHYS_SHELL:TEST"), "Testing")
 
 -- Quick Launch/Dismiss Keybinds
 hl.bind("Super + Comma", hl.dsp.global("TETHYS_SHELL:OpenSettings"), "Settings")
-hl.bind("Super + Alt + A", hl.dsp.exec_raw("foot --title=fastfetch_about --hold -e fastfetch"), "System Info")
-hl.bind("Super + Alt + R", hl.dsp.exec_raw("foot --title=btop_about --hold -e btop"), "System Monitor")
+hl.bind("Super + Alt + A", hl.dsp.exec_raw("foot --title=tethys_info_float --hold -e fastfetch"), "System Info")
+hl.bind("Super + Alt + R", hl.dsp.exec_raw("foot --title=tethys_info_float --hold -e btop"), "System Monitor")
 hl.bind("Super + Ctrl + Shift + H", hl.dsp.global("TETHYS_SHELL:HidePanel"), "Hide Panel")
+hl.bind("Super + Ctrl + Shift + A", hl.dsp.exec_raw("foot --title=pi_agent --hold -e pi"), "Pi Agent")
 
 -- Window Switching
 hl.bind("Super + Tab", hl.dsp.window.cycle_next())
+hl.bind("SUPER + LEFT", hl.dsp.focus({ direction = "l" }), "Focus on left window")
+hl.bind("SUPER + RIGHT", hl.dsp.focus({ direction = "r" }), "Focus on right window")
+hl.bind("SUPER + UP", hl.dsp.focus({ direction = "u" }), "Focus on above window")
+hl.bind("SUPER + DOWN", hl.dsp.focus({ direction = "d" }), "Focus on below window")
+
+hl.bind("SUPER + SHIFT + LEFT", hl.dsp.window.swap({ direction = "l" }), "Swap window to the left")
+hl.bind("SUPER + SHIFT + RIGHT", hl.dsp.window.swap({ direction = "r" }), "Swap window to the right")
+hl.bind("SUPER + SHIFT + UP", hl.dsp.window.swap({ direction = "u" }), "Swap window up")
+hl.bind("SUPER + SHIFT + DOWN", hl.dsp.window.swap({ direction = "d" }), "Swap window down")
 
 -- Workspace Switching
 for id = 1, 10 do
@@ -25,8 +35,6 @@ for id = 1, 10 do
 	hl.dispatch(hl.dsp.window.move({ workspace = tostring(id), follow = false, window = "address:" .. hl.get_active_window().address }))
   end, "Move window silently to workspace " .. key)
 end
-
--- To Add:
 
 -- MacOS Keybinds
 -- Window Controls

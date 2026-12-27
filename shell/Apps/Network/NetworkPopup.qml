@@ -409,7 +409,7 @@ PopupWindow {
                             border.color: Theme.colors.accent
                             radius: 6
                         }
-                        onAccepted: root.submitPassword()
+                        onAccepted: root.submitPassword(text)
                     }
 
                     // Show/hide toggle
@@ -549,18 +549,26 @@ PopupWindow {
 
     // ---- Methods ----
 
-    function submitPassword() {
+    function submitPassword(value) {
         if (!root.pendingNetwork) return
-        if (!root.passwordText) {
+        if (!value) {
             root.errorMsg = "Password cannot be blank"
             return
         }
+        if (value.length < 8) {
+            root.errorMsg = "Password must be at least 8 characters"
+            return
+        }
+        // if (!root.passwordText) {
+            // root.errorMsg = "Password cannot be blank"
+            // return
+        // }
         // if (!root.passwordText || root.passwordText.length < 8) {
         //     root.errorMsg = "Password must be at least 8 characters"
         //     return
         // }
         root.errorMsg = ""
-        NetworkManager.connectWithPassword(root.pendingNetwork, root.passwordText)
+        NetworkManager.connectWithPassword(root.pendingNetwork, value)
         root.connectState = { status: "connecting" }
     }
 

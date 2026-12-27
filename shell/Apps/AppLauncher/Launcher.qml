@@ -371,9 +371,9 @@ PanelWindow {
     }
 
     Connections {
-        target: DesktopEntries.applications
-        function onValuesChanged() {
-            // Re-filter if the panel is open and visible
+        target: DesktopEntries
+        function onApplicationsChanged() {
+            // Desktop entries list changed; re-filter
             if (root.visible) {
                 root.filterApps(searchField.text)
             }

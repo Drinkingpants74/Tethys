@@ -45,10 +45,11 @@ exec install.sh
 
 
 ## Roadmap
-### 1. *(You Are Here)* Get it Working
+### 1. Get it Working
 - [x] Build Essential Quickshell Widgets
-- [ ] Build Hyprland Configs
-### 2. Polish UX
+- [X] Build Hyprland Configs
+- [X] Install on Real Hardware
+### 2. *(You Are Here)* Polish UX
 - [ ] Improve Widgets
 - [ ] Finish Keybinds
 ### 3. Polish UI

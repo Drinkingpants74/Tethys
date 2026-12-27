@@ -83,7 +83,6 @@ Singleton {
     readonly property string textFont: "Sans"
     property FontLoader iconFont: FontLoader {
         id: iconsFont
-        // source: "../PiOS_Glyphs.ttf"
     }
 
     // Panel icon size

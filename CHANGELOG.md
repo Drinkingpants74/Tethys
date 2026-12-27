@@ -1,5 +1,15 @@
 # Changelog
 
+## 12/26/26
+* Password Prompt - Fixed not reappearing when called a second time
+* Network Widget - Fixed Passwords not being properly accepted
+* Launcher - Fixed Launcher not updating mid-session
+* Power Button - Fixed Instant Shutdown on Power Key
+* Installer - Added Emoji Font for Emoji Rendering Support
+* `Tethys.lua` - Removed "Test Files"
+* Installed on Real Hardware - Fully Functioning (Needs Polish)
+* Monitor Settings - `monitors.conf` in `.config/tethys/` folder | Will be editable in Settings App
+
 ## 12/24/26
 * Login - Added User Picker
 * Installers - Added `chmod +x` to be applied to relevant scripts on install
