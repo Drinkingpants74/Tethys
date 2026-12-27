@@ -4,6 +4,19 @@ set -euo pipefail
 
 ## Setup Questions
 
+# Manual Partitioning
+printf "Manual Partitioning (y/N): "
+read partType
+partType=$(echo "$partType" | tr '[:upper:]' '[:lower:]')
+if [ "$partType" == "y" ]; then
+    partType=true
+    echo "Parition Manually Defined!"
+    echo "Ensure p1 and p2 exist on drive."
+else
+    partType=false
+fi
+
+
 # Get Install Drive Path
 lsblk -f
 printf "Enter Devive Path to Edit (/dev/xxx): "
@@ -25,6 +38,7 @@ printf "Install Type (Desktop|Server|Both): "
 read installType
 extraInstall=""
 desktop=""
+installAUR=false
 installType=$(echo "$installType" | tr '[:upper:]' '[:lower:]')
 
 if [ "$installType" == "desktop" ]; then
@@ -50,7 +64,7 @@ if [ "$installType" == "desktop" ]; then
     elif [ "$desktop" == "hyprland" ]; then
         extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper"
     elif [ "$desktop" == "tethys" ]; then
-        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon pi-coding-agent ttfx greetd uwsm"
+        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon greetd uwsm gnome-disk-utility noto-fonts-emoji gnome-keyring"
     else
         echo "No Desktop matched: ${desktop}"
     fi
@@ -122,11 +136,13 @@ echo ""
 timedatectl set-timezone America/New_York
 
 # Handle fdisk Setup
-sfdisk $driveName <<EOF
+if [ ! $partType ]; then
+    sfdisk $driveName <<EOF
 label: gpt
 size=2GiB, type=U
 type=L
 EOF
+fi
 
 trap 'echo -e "\033[1;31m### Failed: fdisk Setup ###\033[0m" >&2' ERR
 
@@ -203,7 +219,7 @@ trap 'echo -e "\033[1;31m### Failed: No UUID Found ###\033[0m" >&2' ERR
 
 rootLine="options root=UUID=${uuid} rw"
 if [ $doEncrypt ]; then
-    sed -i 's/HOOKS=(base /HOOKS=(base sd-encrypt/' /mnt/etc/mkinitcpio.conf
+    sed -i 's/HOOKS=(base /HOOKS=(base sd-encrypt /' /mnt/etc/mkinitcpio.conf
     arch-chroot -S /mnt mkinitcpio -P
     rootLine="options rd.luks.name=${uuid}=root root=/dev/mapper/root rw"
 fi
@@ -227,7 +243,7 @@ if [ "$desktop" == "tethys" ]; then
     arch-chroot -S /mnt git clone https://github.com/Drinkingpants74/Tethys /usr/share/Tethys
     arch-chroot -S /mnt chown -R ${userName}:${userName} /usr/share/Tethys
     arch-chroot -S /mnt git config --global --add safe.directory /usr/share/Tethys
-    chmod +x /mnt/usr/share/Tethys/extras/root-install.sh
+#    chmod +x /mnt/usr/share/Tethys/extras/root-install.sh # Deprecated
     exec /mnt/usr/share/Tethys/extras/root-install.sh ${userName}
 fi
 
@@ -237,6 +253,7 @@ arch-chroot -S /mnt systemctl enable systemd-boot-update
 arch-chroot -S /mnt systemctl enable systemd-timesyncd # Replaces `timedatectl set-ntp true`
 arch-chroot -S /mnt systemctl enable upower
 arch-chroot -S /mnt systemctl enable power-profiles-daemon
+arch-chroot -S /mnt systemctl enable greetd
 if [ "$installType" == "server" ]; then
     arch-chroot -S /mnt systemctl enable sshd
 fi

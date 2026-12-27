@@ -22,6 +22,8 @@ if [ ! -f /etc/pam.d/tethys-fingerprint ]; then
     cp /usr/share/Tethys/extras/tethys-fingerprint /etc/pam.d/
 fi
 
+cp /usr/share/Tethys/extras/greetd /etc/pam.d/greetd
+
 if [ ! -d /etc/greetd/ ]; then
     mkdir -p /etc/greetd/
 fi
@@ -43,7 +45,14 @@ if [ ! -f "${HOME}/.config/tethys/SS.png" ]; then
     cp /usr/share/Tethys/extras/SS.png "${HOME}/.config/tethys/"
 fi
 
-chown ${1}:${1} -R "${HOME}/.config/"
+if [ ! -f "/etc/systemd/logind.conf.d/99-powerkey.conf" ]; then
+    if [ ! -d "/etc/systemd/logind.conf.d/" ]; then
+        mkdir -p "/etc/systemd/logind.conf.d/"
+    fi
+    cp /usr/share/Tethys/extras/99-powerkey.conf "/etc/systemd/logind.conf.d/99-powerkey.conf"
+fi
+
+chown ${USER}:${USER} -R "${HOME}/.config/"
 
 chmod +x /usr/share/Tethys/extras/launch-tethys /usr/share/Tethys/extras/local-install.sh /usr/share/Tethys/extras/start-tethys
 chmod +x /usr/share/Tethys/helpers/buildTheme.sh /usr/share/Tethys/helpers/updateTheme.sh
