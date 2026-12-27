@@ -17,23 +17,6 @@ local STATE_FILE = os.getenv("HOME") .. "/.config/tethys/monitors.conf"
 local function load_monitors()
     local file = io.open(STATE_FILE, "r")
     if not file then
-        -- If no config exists, try to auto-detect connected monitors
-        local result = {}
-        local io = require("io")
-        local p = io.popen("hyprctl -j monitors", "r")
-        if p then
-            local json_str = p:read("*a")
-            p:close()
-            local monitors = hl.json.decode(json_str)
-            if monitors then
-                for _, m in ipairs(monitors) do
-                    hl.monitor({
-                        output = m["name"],
-                        scale = m["scale"]
-                    })
-                end
-            end
-        end
         return
     end
 
@@ -78,4 +61,3 @@ local function load_monitors()
 end
 
 load_monitors()
-hl.exec_cmd("/usr/share/Tethys/helpers/displaySettings.sh")
