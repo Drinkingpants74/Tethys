@@ -24,8 +24,7 @@ local function load_monitors()
         if p then
             local json_str = p:read("*a")
             p:close()
-            local json = require("json")
-            local monitors = json.decode(json_str)
+            local monitors = hl.json.decode(json_str)
             if monitors then
                 for _, m in ipairs(monitors) do
                     hl.monitor({
