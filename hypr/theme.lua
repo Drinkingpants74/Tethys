@@ -50,7 +50,7 @@ hl.config({
         },
 
         blur = {
-            enabled = true,
+            enabled = false,
             ignore_opacity = false,
             noise = 0.0,
             vibrancy = 1.0,

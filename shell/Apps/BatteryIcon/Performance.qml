@@ -117,7 +117,7 @@ PopupWindow {
                 implicitHeight: 48
                 implicitWidth: 48
                 radius: Theme.config.settings.cornerRadius
-                color: Theme.colors.red
+                color: Theme.colors.blue
 
                 Text {
                     anchors.centerIn: parent

@@ -1,0 +1,19 @@
+{
+  "name": "Light",
+  "colors": {
+    "base": "#cdcdcd",
+    "surface": "#e3e3e3",
+    "text": "#1c1c1c",
+    "accent": "#1c1c1c"
+  },
+  "palette": {
+    "black": "#1c1c1c",
+    "red": "#be5046",
+    "green": "#50a14f",
+    "yellow": "#c18401",
+    "blue": "#0184bc",
+    "magenta": "#9c69ad",
+    "cyan": "#4a94a9",
+    "white": "#cdcdcd"
+  }
+}

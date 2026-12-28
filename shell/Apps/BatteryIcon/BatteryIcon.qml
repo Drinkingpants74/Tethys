@@ -12,6 +12,7 @@ Item {
     readonly property UPower.UPowerDevice battery: UPower.UPower.displayDevice
     readonly property bool charging: battery.state === UPower.UPowerDeviceState.Charging || battery.state === UPower.UPowerDeviceState.PendingCharge || battery.state === UPower.UPowerDeviceState.FullyCharged
     readonly property bool hasBattery: battery.isLaptopBattery
+    readonly property bool horizontalBattery: Theme.config.settings.batteryStyle === "horizontal"
 
     signal clicked()
     signal right_clicked()
@@ -20,6 +21,29 @@ Item {
     width: height
 
     visible: true
+
+    Component.onCompleted: {
+        if (batteryPercent.horizontalBattery) {
+            label.anchors.centerIn = batteryPercent
+            label.topPadding = -1
+            label.rightPadding = Math.round(Theme.config.panel.height * 0.15)
+            icon.anchors.centerIn = batteryPercent
+        } else {
+            label.anchors.left = batteryPercent.left
+            label.anchors.verticalCenter = batteryPercent.verticalCenter
+            if (label.text.length === 3) {
+                label.leftPadding = -Math.round(Theme.config.panel.height * 0.35)
+            } else if (label.text.length === 2) {
+                label.leftPadding = -Math.round(Theme.config.panel.height * 0.15)
+            } else {
+                label.leftPadding = Math.round(Theme.config.panel.height * 0.10)
+            }
+
+            icon.anchors.right = batteryPercent.right
+            icon.anchors.verticalCenter = batteryPercent.verticalCenter
+            icon.rightPadding = -Math.round(Theme.config.panel.height * 0.15)
+        }
+    }
 
     onChargingChanged: {
         if (batteryPercent.hasBattery) {
@@ -33,11 +57,9 @@ Item {
 
     Text {
         id: label
-        anchors.centerIn: parent
-        rightPadding: Math.round(Theme.config.panel.height * 0.15)
         visible: batteryPercent.hasBattery
         font.weight: 600
-        font.pixelSize: Math.round(Theme.config.panel.height * 0.45)//Theme.config.panel.height / 2 //12//batteryPercent.get_font_size()
+        font.pixelSize: Math.round(Theme.config.panel.height * 0.45)
         font.family: Theme.textFont
 
         text: batteryPercent.get_battery_text()
@@ -47,8 +69,7 @@ Item {
 
     Text {
         id: icon
-        anchors.centerIn: parent
-        font.pixelSize: Theme.config.panel.height + 4 //32//batteryPercent.get_font_size()
+        font.pixelSize: batteryPercent.horizontalBattery ? Theme.config.panel.height + 4 : Math.round(Theme.config.panel.height * 0.75)
         font.family: Theme.iconFont.name
 
         text: batteryPercent.get_battery_icon()
@@ -88,75 +109,77 @@ Item {
         return "N/A"
     }
 
-    // function get_battery_icon() {
-    //     if (hasBattery) {
-    //         if (charging) {
-    //             return "\u3a0b"
-    //         }
-    //         if (battery.percentage <= 0.05) {
-    //             // Batt 0
-    //             return "\uebdc"
-    //         } else if (battery.percentage <= 0.15) {
-    //             // Batt 1
-    //             return "\uebd9"
-    //         } else if (battery.percentage <= 0.30) {
-    //             // Batt 2
-    //             return "\uebe0"
-    //         } else if (battery.percentage <= 0.50) {
-    //             // Batt 3
-    //             return "\uebdd"
-    //         } else if (battery.percentage <= 0.75) {
-    //             // Batt 4
-    //             return "\uebe2"
-    //         } else if (battery.percentage <= 0.85) {
-    //             // Batt 5
-    //             return "\uebd4"
-    //         } else if (battery.percentage <= 0.95) {
-    //             // Batt 6
-    //             return "\uebd2"
-    //         } else if (battery.percentage <= 1.0) {
-    //             // Batt Full
-    //             return "\ue1a4"
-    //         }
-    //     }
-    //     return "\u0001"
-    // }
-
     function get_battery_icon() {
         if (hasBattery) {
-            if (battery.percentage <= 0.05) {
-                // Batt 0
-                return "\uf30d"
-            } else if (battery.percentage <= 0.15) {
-                // Batt 1
-                return "\uf30c"
-            } else if (battery.percentage <= 0.30) {
-                // Batt 2
-                return "\uf30b"
-            } else if (battery.percentage <= 0.50) {
-                // Batt 3
-                return "\uf30a"
-            } else if (battery.percentage <= 0.75) {
-                // Batt 4
-                return "\uf309"
-            } else if (battery.percentage <= 0.85) {
-                // Batt 5
-                return "\uf308"
-            } else if (battery.percentage <= 0.95) {
-                // Batt 6
-                return "\uf307"
-            } else if (battery.percentage <= 1.0) {
-                // Batt Full
-                return "\uf304"
+            if (batteryPercent.horizontalBattery) {
+                return get_battery_icon_horizontal()
+            } else {
+                return get_battery_icon_vertical()
+            }
+        } else {
+            if (UPower.PowerProfiles.profile === UPower.PowerProfile.Performance) {
+                return "\ue9e4"
+            } else if (UPower.PowerProfiles.profile === UPower.PowerProfile.PowerSaver) {
+                return "\uec1a"
+            } else {
+                return "\uf418"
             }
         }
+    }
 
-        if (UPower.PowerProfiles.profile === UPower.PowerProfile.Performance) {
-            return "\ue9e4"
-        } else if (UPower.PowerProfiles.profile === UPower.PowerProfile.PowerSaver) {
-            return "\uec1a"
-        } else {
-            return "\uf418"
+    function get_battery_icon_vertical() {
+        if (battery.percentage <= 0.05) {
+            // Batt 0
+            return "\uebdc"
+        } else if (battery.percentage <= 0.15) {
+            // Batt 1
+            return "\uebd9"
+        } else if (battery.percentage <= 0.30) {
+            // Batt 2
+            return "\uebe0"
+        } else if (battery.percentage <= 0.50) {
+            // Batt 3
+            return "\uebdd"
+        } else if (battery.percentage <= 0.75) {
+            // Batt 4
+            return "\uebe2"
+        } else if (battery.percentage <= 0.85) {
+            // Batt 5
+            return "\uebd4"
+        } else if (battery.percentage <= 0.95) {
+            // Batt 6
+            return "\uebd2"
+        } else if (battery.percentage <= 1.0) {
+            // Batt Full
+            return "\ue1a4"
+        }
+    }
+
+    function get_battery_icon_horizontal() {
+        if (battery.percentage <= 0.05) {
+            // Batt 0
+            return "\uf30d"
+        } else if (battery.percentage <= 0.15) {
+            // Batt 1
+            return "\uf30c"
+        } else if (battery.percentage <= 0.30) {
+            // Batt 2
+            return "\uf30b"
+        } else if (battery.percentage <= 0.50) {
+            // Batt 3
+            return "\uf30a"
+        } else if (battery.percentage <= 0.75) {
+            // Batt 4
+            return "\uf309"
+        } else if (battery.percentage <= 0.85) {
+            // Batt 5
+            return "\uf308"
+        } else if (battery.percentage <= 0.95) {
+            // Batt 6
+            return "\uf307"
+        } else if (battery.percentage <= 1.0) {
+            // Batt Full
+            return "\uf304"
         }
     }
 
@@ -174,21 +197,21 @@ Item {
 
     function get_battery_color() {
         if (UPower.PowerProfiles.profile === UPower.PowerProfile.Performance) {
-            return "#ff0000"
+            return Theme.colors.blue
         } else if (UPower.PowerProfiles.profile === UPower.PowerProfile.PowerSaver) {
-            return "#00ff00"
+            return Theme.colors.green
         } else {
             if (hasBattery) {
                 if (charging) {
-                    return Theme.colors.blue
-                } else if (battery.percentage <= 0.15) {
-                    return Theme.colors.red
-                } else if (battery.percentage <= 0.25) {
                     return Theme.colors.yellow
+                // } else if (battery.percentage <= 0.15) {
+                //     return Theme.colors.red
+                } else if (battery.percentage <= 0.20) {
+                    return Theme.colors.red
                 }
             }
         }
-        return Theme.colors.text
+        return Theme.colors.white
     }
 
 }

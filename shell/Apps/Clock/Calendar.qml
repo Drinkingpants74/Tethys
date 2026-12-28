@@ -95,10 +95,11 @@ PopupWindow {
                     delegate: Item {
                         width: parent.width / 7
                         height: 24
+                        required property int index
 
                         Text {
                             anchors.centerIn: parent
-                            text: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"][index]
+                            text: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"][parent.index]
                             color: Theme.colors.text
                             opacity: 0.5
                             font.family: Theme.textFont

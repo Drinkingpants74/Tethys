@@ -10,7 +10,6 @@ import qs.Universe
 import qs.Widgets as Widgets
 
 // Theme Settings Panel
-
 Rectangle {
     id: root
     anchors.fill: parent

@@ -9,6 +9,7 @@ Rectangle {
     property var items: []
     property string currentItem: Theme.config.settings.timeFormat
     property bool listOpen: false
+    property bool enabled: true
     property int itemHeight: 30
     property bool mouseDown: false
 
@@ -27,21 +28,23 @@ Rectangle {
             bottomRightRadius = Theme.config.settings.cornerRadius
         }
     }
-    color: root.mouseDown ? Theme.get_color(Theme.colors.surface) : Theme.get_color(Theme.colors.base)
+    color: root.enabled ? (root.mouseDown ? Theme.colors.surface : Theme.get_color(Theme.colors.base)) : Theme.get_color(Theme.colors.base.darker(2))
     border.width: 1
-    border.color: Theme.get_color(Theme.colors.accent)
+    border.color: root.enabled ? Theme.get_color(Theme.colors.accent) : Theme.get_color(Theme.colors.accent.darker(2))
 
     // Click area — toggles the dropdown
     MouseArea {
         id: rootClick
         anchors.fill: parent
-        cursorShape: Qt.PointingHandCursor
+        cursorShape: root.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton
         onPressed: { root.mouseDown = true }
         onReleased: { root.mouseDown = false }
         onClicked: {
-            root.listOpen = !root.listOpen
+            if (root.enabled) {
+                root.listOpen = !root.listOpen
+            }
         }
     }
 
@@ -49,7 +52,7 @@ Rectangle {
         id: selected
         text: root.currentItem
         anchors.centerIn: parent
-        color: Theme.colors.surface
+        color: root.enabled ? Theme.colors.text : Theme.colors.text.darker(2)
         font.weight: 600
     }
 
@@ -66,7 +69,7 @@ Rectangle {
         bottomRightRadius: Theme.config.settings.cornerRadius
         color: Theme.get_color(Theme.colors.base)
         border.width: 1
-        border.color: Theme.get_color(Theme.colors.accent)
+        border.color: Theme.colors.accent
         clip: true
         z: -1
     }
@@ -100,9 +103,11 @@ Rectangle {
                 }
                 onHoveredChanged: {
                     if (mouse_list.containsMouse) {
-                        itemLabel.color = Theme.colors.surface//Theme.get_color(Theme.colors.accent)
+                        itemLabel.color = Theme.colors.blue
+                        itemBg.color = Theme.get_color(Theme.colors.accent)
                     } else {
                         itemLabel.color = Theme.colors.text
+                        itemBg.color = "transparent"
                     }
                 }
             }
@@ -110,7 +115,12 @@ Rectangle {
             Rectangle {
                 id: itemBg
                 anchors.fill: parent
+                anchors.leftMargin: 4
+                anchors.rightMargin: 4
+                anchors.topMargin: 2
+                anchors.bottomMargin: 2
                 color: "transparent"
+                // width: Math.round(parent.width * 0.85)
                 radius: {
                     topLeftRadius = Theme.config.settings.cornerRadius
                     topRightRadius = Theme.config.settings.cornerRadius
@@ -128,20 +138,20 @@ Rectangle {
                 id: itemLabel
                 anchors.centerIn: parent
                 text: modelData
-                color: "white"
+                color: Theme.colors.text
                 font.pixelSize: 14
                 font.weight: 600
             }
 
             // Separator line between items
-            Rectangle {
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                height: 1
-                color: Theme.get_color(Theme.colors.border)
-                visible: index < root.items.length - 1
-            }
+            // Rectangle {
+            //     anchors.left: parent.left
+            //     anchors.right: parent.right
+            //     anchors.bottom: parent.bottom
+            //     height: 1
+            //     color: Theme.colors.accent
+            //     visible: index < root.items.length - 1
+            // }
         }
     }
 

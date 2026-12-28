@@ -93,16 +93,6 @@ ShellRoot {
     // Pam Detector
     Connections {
         target: PAMService
-        // function onGetResponseRequired(responseRequired) {
-        //     if (responseRequired && !loader_Pass.active) {
-        //         console.log("PASSWORD LOADED")
-        //         loader_Pass.active = true
-        //         Qt.callLater(function() {
-        //             loader_Pass.item.show()
-        //             loader_Pass.item.set_service("PAM")
-        //         })
-        //     }
-        // }
 
         function onStart() {
             if (!loader_Pass.active) {
@@ -208,6 +198,13 @@ ShellRoot {
         source: "Apps/Login/Login.qml"
     }
 
+    // Login Screen
+    Loader {
+        id: loader_Keybinds
+        active: false
+        source: "Apps/Keybinds/Keybinds.qml"
+    }
+
     // Notifications — NotificationManager displays them automatically
     // via Repeater(activeNotifications). No Loader needed.
     Connections { target: NotificationManager }
@@ -276,6 +273,20 @@ ShellRoot {
         }
     }
 
+    GlobalShortcut {
+        name: "OpenKeybinds"
+        appid: "TETHYS_SHELL"
+        description: "Opens Keybind Viewer"
+        onPressed: function() {
+            if (!loader_Keybinds.active) {
+                loader_Keybinds.active = true
+            } else {
+                loader_Keybinds.active = false
+            }
+        }
+    }
+
+
     // OSD Signals
     Connections { target: BrightnessService }
     Connections { target: AudioService }
@@ -294,7 +305,7 @@ ShellRoot {
         appid: "TETHYS_SHELL"
         description: "Increase brightness"
         onPressed: function() {
-            is_OSD_active()
+            shell.is_OSD_active()
             BrightnessService.increaseBrightness()
         }
     }
@@ -304,7 +315,7 @@ ShellRoot {
         appid: "TETHYS_SHELL"
         description: "Decrease brightness"
         onPressed: function() {
-            is_OSD_active()
+            shell.is_OSD_active()
             BrightnessService.decreaseBrightness()
         }
     }
@@ -314,7 +325,7 @@ ShellRoot {
         appid: "TETHYS_SHELL"
         description: "Increase volume"
         onPressed: function() {
-            is_OSD_active()
+            shell.is_OSD_active()
             AudioService.audio_increase()
         }
     }
@@ -324,7 +335,7 @@ ShellRoot {
         appid: "TETHYS_SHELL"
         description: "Decrease volume"
         onPressed: function() {
-            is_OSD_active()
+            shell.is_OSD_active()
             AudioService.audio_decrease()
         }
     }
@@ -334,7 +345,7 @@ ShellRoot {
         appid: "TETHYS_SHELL"
         description: "Mute volume"
         onPressed: function() {
-            is_OSD_active()
+            shell.is_OSD_active()
             AudioService.audio_muted()
         }
     }

@@ -41,15 +41,8 @@
     "timeFormat": "h:mm AP",
     "iconStyle": "Rounded",
     "lockTime": 5,
-    "idleTime": 300
-  },
-"display": {
-    "output": "eDP-1",
-    "position": "0x0",
-    "scale": "1.25",
-    "refresh": "60",
-    "adaptiveVsync": false,
-    "vrr": true
+    "idleTime": 300,
+    "batteryStyle": "horizontal"
   },
   "wallpaper": "/usr/share/Tethys/extras/BKG.png",
 "screensaver": "/usr/share/Tethys/extras/SS.png"

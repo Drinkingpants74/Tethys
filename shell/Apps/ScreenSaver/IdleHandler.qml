@@ -83,14 +83,12 @@ Singleton {
 
         onIsIdleChanged: {
             if (isIdle) {
-                console.log("SCREENSAVER: ON")
                 screensaver.active = true
             } else {
                 if (root.displayOff) {
                     root.turnon_display()
                 }
                 if (!root.sessionLocked) {
-                    console.log("SCREENSAVER: OFF")
                     if ((screensaver.active) && (screensaver.item)) {
                         screensaver.item.set_unlocked()
                     }

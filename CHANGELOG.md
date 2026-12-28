@@ -1,5 +1,13 @@
 # Changelog
 
+## 12/28/26
+* Battery Icon - Supports Vertical & Horizontal modes | Improved Spacing | Changed Color Meanings
+* New Themes - Dark (Black) & Light (White)
+
+## 12/27/26
+* Display Settings - Improved Multi-Monitor Support | Added Resolution and Refresh Rate Changing
+* Keybind Viewer - Shows System Keybinds
+
 ## 12/26/26
 * Password Prompt - Fixed not reappearing when called a second time
 * Network Widget - Fixed Passwords not being properly accepted
@@ -8,7 +16,8 @@
 * Installer - Added Emoji Font for Emoji Rendering Support
 * `Tethys.lua` - Removed "Test Files"
 * Installed on Real Hardware - Fully Functioning (Needs Polish)
-* Monitor Settings - `monitors.conf` in `.config/tethys/` folder | Will be editable in Settings App
+* Display Settings - `monitors.conf` in `.config/tethys/` folder | Editable in Settings App
+* Settings - Added Display Settings | Supports Multi-Monitor Setups
 
 ## 12/24/26
 * Login - Added User Picker

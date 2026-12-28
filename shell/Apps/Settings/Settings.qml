@@ -17,8 +17,8 @@ PanelWindow {
     property int activePage: 0 // 0=Theme, 1=Network, 2=Display, 3=Power
     property var display: Hyprland.monitorFor(screen)
 
-    implicitWidth: display.width * 0.65
-    implicitHeight: display.height * 0.65
+    implicitWidth: (display.width / display.scale) * 0.65
+    implicitHeight: (display.height / display.scale) * 0.65
 
     Rectangle {
         anchors.fill: parent
@@ -115,7 +115,7 @@ PanelWindow {
             height: 75
             onClicked: {
                 root.visible = false
-                Hyprland.dispatch('hl.dsp.exec_raw "foot --title=fastfetch_about --hold -e fastfetch"')
+                Hyprland.dispatch('hl.dsp.exec_raw "foot --title=tethys_info_float --hold -e fastfetch --config /usr/share/Tethys/extras/fastfetch.json"')
             }
         }
 
@@ -128,6 +128,10 @@ PanelWindow {
             width: 64
             height: 32
             onClicked: {
+                // Apply Display settings if on that page
+                if (root.activePage === 2 && displayLoader.item) {
+                    displayLoader.item.applySettings()
+                }
                 // Write Settings to Config File
                 shell.save_to_config()
             }
@@ -142,6 +146,10 @@ PanelWindow {
             width: 64
             height: 32
             onClicked: {
+                // Reset Display settings if on that page
+                if (root.activePage === 2 && displayLoader.item) {
+                    displayLoader.item.resetSettings()
+                }
                 // Reset Settings from Config File
             }
         }
@@ -158,6 +166,7 @@ PanelWindow {
             anchors.margins: 8
             color: Theme.get_color(Theme.colors.surface.darker(3.0))
             border.width: 5
+            border.color: Theme.get_color(Theme.colors.accent.darker(3.0))
             radius: Theme.config.settings.cornerRadius
 
             Loader {
@@ -166,11 +175,6 @@ PanelWindow {
                 active: root.activePage === 0
                 source: "Themes.qml"
                 visible: root.activePage === 0
-                // onLoaded: {
-                //     // Set all dropdown menus to float above the content area
-                //     // so z-order works at the contentArea level, not the Row level
-                //     // themeLoader.item.contentAreaZParent = contentArea
-                // }
             }
 
             Loader {
@@ -200,14 +204,11 @@ PanelWindow {
 
     }
 
-
-    // Theme Settings
-    // - Blur: On/Off
-    // - Transparency: Scale - "f" <-> "0" | Convert Single Hex to Double Hex Value
-    // - Base Theme: unity, midnight, black, etc.
-
-
-    // Display Settings
+    onActivePageChanged: {
+        if (root.activePage === 2 && displayLoader.item) {
+            displayLoader.item.resetSettings()
+        }
+    }
 
 
 
@@ -215,10 +216,12 @@ PanelWindow {
 
     function show() {
         root.visible = true
+        root.activePage = 0
     }
 
     function hide() {
         root.visible = false
+        root.activePage = -1
     }
 
     function toggle() {
