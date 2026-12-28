@@ -243,8 +243,7 @@ if [ "$desktop" == "tethys" ]; then
     arch-chroot -S /mnt git clone https://github.com/Drinkingpants74/Tethys /usr/share/Tethys
     arch-chroot -S /mnt chown -R ${userName}:${userName} /usr/share/Tethys
     arch-chroot -S /mnt git config --global --add safe.directory /usr/share/Tethys
-#    chmod +x /mnt/usr/share/Tethys/extras/root-install.sh # Deprecated
-    exec /mnt/usr/share/Tethys/extras/root-install.sh ${userName}
+    exec /mnt/usr/share/Tethys/extras/root-install.sh ${userName} "/mnt"
 fi
 
 # Enable systemd Services

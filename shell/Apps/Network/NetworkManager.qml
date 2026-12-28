@@ -137,6 +137,7 @@ Singleton {
                 icon: "\ue8be",
                 connected: wiredConnected,
                 network: wiredNetwork,
+                linkSpeed: wiredDevice.linkSpeed,
                 disconnect: function() { NetworkManager.disconnectWired() }
             }
             if (wiredConnected) {
@@ -158,6 +159,9 @@ Singleton {
                 icon: "\ue63e",
                 connected: !!activeWifiNetwork,
                 network: activeWifiNetwork,
+                linkSpeed: wifiDevice.linkSpeed,
+                txBitrate: activeWifiNetwork ? activeWifiNetwork.txBitrate : null,
+                rxBitrate: activeWifiNetwork ? activeWifiNetwork.rxBitrate : null,
                 disconnect: function() { NetworkManager.disconnectActive() }
             }
             if (activeWifiNetwork) {

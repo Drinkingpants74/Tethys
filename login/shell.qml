@@ -244,8 +244,23 @@ ShellRoot {
                 model: shell.users
                 currentIndex: 0
                 editable: true
-                // placeholderText: "Select user..."
+                placeholderText: "Select user..."
                 validator: RegularExpressionValidator { regularExpression: /^[a-zA-Z_][a-zA-Z0-9_-]*$/ }
+                style: ComboBoxStyle {
+                    background: Rectangle {
+                        color: "transparent"
+                    }
+                }
+                contentItem: Text {
+                    text: userPicker.editableText
+                    color: shell.colors.text
+                    font.pixelSize: 14
+                    verticalAlignment: Text.AlignVCenter
+                    horizontalAlignment: Text.AlignHCenter
+                    anchors.fill: parent
+                    anchors.margins: 12
+                    elide: Text.ElideMiddle
+                }
                 background: Rectangle {
                     color: shell.colors.base.darker(2)
                     border.width: 3

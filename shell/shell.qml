@@ -150,13 +150,9 @@ ShellRoot {
         id: loader_SettingsWindow
         active: false
         source: "Apps/Settings/Settings.qml"
-
-        Connections {
-            target: loader_SettingsWindow.item
-            function onVisibilityChanged() {
-                if (!loader_SettingsWindow.item.visible && loader_SettingsWindow.active) {
-                    loader_SettingsWindow.active = false
-                }
+        onVisibleChanged: {
+            if (!loader_SettingsWindow.item.visible && loader_SettingsWindow.active) {
+                loader_SettingsWindow.active = false
             }
         }
     }

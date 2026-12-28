@@ -3,6 +3,9 @@
 ## 12/28/26
 * Battery Icon - Supports Vertical & Horizontal modes | Improved Spacing | Changed Color Meanings
 * New Themes - Dark (Black) & Light (White)
+* Settings - Added Network Settings | Supports Multiple Connections
+* Login - Fixed User Selector Theming
+* `local-install.sh` - Now handles FULL install on existing Arch systems
 
 ## 12/27/26
 * Display Settings - Improved Multi-Monitor Support | Added Resolution and Refresh Rate Changing

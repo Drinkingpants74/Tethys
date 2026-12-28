@@ -4,55 +4,16 @@
 # Run file with `sudo` or as Root #
 ###################################
 
-# Check for `pam.d` folder
-if [ ! -d /etc/pam.d/ ]; then
-    mkdir -p /etc/pam.d/
+if [[ $EUID != 0 ]]; then
+   echo "This script must be run as root"
+   exit 1
 fi
 
-# PAM and Polkit files
-if [ ! -f /etc/pam.d/polkit-1 ]; then
-    cp /usr/share/Tethys/extras/polkit-1 /etc/pam.d/
-fi
+sudo pacman -Sy --noconfim --needed networkmanager nano sudo git clang gcc python3 bash-completion hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon greetd uwsm gnome-disk-utility noto-fonts-emoji gnome-keyring
 
-if [ ! -f /etc/pam.d/tethys-password ]; then
-    cp /usr/share/Tethys/extras/tethys-password /etc/pam.d/
-fi
+git clone https://github.com/Drinkingpants74/Tethys /usr/share/Tethys
+chown -R ${USER}:${USER} /usr/share/Tethys
+git config --global --add safe.directory /usr/share/Tethys
+/usr/share/Tethys/extras/root-install.sh ${USER} "/mnt"
 
-if [ ! -f /etc/pam.d/tethys-fingerprint ]; then
-    cp /usr/share/Tethys/extras/tethys-fingerprint /etc/pam.d/
-fi
-
-cp /usr/share/Tethys/extras/greetd /etc/pam.d/greetd
-
-if [ ! -d /etc/greetd/ ]; then
-    mkdir -p /etc/greetd/
-fi
-cp /usr/share/Tethys/extras/greetd.toml /etc/greetd/config.toml
-
-if [ ! -d "${HOME}/.config/tethys/" ]; then
-    mkdir -p "${HOME}/.config/tethys/"
-fi
-
-if [ ! -f "${HOME}/.config/tethys/config.json" ]; then
-    cp /usr/share/Tethys/extras/config.json "${HOME}/.config/tethys/"
-fi
-
-if [ ! -f "${HOME}/.config/tethys/BKG.png" ]; then
-    cp /usr/share/Tethys/extras/BKG.png "${HOME}/.config/tethys/"
-fi
-
-if [ ! -f "${HOME}/.config/tethys/SS.png" ]; then
-    cp /usr/share/Tethys/extras/SS.png "${HOME}/.config/tethys/"
-fi
-
-if [ ! -f "/etc/systemd/logind.conf.d/99-powerkey.conf" ]; then
-    if [ ! -d "/etc/systemd/logind.conf.d/" ]; then
-        mkdir -p "/etc/systemd/logind.conf.d/"
-    fi
-    cp /usr/share/Tethys/extras/99-powerkey.conf "/etc/systemd/logind.conf.d/99-powerkey.conf"
-fi
-
-chown ${USER}:${USER} -R "${HOME}/.config/"
-
-chmod +x /usr/share/Tethys/extras/launch-tethys /usr/share/Tethys/extras/local-install.sh /usr/share/Tethys/extras/start-tethys
-chmod +x /usr/share/Tethys/helpers/buildTheme.sh /usr/share/Tethys/helpers/updateTheme.sh
+exec /usr/share/Tethys/extras/root-install.sh ${USER} ""
