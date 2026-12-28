@@ -12,6 +12,7 @@ hl.bind("Super + Alt + R", hl.dsp.exec_raw("foot --title=tethys_info_float --hol
 hl.bind("Super + Ctrl + Shift + H", hl.dsp.global("TETHYS_SHELL:HidePanel"), { description = "Hide Panel" })
 hl.bind("Super + Ctrl + Shift + A", hl.dsp.exec_raw("foot --title=pi_agent --hold -e pi"), { description = "Pi Agent" })
 hl.bind("Super + K", hl.dsp.global("TETHYS_SHELL:OpenKeybinds"), { description = "View Keybinds" })
+hl.bind("Super + Shift + E", hl.dsp.global("TETHYS_SHELL:OpenEmojis"), { description = "Choose Emoji" })
 
 -- Window Switching
 hl.bind("Super + Tab", hl.dsp.window.cycle_next())

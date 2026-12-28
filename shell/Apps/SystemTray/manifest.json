@@ -1,7 +1,6 @@
 {
   "id": "tethys.systemTray",
   "name": "System Tray",
-  "version": "1.0.0",
   "author": "DrinkingPants74",
   "description": "System Icon Tray",
   "panel_file": "SystemTray.qml",

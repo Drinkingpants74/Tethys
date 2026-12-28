@@ -6,6 +6,9 @@
 * Settings - Added Network Settings | Supports Multiple Connections
 * Login - Fixed User Selector Theming
 * `local-install.sh` - Now handles FULL install on existing Arch systems
+* Update `manifest.json` - Removed unused `version` numbers
+* Emoji Picker Widget - Searchable Emoji Selector
+* Clipboard Improvements - Clipboard Persists across Window Closing
 
 ## 12/27/26
 * Display Settings - Improved Multi-Monitor Support | Added Resolution and Refresh Rate Changing

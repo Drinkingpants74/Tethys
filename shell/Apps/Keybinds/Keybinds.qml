@@ -15,31 +15,14 @@ PanelWindow {
     focusable: true
     color: "transparent" // Rectangle is Base
 
-    ListModel {
-        id: keybindModel
-    }
-
     property var display: Hyprland.monitorFor(screen)
-
-    function _formatKey(modmask, key, keycode) {
-        const parts = []
-        if (modmask & 64) parts.push("Super")
-        if (modmask & 4)  parts.push("Ctrl")
-        if (modmask & 8)  parts.push("Alt")
-        if (modmask & 1)  parts.push("Shift")
-        if (modmask & 2)  parts.push("Caps")
-        if (modmask & 16) parts.push("MOD2")
-        if (modmask & 32) parts.push("MOD3")
-        if (modmask & 128) parts.push("MOD5")
-        const mods = parts.length > 0 ? parts.join(" + ") + " + " : ""
-        return (key !== "" ? key : "code:" + keycode) === "" ? mods.slice(0, -3) : mods + (key !== "" ? key : "code:" + keycode)
-    }
 
     implicitWidth: display.width * 0.5
     implicitHeight: display.height * 0.5
 
-    // Get List of Binds:
-    // hyprctl binds -j
+    ListModel {
+        id: keybindModel
+    }
 
     Process {
         id: getProc
@@ -142,6 +125,20 @@ PanelWindow {
                 }
             }
         }
+    }
+
+    function _formatKey(modmask, key, keycode) {
+        const parts = []
+        if (modmask & 64) parts.push("Super")
+        if (modmask & 4)  parts.push("Ctrl")
+        if (modmask & 8)  parts.push("Alt")
+        if (modmask & 1)  parts.push("Shift")
+        if (modmask & 2)  parts.push("Caps")
+        if (modmask & 16) parts.push("MOD2")
+        if (modmask & 32) parts.push("MOD3")
+        if (modmask & 128) parts.push("MOD5")
+        const mods = parts.length > 0 ? parts.join(" + ") + " + " : ""
+        return (key !== "" ? key : "code:" + keycode) === "" ? mods.slice(0, -3) : mods + (key !== "" ? key : "code:" + keycode)
     }
 
     Shortcut {

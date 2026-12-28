@@ -4,8 +4,8 @@ hl.env("GDK_SCALE", "2")
 
 -- Launch Quickshell
 hl.on("hyprland.start", function()
+    hl.exec_cmd("wl-clip-persist --clipboard regular")
     hl.exec_cmd("/usr/share/Tethys/helpers/loadSettings.sh")
-
     hl.exec_cmd("qs -p /usr/share/Tethys/shell")
     hl.exec_cmd("hyprpaper")
 end)

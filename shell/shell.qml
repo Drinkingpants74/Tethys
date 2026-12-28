@@ -194,11 +194,18 @@ ShellRoot {
         source: "Apps/Login/Login.qml"
     }
 
-    // Login Screen
+    // Keybind Popup
     Loader {
         id: loader_Keybinds
         active: false
         source: "Apps/Keybinds/Keybinds.qml"
+    }
+
+    // Emoji Popup
+    Loader {
+        id: loader_Emojis
+        active: false
+        source: "Apps/Emoji/Emoji.qml"
     }
 
     // Notifications — NotificationManager displays them automatically
@@ -278,6 +285,20 @@ ShellRoot {
                 loader_Keybinds.active = true
             } else {
                 loader_Keybinds.active = false
+            }
+        }
+    }
+
+    GlobalShortcut {
+        name: "OpenEmojis"
+        appid: "TETHYS_SHELL"
+        description: "Opens Emoji Picker"
+        onPressed: function() {
+            console.log("PRESSED")
+            if (!loader_Emojis.active) {
+                loader_Emojis.active = true
+            } else {
+                loader_Emojis.active = false
             }
         }
     }

@@ -1,0 +1,8 @@
+{
+  "id": "tethys.emoji",
+  "name": "Emoji",
+  "author": "DrinkingPants74",
+  "description": "Emoji Picker",
+  "panel_file": null,
+  "popup_file": "Emoji.qml"
+}
