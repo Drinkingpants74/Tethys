@@ -54,7 +54,7 @@ if [ ! -f "$startingDir/etc/systemd/logind.conf.d/99-powerkey.conf" ]; then
     cp $startingDir/usr/share/Tethys/extras/99-powerkey.conf "$startingDir/etc/systemd/logind.conf.d/99-powerkey.conf"
 fi
 
-if [ $startingDir == "/mnt" ]; then
+if [ "$startingDir" == "/mnt" ]; then
     arch-chroot -S /mnt chown ${1}:${1} -R "/home/${1}/.config/"
 else
     chown ${1}:${1} -R "/home/${1}/.config/"
