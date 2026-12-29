@@ -225,7 +225,7 @@ ShellRoot {
                 color: shell.colors.base
                 font.family: "Sans"
                 font.weight: 600
-                font.pixelSize: Math.round(shell.height * 0.10)
+                font.pixelSize: parseInt(Math.round(shell.height * 0.10))
                 wrapMode: Text.WrapAnywhere
             }
 
@@ -244,15 +244,15 @@ ShellRoot {
                 model: shell.users
                 currentIndex: 0
                 editable: true
-                placeholderText: "Select user..."
+//                placeholderText: "Select user..."
                 validator: RegularExpressionValidator { regularExpression: /^[a-zA-Z_][a-zA-Z0-9_-]*$/ }
-                style: ComboBoxStyle {
-                    background: Rectangle {
-                        color: "transparent"
-                    }
-                }
+//                style: ComboBoxStyle {
+//                    background: Rectangle {
+//                        color: "transparent"
+//                    }
+//                }
                 contentItem: Text {
-                    text: userPicker.editableText
+                    text: userPicker.editText
                     color: shell.colors.text
                     font.pixelSize: 14
                     verticalAlignment: Text.AlignVCenter
