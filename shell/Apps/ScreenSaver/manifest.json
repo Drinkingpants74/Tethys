@@ -1,0 +1,8 @@
+{
+  "id": "tethys.screensaver",
+  "name": "Screensaver",
+  "author": "DrinkingPants74",
+  "description": "Inhibit Screensaver",
+  "panel_file": "IdleInhibit.qml",
+  "popup_file": null
+}
