@@ -1,12 +1,5 @@
 -- Learn how to configure Hyprland: https://wiki.hypr.land/Configuring/Start/
 
-hl.monitor({
-    output   = "",
-    mode     = "preferred",
-    position = "auto",
-    scale    = "auto",
-})
-
 -- Launch Quickshell
 hl.on("hyprland.start", function()
     hl.exec_cmd("qs -p /usr/share/Tethys/login")

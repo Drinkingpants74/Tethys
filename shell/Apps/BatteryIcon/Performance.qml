@@ -12,12 +12,9 @@ import qs.Universe
 PopupWindow {
     id: root
 
-    ListModel { id: dayCells }
-
     property string panelSide: ""
     property var panelWindow: null
     property Item triggerItem: null
-    // property var calendarDates: []
 
     implicitWidth: 196
     implicitHeight: 74
@@ -64,10 +61,6 @@ PopupWindow {
         border.width: 5
         border.color: Theme.get_color(Theme.colors.base)
         radius: Theme.config.settings.cornerRadius
-
-
-
-
 
         Row {
             anchors.centerIn: parent

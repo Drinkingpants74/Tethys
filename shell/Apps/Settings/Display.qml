@@ -30,6 +30,10 @@ Rectangle {
     property string currentMonitor: "none"
     property string currentResolution: "TEST"
     property real currentScale: 0
+    property string currentBitDepth: "8"
+    property string currentColorMode: "srgb"
+    property string pendingBitDepth: "8"
+    property string pendingColorMode: "srgb"
 
     Process {
         id: monitorInfoProc
@@ -39,6 +43,7 @@ Rectangle {
             id: monitorCollector
             onStreamFinished: function() {
                 try {
+                    root.monitorData = []
                     const list = JSON.parse(monitorCollector.text)
                     for (let i = 0; i < list.length; i++) {
                         root.monitorData.push(list[i])
@@ -163,6 +168,40 @@ Rectangle {
                 onClicked: root.pendingVRR = !root.pendingVRR
             }
         }
+
+        // ── Bit Depth ──
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 16
+
+            Text {
+                text: "Bit Depth:"
+                color: Theme.colors.text
+                verticalAlignment: Text.AlignVCenter
+            }
+
+            Widgets.Button {
+                text: root.pendingBitDepth === "10" ? "10-bit" : "8-bit"
+                onClicked: root.pendingBitDepth = root.pendingBitDepth === "8" ? "10" : "8"
+            }
+        }
+
+        // ── Color Mode ──
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 16
+
+            Text {
+                text: "Color Mode:"
+                color: Theme.colors.text
+                verticalAlignment: Text.AlignVCenter
+            }
+
+            Widgets.Button {
+                text: root.pendingColorMode === "display-p3" ? "HDR" : "sRGB"
+                onClicked: root.pendingColorMode = root.pendingColorMode === "srgb" ? "display-p3" : "srgb"
+            }
+        }
     }
 
 
@@ -210,6 +249,10 @@ Rectangle {
             root.vrrAvailable = sel.hardwareDetails.vrrCapable
             root.currentResolution = sel.width + "x" + sel.height + "@" + String(Math.round(sel.refreshRate)) + "Hz"
             root.currentScale = sel.scale
+            root.currentBitDepth = sel.currentFormat === "XRGB2101010" ? "10" : "8"
+            root.pendingBitDepth = root.currentBitDepth
+            root.currentColorMode = sel.colorManagementPreset || "srgb"
+            root.pendingColorMode = root.currentColorMode
             // root.pendingVRR = sel.vrr
             resolutionList.items = root.get_modes(root.currentMonitor)
             resolutionList.currentItem = root.currentResolution
@@ -226,7 +269,7 @@ Rectangle {
         if (!root.currentMonitor) return
 
         var monitor = root.currentMonitor
-        var mode = root.currentResolution //+ "@" + "60"
+        var mode = root.currentResolution
         var scale = root.currentScale
 
         // Resolution & Scale via hl.monitor()
@@ -237,6 +280,20 @@ Rectangle {
             var vrr = root.pendingVRR ? "1" : "0"
             Hyprland.dispatch("hl.vrr({ output = '" + monitor + "', vrr = " + vrr + " })")
         }
+
+        // Bit depth toggle
+        if (root.pendingBitDepth !== root.currentBitDepth) {
+            Hyprland.dispatch("hl.monitor({ output = '" + monitor + "', mode = '" + mode + "', position = 'auto', scale = " + scale + ", bitdepth = " + root.pendingBitDepth + " })")
+        }
+
+        // Color mode toggle
+        if (root.pendingColorMode !== root.currentColorMode) {
+            Hyprland.dispatch("hl.monitor({ output = '" + monitor + "', mode = '" + mode + "', position = 'auto', scale = " + scale + ", cm = '" + root.pendingColorMode + "' })")
+        }
+
+        // Re-read monitor state from disk to refresh all values
+        monitorInfoProc.running = false
+        monitorInfoProc.running = true
     }
 
     function resetSettings() {

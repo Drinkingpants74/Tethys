@@ -9,66 +9,52 @@ CONFIG_FILE="${HOME}/.config/tethys/monitors.conf"
 # Ensure the config directory exists
 mkdir -p "$(dirname "${CONFIG_FILE}")"
 
-# Get raw output from hyprctl
-output=$(hyprctl monitors)
+# Get JSON output from hyprctl and parse with jq
+json_output=$(hyprctl monitors -j 2>/dev/null)
 
 # Clear the config file
 > "${CONFIG_FILE}"
 
-# Parse each monitor block
-monitor_name=""
-position=""
-scale=""
-vrr=""
+# Iterate over each monitor using jq
+monitor_count=$(echo "$json_output" | jq 'length')
 
-while IFS= read -r line; do
-    # Detect monitor header: "Monitor eDP-1 (ID 0):"
-    if [[ "$line" =~ ^Monitor[[:space:]]+(.*)[[:space:]]\(ID[[:space:]]+[0-9]+\): ]]; then
-        # If we already have a monitor block, write it out
-        if [[ -n "$monitor_name" ]]; then
-            cat >> "${CONFIG_FILE}" <<EOF
-MonSTART:
-${monitor_name}
-${position}
-${scale}
-${vrr}
--1
-MonEND
-EOF
-        fi
-        monitor_name="${BASH_REMATCH[1]}"
-        position=""
-        scale=""
-        vrr=""
+for (( idx=0; idx<monitor_count; idx++ )); do
+    name=$(echo "$json_output" | jq -r ".[$idx].name")
+    x=$(echo "$json_output" | jq -r ".[$idx].x")
+    y=$(echo "$json_output" | jq -r ".[$idx].y")
+    scale=$(echo "$json_output" | jq -r ".[$idx].scale")
+    vrr=$(echo "$json_output" | jq -r ".[$idx].vrr")
+    hdr=$(echo "$json_output" | jq -r ".[$idx].hardwareDetails.hdr")
+    current_format=$(echo "$json_output" | jq -r ".[$idx].currentFormat")
+
+    # HDR support: convert bool to int (1 = true, 0 = false)
+    if [[ "$hdr" == "true" ]]; then
+        hdr_int=1
+    else
+        hdr_int=0
     fi
 
-    # Extract position: "1920x1200@60.00100 at 0x0" or "2560x1440@165 at 1920x0"
-    if [[ "$line" =~ at[[:space:]]+(0x[0-9a-fA-F]+x[0-9a-fA-F]*|[0-9]+x[0-9]+) ]]; then
-        position="${BASH_REMATCH[1]}"
-    fi
+    # Bit depth from pixel format
+    case "$current_format" in
+        *8888*)    bit_depth=8 ;;
+        *2101010*) bit_depth=10 ;;
+        *)         bit_depth=8 ;;
+    esac
 
-    # Extract scale: "scale: 1.25"
-    if [[ "$line" =~ ^[[:space:]]+scale:[[:space:]]+([0-9.]+) ]]; then
-        scale="${BASH_REMATCH[1]}"
-    fi
+    # Color mode from color management preset
+    color_mode=$(echo "$json_output" | jq -r ".[$idx].colorManagementPreset")
 
-    # Extract vrr: "vrr: false"
-    if [[ "$line" =~ ^[[:space:]]+vrr:[[:space:]]+(true|false) ]]; then
-        vrr="${BASH_REMATCH[1]}"
-    fi
-done <<< "$output"
-
-# Write the last monitor block
-if [[ -n "$monitor_name" ]]; then
     cat >> "${CONFIG_FILE}" <<EOF
 MonSTART:
-${monitor_name}
-${position}
+${name}
+${x}x${y}
 ${scale}
 ${vrr}
--1
+${hdr_int}
+${color_mode}
+${bit_depth}
 MonEND
 EOF
-fi
+done
 
 echo "Monitors written to ${CONFIG_FILE}"

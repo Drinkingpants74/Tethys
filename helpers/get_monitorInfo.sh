@@ -18,7 +18,9 @@ monitors_json=$(hyprctl monitors all -j | jq -c '[
     y,
     name,
     id,
-    mirrorOf
+    mirrorOf,
+    currentFormat,
+    colorManagementPreset
   }
 ]')
 

@@ -79,8 +79,13 @@ Item {
 
     MouseArea {
         anchors.fill: parent
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: {
-            parent.parent.popupRequested(batteryPercent)
+            if (pressedButtons === Qt.RightButton) {
+                Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:OpenPower"')
+            } else {
+                parent.parent.popupRequested(batteryPercent)
+            }
         }
         cursorShape: Qt.PointingHandCursor
     }
