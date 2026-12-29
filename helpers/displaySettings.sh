@@ -32,6 +32,7 @@ ${monitor_name}
 ${position}
 ${scale}
 ${vrr}
+-1
 MonEND
 EOF
         fi
@@ -65,6 +66,7 @@ ${monitor_name}
 ${position}
 ${scale}
 ${vrr}
+-1
 MonEND
 EOF
 fi

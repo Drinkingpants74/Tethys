@@ -9,6 +9,8 @@
 * Update `manifest.json` - Removed unused `version` numbers
 * Emoji Picker Widget - Searchable Emoji Selector
 * Clipboard Improvements - Clipboard Persists across Window Closing
+* Hyprpaper - Fixed Broken Default Config File
+* HDR Support - `monitors.conf` control only
 
 ## 12/27/26
 * Display Settings - Improved Multi-Monitor Support | Added Resolution and Refresh Rate Changing

@@ -60,6 +60,13 @@ else
     chown ${1}:${1} -R "/home/${1}/.config/"
 fi
 
+if [ ! -f "$startingDir/home/${1}/.config/hypr/hyprpaper.conf" ]; then
+    if [ ! -d "$startingDir/home/${1}/.config/hypr/" ]; then
+        mkdir -p "$startingDir/home/${1}/.config/hypr/"
+    fi
+    cp $startingDir/usr/share/Tethys/extras/hyprpaper.conf "$startingDir/home/${1}/.config/hypr/hyprpaper.conf"
+fi
+
 # Deprecated
 # chmod +x $startingDir/usr/share/Tethys/extras/launch-tethys $startingDir/usr/share/Tethys/extras/local-install.sh $startingDir/usr/share/Tethys/extras/start-tethys
 # chmod +x $startingDir/usr/share/Tethys/helpers/buildTheme.sh $startingDir/usr/share/Tethys/helpers/updateTheme.sh

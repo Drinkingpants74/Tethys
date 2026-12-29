@@ -3,7 +3,8 @@
 python3 /usr/share/Tethys/helpers/update_wallpaper.py
 /usr/share/Tethys/helpers/updateTheme.sh
 
-exec systemd-cat --identifier=tethys-session uwsm start -g -1 -e -D Hyprland -- start-hyprland -- --config /usr/share/Tethys/hypr/Tethys.lua
+if [ ! -f "${HOME}/.config/tethys/monitors.conf" ]; then
+    /usr/share/Tethys/helpers/displaySettings.sh
+fi
 
-## Deprecated in favor of `greetd` + `uwsm`
-# start-hyprland -- --config /usr/share/Tethys/hypr/Tethys.lua
+exec systemd-cat --identifier=tethys-session uwsm start -g -1 -e -D Hyprland -- start-hyprland -- --config /usr/share/Tethys/hypr/Tethys.lua

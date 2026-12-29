@@ -8,6 +8,7 @@
 --   position (string Ex: "0x0")
 --   scale (float)
 --   vrr (bool)
+--   hdr (int)
 --   MonEND
 --
 
@@ -42,7 +43,8 @@ local function load_monitors()
                     output = current.name,
                     position = current.position,
                     scale = tonumber(current.scale),
-                    vrr = vrr
+                    vrr = vrr,
+                    supports_hdr = tonumber(current.hdr)
                 })
             end
             in_block = false
@@ -55,6 +57,8 @@ local function load_monitors()
                 current.scale = trimmed
             elseif current.vrr == nil then
                 current.vrr = trimmed
+            elseif current.hdr == nil then
+                current.hdr = trimmed
             end
         end
     end
