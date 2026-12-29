@@ -15,4 +15,11 @@ git clone https://github.com/Drinkingpants74/Tethys /usr/share/Tethys
 chown -R ${USER}:${USER} /usr/share/Tethys
 git config --global --add safe.directory /usr/share/Tethys
 
-exec /usr/share/Tethys/extras/root-install.sh ${USER} ""
+/usr/share/Tethys/extras/root-install.sh ${USER} ""
+
+systemctl enable NetworkManager
+systemctl enable systemd-boot-update
+systemctl enable systemd-timesyncd # Replaces `timedatectl set-ntp true`
+systemctl enable upower
+systemctl enable power-profiles-daemon
+systemctl enable greetd
