@@ -27,7 +27,7 @@ PanelWindow {
             anchors.top: parent.top
             anchors.right: parent.right
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 12
             text: "Power Menu"
             font.pixelSize: 18
             font.weight: 600
@@ -40,7 +40,7 @@ PanelWindow {
             anchors.top: label.bottom
             anchors.right: parent.right
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 12
             height: 75
             text: "Logout"
             onClicked: Hyprland.dispatch('hl.dsp.exec_raw "logout"')
@@ -51,7 +51,7 @@ PanelWindow {
             anchors.top: logoutButton.bottom
             anchors.right: parent.right
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 12
             height: 100
             text: "Suspend"
             onClicked: Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:LidClose"')
@@ -63,7 +63,7 @@ PanelWindow {
             anchors.top: suspendButton.bottom
             anchors.right: parent.right
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 12
             text: "Reboot"
             height: 75
             onClicked: Hyprland.dispatch('hl.dsp.exec_raw "systemctl reboot"')
@@ -74,7 +74,7 @@ PanelWindow {
             anchors.top: rebootButton.bottom
             anchors.right: parent.right
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 12
             text: "Shutdown"
             height: 75
             onClicked: Hyprland.dispatch('hl.dsp.exec_raw "systemctl poweroff"')
@@ -85,7 +85,7 @@ PanelWindow {
             anchors.top: powerButton.bottom
             anchors.right: parent.right
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 12
             text: "Cancel"
             height: 75
             onClicked: Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:OpenPower"')
