@@ -135,7 +135,10 @@ PanelWindow {
             id: saveButton
             anchors.bottom: parent.bottom
             anchors.left: parent.left
-            anchors.margins: 24
+            anchors.topMargin: 24
+            anchors.bottomMargin: 12
+            anchors.leftMargin: 12
+            anchors.rightMargin: 12
             text: "Apply"
             width: 64
             height: 32
@@ -153,7 +156,10 @@ PanelWindow {
             id: cancelButton
             anchors.bottom: parent.bottom
             anchors.left: saveButton.right
-            anchors.margins: 24
+            anchors.topMargin: 24
+            anchors.bottomMargin: 12
+            anchors.leftMargin: 12
+            anchors.rightMargin: 12
             text: "Cancel"
             width: 64
             height: 32
