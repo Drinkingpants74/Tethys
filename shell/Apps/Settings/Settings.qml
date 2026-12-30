@@ -64,7 +64,7 @@ PanelWindow {
             anchors.margins: 16
             text: "Network"
             width: 150
-            height: 75
+            height: 50
             onClicked: root.activePage = 1
             enabled: root.activePage !== 1
         }
@@ -76,7 +76,7 @@ PanelWindow {
             anchors.margins: 16
             text: "Display"
             width: 150
-            height: 75
+            height: 50
             onClicked: root.activePage = 2
             enabled: root.activePage !== 2
         }
@@ -88,7 +88,7 @@ PanelWindow {
             anchors.margins: 16
             text: "Theme"
             width: 150
-            height: 75
+            height: 50
             onClicked: root.activePage = 0
             enabled: root.activePage !== 0
         }
@@ -100,7 +100,7 @@ PanelWindow {
             anchors.margins: 16
             text: "Power"
             width: 150
-            height: 75
+            height: 50
             onClicked: root.activePage = 3
             enabled: root.activePage !== 3
         }
@@ -112,7 +112,7 @@ PanelWindow {
             anchors.margins: 16
             text: "Fingerprint"
             width: 150
-            height: 75
+            height: 50
             onClicked: root.activePage = 5
             enabled: root.activePage !== 5
         }
@@ -124,7 +124,7 @@ PanelWindow {
             anchors.margins: 16
             text: "About"
             width: 150
-            height: 75
+            height: 50
             onClicked: {
                 root.visible = false
                 Hyprland.dispatch('hl.dsp.exec_raw "foot --title=tethys_info_float --hold -e fastfetch --config /usr/share/Tethys/extras/fastfetch.json"')
