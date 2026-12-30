@@ -34,7 +34,6 @@ declare shadow_color="0xee1a1a1a"
 declare decoration_rounding_power="2"
 declare active_opacity="1.0"
 declare inactive_opacity="1.0"
-declare resize_on_border="true"
 declare blur_size="3"
 declare blur_passes="1"
 declare blur_vibrancy="0.1696"
@@ -75,10 +74,7 @@ hyprctl --batch "
     deco { blur { vibrancy = ${blur_vibrancy} }; };
     deco { blur { ignore_opacity = ${blur_ignore_opacity} }; };
     deco { blur { variant = ${blur_variant} }; };
-    gen { gaps_in = ${gaps_in} };
-    gen { gaps_out = ${gaps_out} };
     gen { border_size = ${borderWidth} };
-    gen { resize_on_border = ${resize_on_border} };
 "
 
 echo "Tethys settings loaded: blur=${blur} transparency=${transparency} borderWidth=${borderWidth} cornerRadius=${cornerRadius}"

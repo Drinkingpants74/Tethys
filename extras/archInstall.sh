@@ -64,7 +64,7 @@ if [ "$installType" == "desktop" ]; then
     elif [ "$desktop" == "hyprland" ]; then
         extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper"
     elif [ "$desktop" == "tethys" ]; then
-        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon greetd uwsm gnome-disk-utility noto-fonts-emoji gnome-keyring"
+        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon greetd uwsm gnome-disk-utility noto-fonts-emoji gnome-keyring jq bc wl-clip-persist"
     else
         echo "No Desktop matched: ${desktop}"
     fi
@@ -87,7 +87,7 @@ if [ "$doEncrypt" == "y" ] || [ "$doEncrypt" == "" ]; then
     		break
     	fi
     	if [[ $char == $'\177' ]]; then
-    		if [ ${#password} -gt 0 ]; then
+    		if [ ${#encKey} -gt 0 ]; then
     			encKey="${encKey%?}"
     			printf "\b \b"
     		fi
@@ -243,18 +243,18 @@ if [ "$desktop" == "tethys" ]; then
     arch-chroot -S /mnt git clone https://github.com/Drinkingpants74/Tethys /usr/share/Tethys
     arch-chroot -S /mnt chown -R ${userName}:${userName} /usr/share/Tethys
     arch-chroot -S /mnt git config --global --add safe.directory /usr/share/Tethys
-    exec /mnt/usr/share/Tethys/extras/root-install.sh ${userName} "/mnt"
+    /mnt/usr/share/Tethys/extras/root-install.sh ${userName} "/mnt"
 fi
 
 # Enable systemd Services
-arch-chroot -S /mnt systemctl enable NetworkManager
-arch-chroot -S /mnt systemctl enable systemd-boot-update
-arch-chroot -S /mnt systemctl enable systemd-timesyncd # Replaces `timedatectl set-ntp true`
-arch-chroot -S /mnt systemctl enable upower
-arch-chroot -S /mnt systemctl enable power-profiles-daemon
-arch-chroot -S /mnt systemctl enable greetd
+arch-chroot -S /mnt systemctl enable NetworkManager systemd-boot-update systemd-timesyncd
+
 if [ "$installType" == "server" ]; then
     arch-chroot -S /mnt systemctl enable sshd
+else
+    arch-chroot -S /mnt systemctl enable upower
+    arch-chroot -S /mnt systemctl enable power-profiles-daemon
+    arch-chroot -S /mnt systemctl enable greetd
 fi
 
 echo -e "\033[1;32m### Install Complete! ###\033[0m"

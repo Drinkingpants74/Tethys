@@ -269,9 +269,19 @@ hl.bind("XF86Search", hl.dsp.global("TETHYS_SHELL:OpenLauncher"), { description 
 -- hl.bind("XF86LogGrabInfo")
 
 
--- ChromeOS EC laptops (Googlebooks, Chromebooks) report their lid through cros_ec_buttons.
-hl.bind("switch:on:cros_ec_buttons", hl.dsp.global("TETHYS_SHELL:LidClose"), { description = "Lid Close" })
-hl.bind("switch:off:cros_ec_buttons", hl.dsp.global("TETHYS_SHELL:LidOpen"), { description = "Lid Open" })
+
+-- Laptop Lid Actions
+hl.bind("switch:on:Lid Switch", hl.dsp.global("TETHYS_SHELL:LidClose"), { description = "Lid Close" })
+hl.bind("switch:off:Lid Switch", hl.dsp.global("TETHYS_SHELL:LidOpen"), { description = "Lid Open" })
+-- ChromeBooks
+hl.bind("switch:on:cros_ec_buttons", hl.dsp.global("TETHYS_SHELL:LidClose"))
+hl.bind("switch:off:cros_ec_buttons", hl.dsp.global("TETHYS_SHELL:LidOpen"))
+-- Apple Devices
+hl.bind("switch:on:Apple SMC power/lid events", hl.dsp.global("TETHYS_SHELL:LidClose"))
+hl.bind("switch:off:Apple SMC power/lid events", hl.dsp.global("TETHYS_SHELL:LidOpen"))
+-- Snapdragon Devices
+hl.bind("switch:on:gpio-keys", hl.dsp.global("TETHYS_SHELL:LidClose"))
+hl.bind("switch:off:gpio-keys", hl.dsp.global("TETHYS_SHELL:LidOpen"))
 
 -- Gestures
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })

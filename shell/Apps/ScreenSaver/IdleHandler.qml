@@ -168,10 +168,12 @@ Singleton {
         Hyprland.dispatch('hl.dsp.dpms "off"')
         root.displayOff = true
         PAMService.stop()
+        Hyprland.dispatch('hl.dsp.exec_raw "systemctl suspend"')
     }
 
     function lid_opened() {
         console.log("DISPLAY: OPEN")
+        suspendTimer.stop()
         idleCheck.enabled = true
         displayIdleCheck.enabled = true
 

@@ -23,11 +23,11 @@ PanelWindow {
         color: Theme.get_color(Theme.colors.base)
 
         Text {
+            id: label
             anchors.top: parent.top
             anchors.right: parent.right
             anchors.left: parent.left
             anchors.margins: 16
-            id: label
             text: "Power Menu"
             font.pixelSize: 18
             font.weight: 600
@@ -36,14 +36,26 @@ PanelWindow {
         }
 
         Widgets.Button {
-            id: suspendButton
+            id: logoutButton
             anchors.top: label.bottom
             anchors.right: parent.right
             anchors.left: parent.left
             anchors.margins: 16
             height: 100
+            text: "Logout"
+            onClicked: Hyprland.dispatch('hl.dsp.exec_raw "logout"')
+        }
+
+        Widgets.Button {
+            id: suspendButton
+            anchors.top: logoutButton.bottom
+            anchors.right: parent.right
+            anchors.left: parent.left
+            anchors.margins: 16
+            height: 100
             text: "Suspend"
-            onClicked: Hyprland.dispatch('hl.dsp.exec_raw "systemctl suspend"')
+            onClicked: Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:LidClose"')
+            // Hyprland.dispatch('hl.dsp.exec_raw "systemctl suspend"')
         }
 
         Widgets.Button {

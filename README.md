@@ -36,6 +36,10 @@ Automates the install of Arch Linux and Tethys
 ## Install on Existing Arch System
 1. Use `curl` or `wget` to download [local-install.sh](extras/local-install.sh)
 2. Run the following Commands:
+```
+chmod +x local-install.sh
+sudo ./local-install.sh
+```
 3. Run the Install Script as Root/Sudo
 4. Reboot
 
