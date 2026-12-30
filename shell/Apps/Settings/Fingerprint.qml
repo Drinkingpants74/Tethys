@@ -46,7 +46,7 @@ Rectangle {
     Process {
         id: checkReaderProc
         running: false
-        command: ["fprintd-enroll"]
+        command: ["fprintd-list", "${USER}"]
         stdout: StdioCollector {
             onStreamFinished: function() {
                 // fprintd-enroll without -f prints usage text to stdout
@@ -68,6 +68,7 @@ Rectangle {
     Process {
         id: listFingersProc
         running: false
+        command: ["fprintd-list", "${USER}"]
         stdout: StdioCollector {
             onStreamFinished: function() {
                 const text = StdioCollector.text
@@ -118,7 +119,7 @@ Rectangle {
     Process {
         id: deleteProc
         running: false
-        command: ["fprintd-delete", root.currentFinger]
+        command: ["fprintd-delete", "${USER}", "-f", root.currentFinger]
         stdout: StdioCollector {
             onStreamFinished: function() {
                 listFingersProc.running = true

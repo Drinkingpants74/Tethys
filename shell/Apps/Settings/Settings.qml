@@ -158,7 +158,7 @@ PanelWindow {
             anchors.left: saveButton.right
             anchors.topMargin: 24
             anchors.bottomMargin: 12
-            anchors.leftMargin: 12
+            anchors.leftMargin: 16
             anchors.rightMargin: 12
             text: "Cancel"
             width: 64
