@@ -10,7 +10,7 @@ import qs.Widgets as Widgets
 
 PanelWindow {
     id: root
-    visible: false
+    visible: true
     focusable: true
     color: "transparent" // Rectangle is Base
 
@@ -94,19 +94,9 @@ PanelWindow {
 
 
 
-    // === Show / Hide ===
-
-    function show() {
-        visible = true
-    }
-
     function hide() {
         // visible = false
         Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:OpenPower"')
-    }
-
-    function toggle() {
-        visible ? hide() : show()
     }
 
     Shortcut {

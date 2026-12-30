@@ -150,11 +150,6 @@ ShellRoot {
         id: loader_SettingsWindow
         active: false
         source: "Apps/Settings/Settings.qml"
-        onVisibleChanged: {
-            if (!loader_SettingsWindow.item.visible && loader_SettingsWindow.active) {
-                loader_SettingsWindow.active = false
-            }
-        }
     }
 
     // Power Menu — loaded on demand, destroyed when hidden
@@ -241,11 +236,8 @@ ShellRoot {
         onPressed: function() {
             if (!loader_SettingsWindow.active) {
                 loader_SettingsWindow.active = true
-                Qt.callLater(function() {
-                    loader_SettingsWindow.item.show()
-                })
             } else {
-                loader_SettingsWindow.item.toggle()
+                loader_SettingsWindow.active = false
             }
         }
     }

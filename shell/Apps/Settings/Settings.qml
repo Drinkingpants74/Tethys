@@ -10,7 +10,7 @@ import qs.Widgets as Widgets
 
 PanelWindow {
     id: root
-    visible: false
+    visible: true
     focusable: true
     color: "transparent" // Rectangle is Base
 
@@ -163,6 +163,7 @@ PanelWindow {
                     displayLoader.item.resetSettings()
                 }
                 // Reset Settings from Config File
+                Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:OpenSettings"')
             }
         }
 
@@ -217,7 +218,7 @@ PanelWindow {
                 id: fingerprintLoader
                 anchors.fill: parent
                 active: root.activePage === 5
-                source: "FingerprintPage.qml"
+                source: "Fingerprint.qml"
                 visible: root.activePage === 5
             }
         }
@@ -231,25 +232,8 @@ PanelWindow {
     }
 
 
-
-    // === Show / Hide ===
-
-    function show() {
-        root.visible = true
-        root.activePage = 0
-    }
-
-    function hide() {
-        root.visible = false
-        root.activePage = -1
-    }
-
-    function toggle() {
-        root.visible ? root.hide() : root.show()
-    }
-
     Shortcut {
         sequence: "Escape"
-        onActivated: root.hide()
+        onActivated: Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:OpenSettings"')
     }
 }

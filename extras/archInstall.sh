@@ -126,6 +126,8 @@ done
 
 echo ""
 
+# Pick Locale
+userLocale="en_US.UTF=8"
 
 # Install CUDA/ROCm
 ## To Fix
@@ -190,6 +192,9 @@ trap 'echo -e "\033[1;31m### Failed: Time and NTP ###\033[0m" >&2' ERR
 # Generate Locale
 arch-chroot -S /mnt sed -i '/en_US.UTF-8 UTF-8/s/^#//g' /etc/locale.gen
 arch-chroot -S /mnt locale-gen
+cat <<EOF | tee /mnt/etc/locale.conf
+LANG="${userLocale}"
+EOF
 
 trap 'echo -e "\033[1;31m### Failed: Locale Setup ###\033[0m" >&2' ERR
 
@@ -204,7 +209,7 @@ trap 'echo -e "\033[1;31m### Failed: sudo Setup ###\033[0m" >&2' ERR
 
 # Install bootloader
 arch-chroot -S /mnt bootctl install
-cat <<EOF | sudo tee /mnt/boot/loader/loader.conf
+cat <<EOF | tee /mnt/boot/loader/loader.conf
 default arch.conf
 timeout 3
 editor no
