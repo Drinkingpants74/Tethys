@@ -162,15 +162,6 @@ ShellRoot {
         id: loader_PowerMenu
         active: false
         source: "Apps/BatteryIcon/PowerMenu.qml"
-
-        Connections {
-            target: loader_PowerMenu.item
-            // function onVisibilityChanged() {
-            //     if (!loader_PowerMenu.item.visible && loader_PowerMenu.active) {
-            //         loader_PowerMenu.active = false
-            //     }
-            // }
-        }
     }
 
     // OSD — loaded on first open, stays resident (lightweight, auto-hides)
@@ -267,11 +258,8 @@ ShellRoot {
         onPressed: function() {
             if (!loader_PowerMenu.active) {
                 loader_PowerMenu.active = true
-                Qt.callLater(function() {
-                    loader_PowerMenu.item.show()
-                })
             } else {
-                loader_PowerMenu.item.toggle()
+                loader_PowerMenu.active = false
             }
         }
     }

@@ -101,7 +101,8 @@ PanelWindow {
     }
 
     function hide() {
-        visible = false
+        // visible = false
+        Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:OpenPower"')
     }
 
     function toggle() {
