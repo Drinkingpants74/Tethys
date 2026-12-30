@@ -1,5 +1,9 @@
 # Changelog
 
+## 12/30/26
+* xdg-portal - Fix Secrets not being linked to Keyring
+* Fingerprint - Add fingerprint support to Settings
+
 ## 12/28/26
 * Battery Icon - Supports Vertical & Horizontal modes | Improved Spacing | Changed Color Meanings
 * New Themes - Dark (Black) & Light (White)

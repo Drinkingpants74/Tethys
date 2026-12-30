@@ -14,7 +14,7 @@ PanelWindow {
     focusable: true
     color: "transparent" // Rectangle is Base
 
-    property int activePage: 0 // 0=Theme, 1=Network, 2=Display, 3=Power
+    property int activePage: 0 // 0=Theme, 1=Network, 2=Display, 3=Power, 4=About, 5=Fingerprint
     property var display: Hyprland.monitorFor(screen)
 
     implicitWidth: (display.width / display.scale) * 0.65
@@ -106,8 +106,20 @@ PanelWindow {
         }
 
         Widgets.Button {
-            id: aboutButton
+            id: fingerprintButton
             anchors.top: powerButton.bottom
+            anchors.left: parent.left
+            anchors.margins: 16
+            text: "Fingerprint"
+            width: 150
+            height: 75
+            onClicked: root.activePage = 5
+            enabled: root.activePage !== 5
+        }
+
+        Widgets.Button {
+            id: aboutButton
+            anchors.top: fingerprintButton.bottom
             anchors.left: parent.left
             anchors.margins: 16
             text: "About"
@@ -199,6 +211,14 @@ PanelWindow {
                 active: root.activePage === 3
                 source: "Power.qml"
                 visible: root.activePage === 3
+            }
+
+            Loader {
+                id: fingerprintLoader
+                anchors.fill: parent
+                active: root.activePage === 5
+                source: "FingerprintPage.qml"
+                visible: root.activePage === 5
             }
         }
 
