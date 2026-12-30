@@ -61,7 +61,7 @@ PanelWindow {
             id: networkButton
             anchors.top: header.bottom
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 12
             text: "Network"
             width: 150
             height: 50
@@ -73,7 +73,7 @@ PanelWindow {
             id: displayButton
             anchors.top: networkButton.bottom
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 12
             text: "Display"
             width: 150
             height: 50
@@ -85,7 +85,7 @@ PanelWindow {
             id: themeButton
             anchors.top: displayButton.bottom
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 12
             text: "Theme"
             width: 150
             height: 50
@@ -97,7 +97,7 @@ PanelWindow {
             id: powerButton
             anchors.top: themeButton.bottom
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 12
             text: "Power"
             width: 150
             height: 50
@@ -109,7 +109,7 @@ PanelWindow {
             id: fingerprintButton
             anchors.top: powerButton.bottom
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 12
             text: "Fingerprint"
             width: 150
             height: 50
@@ -121,7 +121,7 @@ PanelWindow {
             id: aboutButton
             anchors.top: fingerprintButton.bottom
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 24
             text: "About"
             width: 150
             height: 50
@@ -135,7 +135,7 @@ PanelWindow {
             id: saveButton
             anchors.bottom: parent.bottom
             anchors.left: parent.left
-            anchors.margins: 16
+            anchors.margins: 24
             text: "Apply"
             width: 64
             height: 32
@@ -153,7 +153,7 @@ PanelWindow {
             id: cancelButton
             anchors.bottom: parent.bottom
             anchors.left: saveButton.right
-            anchors.margins: 16
+            anchors.margins: 12
             text: "Cancel"
             width: 64
             height: 32
