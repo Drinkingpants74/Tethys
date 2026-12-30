@@ -41,7 +41,7 @@ PanelWindow {
             anchors.right: parent.right
             anchors.left: parent.left
             anchors.margins: 16
-            height: 100
+            height: 75
             text: "Logout"
             onClicked: Hyprland.dispatch('hl.dsp.exec_raw "logout"')
         }
@@ -65,7 +65,7 @@ PanelWindow {
             anchors.left: parent.left
             anchors.margins: 16
             text: "Reboot"
-            height: 100
+            height: 75
             onClicked: Hyprland.dispatch('hl.dsp.exec_raw "systemctl reboot"')
         }
 
@@ -76,7 +76,7 @@ PanelWindow {
             anchors.left: parent.left
             anchors.margins: 16
             text: "Shutdown"
-            height: 100
+            height: 75
             onClicked: Hyprland.dispatch('hl.dsp.exec_raw "systemctl poweroff"')
         }
 
@@ -87,7 +87,7 @@ PanelWindow {
             anchors.left: parent.left
             anchors.margins: 16
             text: "Cancel"
-            height: 100
+            height: 75
             onClicked: Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:OpenPower"')
         }
     }
