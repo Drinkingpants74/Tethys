@@ -20,7 +20,7 @@ PanelWindow {
     Rectangle {
         anchors.fill: parent
         radius: Theme.config.settings.cornerRadius
-        color: Theme.get_color(Theme.colors.base)
+        color: Theme.get_color(Theme.colors.surface)
 
         Text {
             id: label
