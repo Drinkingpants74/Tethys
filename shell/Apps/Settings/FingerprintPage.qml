@@ -16,7 +16,8 @@ Rectangle {
     color: Theme.get_color(Theme.colors.surface.darker(3.0))
 
     // ── State ──────────────────────────────────────────────────────────
-    property string currentUser: ""
+    property bool hasReader: false
+    property bool readerChecked: false
     property var registeredFingers: []
     property string lastStatus: ""
     property string lastStatusType: "" // "success" | "error" | "info"
@@ -35,34 +36,31 @@ Rectangle {
         "right-thumb"
     ]
 
+    // No username needed — fprintd tools default to ${USER}
+
     Component.onCompleted: {
-        whoamiProc.running = true
+        checkReaderProc.running = true
     }
 
     // ── Processes ──────────────────────────────────────────────────────
     Process {
-        id: whoamiProc
+        id: checkReaderProc
         running: false
-        command: ["whoami"]
+        command: ["fprintd-enroll", "--help"]
         stdout: StdioCollector {
             onStreamFinished: function() {
-                const user = StdioCollector.text.trim()
-                if (user) {
-                    root.currentUser = user
-                    listFingersProc.running = true
-                }
+                root.hasReader = true
+                listFingersProc.running = true
             }
         }
         onExited: function(code, status) {
-            if (code !== 0)
-                setStatus("Failed to get current user", "error")
+            root.readerChecked = true
         }
     }
 
     Process {
         id: listFingersProc
         running: false
-        command: ["fprintd-list", root.currentUser]
         stdout: StdioCollector {
             onStreamFinished: function() {
                 const text = StdioCollector.text
@@ -78,7 +76,7 @@ Rectangle {
     Process {
         id: enrollProc
         running: false
-        command: ["fprintd-enroll", "-f", root.currentFinger, root.currentUser]
+        command: ["fprintd-enroll", "-f", root.currentFinger]
         stdout: StdioCollector {
             onStreamFinished: function() {
                 listFingersProc.running = true
@@ -96,7 +94,7 @@ Rectangle {
     Process {
         id: verifyProc
         running: false
-        command: ["fprintd-verify", "-f", root.currentFinger, root.currentUser]
+        command: ["fprintd-verify", "-f", root.currentFinger]
         stdout: StdioCollector {
             onStreamFinished: function() {
                 // verify runs and exits; handled by onExited
@@ -113,7 +111,7 @@ Rectangle {
     Process {
         id: deleteProc
         running: false
-        command: ["fprintd-delete", root.currentFinger, root.currentUser]
+        command: ["fprintd-delete", root.currentFinger]
         stdout: StdioCollector {
             onStreamFinished: function() {
                 listFingersProc.running = true
@@ -148,27 +146,22 @@ Rectangle {
     }
 
     function startEnroll() {
-        if (!root.currentUser) return
         setStatus("Enrolling " + root.currentFinger + "...", "info")
         enrollProc.running = true
     }
 
     function startVerify() {
-        if (!root.currentUser) return
         setStatus("Verifying " + root.currentFinger + "...", "info")
         verifyProc.running = true
     }
 
     function startDelete() {
-        if (!root.currentUser) return
         setStatus("Deleting " + root.currentFinger + "...", "info")
         deleteProc.running = true
     }
 
     function refreshList() {
-        if (root.currentUser) {
-            listFingersProc.running = true
-        }
+        listFingersProc.running = true
     }
 
     // Auto-clear status after 5 seconds
@@ -185,119 +178,150 @@ Rectangle {
         anchors.margins: 16
         spacing: 16
 
-        // ── Title ──────────────────────────────────────────────
-        Text {
-            text: "Fingerprint Management"
-            font.pixelSize: 22
-            font.bold: true
-            color: Theme.colors.text
+        // ── No reader ──────────────────────────────────────────
+        ColumnLayout {
+            visible: root.readerChecked && !root.hasReader
             Layout.fillWidth: true
-        }
+            Layout.fillHeight: true
 
-        Text {
-            text: root.currentUser ? ("User: " + root.currentUser) : "Detecting user..."
-            font.pixelSize: 13
-            color: root.currentUser ? Theme.colors.text : Theme.colors.text.lighter(1.5)
-            Layout.fillWidth: true
-        }
-
-        // ── Status message ─────────────────────────────────────
-        Text {
-            id: statusText
-            text: root.lastStatus
-            font.pixelSize: 13
-            color: root.lastStatusType === "success" ? "#4ade80" :
-                   root.lastStatusType === "error" ? "#f87171" :
-                   Theme.colors.text
-            Layout.fillWidth: true
-        }
-
-        // ── Finger selector ────────────────────────────────────
-        Text {
-            text: "Finger:"
-            font.pixelSize: 13
-            font.bold: true
-            color: Theme.colors.text
-            Layout.fillWidth: true
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 8
-
-            Widgets.Dropdown {
-                id: fingerDropdown
-                items: root.availableFingers
-                currentItem: root.currentFinger
+            Text {
+                text: "No fingerprint reader detected"
+                font.pixelSize: 20
+                font.bold: true
+                color: Theme.colors.red
                 Layout.fillWidth: true
+            }
 
-                onItemSelected: function(index) {
-                    root.currentFinger = items[index]
-                }
+            Text {
+                text: "fprintd is not available on this system."
+                font.pixelSize: 13
+                color: Theme.colors.text
+                Layout.fillWidth: true
             }
         }
 
-        // ── Registered fingerprints ────────────────────────────
+        // ── Checking for reader ─────────────────────────────────
         Text {
-            text: "Registered Fingers:"
-            font.pixelSize: 13
-            font.bold: true
+            visible: !root.readerChecked
+            text: "Checking for fingerprint reader..."
+            font.pixelSize: 14
             color: Theme.colors.text
             Layout.fillWidth: true
         }
 
-        Rectangle {
+        // ── Reader available ───────────────────────────────────
+        ColumnLayout {
+            visible: root.readerChecked && root.hasReader
+
             Layout.fillWidth: true
-            Layout.preferredHeight: Math.max(60, root.registeredFingers.length * 26 + 12)
-            color: Theme.get_color(Theme.colors.base.darker(2))
-            radius: Theme.config.settings.cornerRadius
 
-            Column {
-                anchors.fill: parent
-                anchors.margins: 8
-                spacing: 2
+            // ── Title ────────────────────────────────────────
+            Text {
+                text: "Fingerprint Management"
+                font.pixelSize: 22
+                font.bold: true
+                color: Theme.colors.text
+                Layout.fillWidth: true
+            }
 
-                Repeater {
-                    model: root.registeredFingers
+            // ── Status message ───────────────────────────────
+            Text {
+                id: statusText
+                text: root.lastStatus
+                font.pixelSize: 13
+                color: root.lastStatusType === "success" ? "#4ade80" :
+                       root.lastStatusType === "error" ? "#f87171" :
+                       Theme.colors.text
+                Layout.fillWidth: true
+            }
 
-                    Text {
-                        text: "  " + modelData
-                        font.pixelSize: 13
-                        color: Theme.colors.text
+            // ── Finger selector ──────────────────────────────
+            Text {
+                text: "Finger:"
+                font.pixelSize: 13
+                font.bold: true
+                color: Theme.colors.text
+                Layout.fillWidth: true
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Widgets.Dropdown {
+                    id: fingerDropdown
+                    items: root.availableFingers
+                    currentItem: root.currentFinger
+                    Layout.fillWidth: true
+
+                    onItemSelected: function(index) {
+                        root.currentFinger = items[index]
                     }
                 }
             }
-        }
 
-        // ── Action buttons ─────────────────────────────────────
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 8
-
-            Widgets.Button {
-                text: "Enroll"
+            // ── Registered fingerprints ──────────────────────
+            Text {
+                text: "Registered Fingers:"
+                font.pixelSize: 13
+                font.bold: true
+                color: Theme.colors.text
                 Layout.fillWidth: true
-                onClicked: startEnroll()
             }
 
-            Widgets.Button {
-                text: "Verify"
+            Rectangle {
                 Layout.fillWidth: true
-                onClicked: startVerify()
+                Layout.preferredHeight: Math.max(60, root.registeredFingers.length * 26 + 12)
+                color: Theme.get_color(Theme.colors.base.darker(2))
+                radius: Theme.config.settings.cornerRadius
+
+                Column {
+                    anchors.fill: parent
+                    anchors.margins: 8
+                    spacing: 2
+
+                    Repeater {
+                        model: root.registeredFingers
+
+                        Text {
+                            text: "  " + modelData
+                            font.pixelSize: 13
+                            color: Theme.colors.text
+                        }
+                    }
+                }
             }
 
-            Widgets.Button {
-                text: "Delete"
+            // ── Action buttons ───────────────────────────────
+            RowLayout {
                 Layout.fillWidth: true
-                onClicked: startDelete()
-            }
-        }
+                spacing: 8
 
-        // ── Refresh button ─────────────────────────────────────
-        Widgets.Button {
-            text: "Refresh List"
-            Layout.fillWidth: true
-            onClicked: refreshList()
+                Widgets.Button {
+                    text: "Enroll"
+                    Layout.fillWidth: true
+                    onClicked: startEnroll()
+                }
+
+                Widgets.Button {
+                    text: "Verify"
+                    Layout.fillWidth: true
+                    onClicked: startVerify()
+                }
+
+                Widgets.Button {
+                    text: "Delete"
+                    Layout.fillWidth: true
+                    onClicked: startDelete()
+                }
+            }
+
+            // ── Refresh button ───────────────────────────────
+            Widgets.Button {
+                text: "Refresh List"
+                Layout.fillWidth: true
+                onClicked: refreshList()
+            }
         }
     }
 }
