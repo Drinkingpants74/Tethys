@@ -46,15 +46,22 @@ Rectangle {
     Process {
         id: checkReaderProc
         running: false
-        command: ["fprintd-enroll", "--help"]
+        command: ["fprintd-enroll"]
         stdout: StdioCollector {
             onStreamFinished: function() {
-                root.hasReader = true
-                listFingersProc.running = true
+                // fprintd-enroll without -f prints usage text to stdout
             }
         }
         onExited: function(code, status) {
             root.readerChecked = true
+            if (code === 1) {
+                // No device found
+                root.hasReader = false
+            } else {
+                // Device available — proceed to list registered fingers
+                root.hasReader = true
+                listFingersProc.running = true
+            }
         }
     }
 
