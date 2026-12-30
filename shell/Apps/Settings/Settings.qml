@@ -121,7 +121,7 @@ PanelWindow {
             id: aboutButton
             anchors.top: fingerprintButton.bottom
             anchors.left: parent.left
-            anchors.margins: 24
+            anchors.margins: 12
             text: "About"
             width: 150
             height: 50
@@ -153,7 +153,7 @@ PanelWindow {
             id: cancelButton
             anchors.bottom: parent.bottom
             anchors.left: saveButton.right
-            anchors.margins: 12
+            anchors.margins: 24
             text: "Cancel"
             width: 64
             height: 32
