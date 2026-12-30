@@ -88,20 +88,13 @@ PanelWindow {
             anchors.margins: 16
             text: "Cancel"
             height: 100
-            onClicked: root.hide()
+            onClicked: Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:OpenPower"')
         }
-    }
-
-
-
-    function hide() {
-        // visible = false
-        Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:OpenPower"')
     }
 
     Shortcut {
         sequence: "Escape"
-        onActivated: root.hide()
+        onActivated: Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:OpenPower"')
     }
 
 }

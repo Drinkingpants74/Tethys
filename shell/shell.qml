@@ -242,7 +242,7 @@ ShellRoot {
         }
     }
 
-    // Power Menu — load on first open, toggle thereafter, unload on close
+    // Power Menu
     GlobalShortcut {
         name: "OpenPower"
         appid: "TETHYS_SHELL"
