@@ -26,7 +26,6 @@ read driveName
 printf "Hostname: "
 read hostname
 hostname=$(echo "$hostname" | tr '[:upper:]' '[:lower:]')
-echo "${hostname}" > /etc/hostname
 
 # Determine CPU - Conver to Lower Case
 printf "CPU Brand (AMD/Intel): "
@@ -197,6 +196,8 @@ LANG="${userLocale}"
 EOF
 
 trap 'echo -e "\033[1;31m### Failed: Locale Setup ###\033[0m" >&2' ERR
+
+echo "${hostname}" > /mnt/etc/hostname
 
 # Make sudo account
 arch-chroot -S /mnt useradd -m -G wheel ${userName}
