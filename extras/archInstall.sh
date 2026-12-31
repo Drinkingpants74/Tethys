@@ -9,11 +9,11 @@ printf "Manual Partitioning (y/N): "
 read partType
 partType=$(echo "$partType" | tr '[:upper:]' '[:lower:]')
 if [ "$partType" == "y" ]; then
-    partType=true
+    partType="y"
     echo "Parition Manually Defined!"
     echo "Ensure p1 and p2 exist on drive."
 else
-    partType=false
+    partType="n"
 fi
 
 
@@ -79,7 +79,7 @@ read doEncrypt
 doEncrypt=$(echo "$doEncrypt" | tr '[:upper:]' '[:lower:]')
 encKey=""
 if [ "$doEncrypt" == "y" ] || [ "$doEncrypt" == "" ]; then
-    doEncrypt=true
+    doEncrypt="y"
     printf "Encryption Key: "
 
     while IFS= read -r -s -n1 char; do
@@ -99,7 +99,7 @@ if [ "$doEncrypt" == "y" ] || [ "$doEncrypt" == "" ]; then
 
     echo ""
 else
-    doEncrypt=false
+    doEncrypt="n"
 fi
 
 echo "Creating User:"
@@ -138,7 +138,7 @@ userLocale="en_US.UTF=8"
 timedatectl set-timezone America/New_York
 
 # Handle fdisk Setup
-if [ ! $partType ]; then
+if [ "$partType" == "n" ]; then
     sfdisk $driveName <<EOF
 label: gpt
 size=2GiB, type=U
@@ -149,7 +149,7 @@ fi
 trap 'echo -e "\033[1;31m### Failed: fdisk Setup ###\033[0m" >&2' ERR
 
 # Make File Systems
-if [ $doEncrypt ]; then
+if [ "$doEncrypt" == "y" ]; then
     echo -n "$encKey" | cryptsetup luksFormat --type luks2 -q ${driveName}p2 --key-file -
     echo -n "$encKey" | cryptsetup open ${driveName}p2 root_install  --key-file -
     mkfs.fat -F 32 ${driveName}p1
@@ -162,7 +162,7 @@ fi
 trap 'echo -e "\033[1;31m### Failed: mkfs Setup ###\033[0m" >&2' ERR
 
 # Mount Partitions for Install
-if [ $doEncrypt ]; then
+if [ "$doEncrypt" == "y" ]; then
     mount /dev/mapper/root_install /mnt
 else
     mount ${driveName}p2 /mnt
@@ -223,7 +223,7 @@ uuid=`lsblk -f | grep -i "${driveName#/dev/}p2" | grep -iEo "[^ ]*-[^ ]*"`
 trap 'echo -e "\033[1;31m### Failed: No UUID Found ###\033[0m" >&2' ERR
 
 rootLine="options root=UUID=${uuid} rw"
-if [ $doEncrypt ]; then
+if [ "$doEncrypt" == "y" ]; then
     sed -i 's/HOOKS=(base systemd /HOOKS=(base systemd sd-encrypt /' /mnt/etc/mkinitcpio.conf
     arch-chroot -S /mnt mkinitcpio -P
     rootLine="options rd.luks.name=${uuid}=root root=/dev/mapper/root rw"
