@@ -63,7 +63,7 @@ if [ "$installType" == "desktop" ]; then
     elif [ "$desktop" == "hyprland" ]; then
         extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper"
     elif [ "$desktop" == "tethys" ]; then
-        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon greetd uwsm gnome-disk-utility noto-fonts-emoji gnome-keyring jq bc wl-clip-persist ntfsprogs dosfstools exfatprogs btrfs-progs xfsprogs xdg-user-dirs"
+        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon greetd uwsm gnome-disk-utility noto-fonts-emoji gnome-keyring jq bc wl-clip-persist ntfsprogs dosfstools exfatprogs btrfs-progs xfsprogs xdg-user-dirs featherpad"
     else
         echo "No Desktop matched: ${desktop}"
     fi
@@ -147,15 +147,24 @@ fi
 
 trap 'echo -e "\033[1;31m### Failed: fdisk Setup ###\033[0m" >&2' ERR
 
+# Detect partition suffix (NVMe uses p1/p2, SATA/USB use 1/2)
+if [[ $driveName == *nvme* ]]; then
+    part1="${driveName}p1"
+    part2="${driveName}p2"
+else
+    part1="${driveName}1"
+    part2="${driveName}2"
+fi
+
 # Make File Systems
 if [ "$doEncrypt" == "y" ]; then
-    echo -n "$encKey" | cryptsetup luksFormat --type luks2 -q ${driveName}p2 --key-file -
-    echo -n "$encKey" | cryptsetup open ${driveName}p2 root_install  --key-file -
-    mkfs.fat -F 32 ${driveName}p1
+    echo -n "$encKey" | cryptsetup luksFormat --type luks2 -q "${part2}" --key-file -
+    echo -n "$encKey" | cryptsetup open "${part2}" root_install  --key-file -
+    mkfs.fat -F 32 "${part1}"
     mkfs.ext4 /dev/mapper/root_install
 else
-    mkfs.fat -F 32 ${driveName}p1
-    mkfs.ext4 ${driveName}p2
+    mkfs.fat -F 32 "${part1}"
+    mkfs.ext4 "${part2}"
 fi
 
 trap 'echo -e "\033[1;31m### Failed: mkfs Setup ###\033[0m" >&2' ERR
@@ -164,9 +173,9 @@ trap 'echo -e "\033[1;31m### Failed: mkfs Setup ###\033[0m" >&2' ERR
 if [ "$doEncrypt" == "y" ]; then
     mount /dev/mapper/root_install /mnt
 else
-    mount ${driveName}p2 /mnt
+    mount "${part2}" /mnt
 fi
-mount --mkdir ${driveName}p1 /mnt/boot
+mount --mkdir "${part1}" /mnt/boot
 
 trap 'echo -e "\033[1;31m### Failed: Mount Failed ###\033[0m" >&2' ERR
 
@@ -219,7 +228,11 @@ EOF
 trap 'echo -e "\033[1;31m### Failed: Installing Bootloader ###\033[0m" >&2' ERR
 
 # Gets UUID of Root from Drive Path
-uuid=`lsblk -f | grep -i "${driveName#/dev/}p2" | grep -iEo "[^ ]*-[^ ]*"`
+# uuid=`lsblk -f | grep -i "${driveName#/dev/}p2" | grep -iEo "[^ ]*-[^ ]*"`
+
+# Strip /dev/ and use the correct partition name
+part2_short="${part2#/dev/}"
+uuid=$(lsblk -f | grep -i "$part2_short" | grep -iEo "[^ ]*-[^ ]*")
 
 trap 'echo -e "\033[1;31m### Failed: No UUID Found ###\033[0m" >&2' ERR
 
