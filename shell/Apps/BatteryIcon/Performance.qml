@@ -5,7 +5,7 @@ import QtQuick.Controls
 import QtQml.Models
 import Quickshell
 import Quickshell.Hyprland
-import Quickshell.Services.UPower
+import Quickshell.Services.UPower as UPower
 import qs.Universe
 
 
@@ -110,7 +110,7 @@ PopupWindow {
                 implicitHeight: 48
                 implicitWidth: 48
                 radius: Theme.config.settings.cornerRadius
-                color: Theme.colors.blue
+                color: UPower.hasPerformanceProfile ? Theme.colors.blue : Theme.colors.red + "44"
 
                 Text {
                     anchors.centerIn: parent
@@ -121,6 +121,7 @@ PopupWindow {
 
                 MouseArea {
                     anchors.fill: parent
+                    enabled: UPower.hasPerformanceProfile
                     onClicked: Hyprland.dispatch('hl.dsp.exec_raw "powerprofilesctl set performance"')
                     cursorShape: Qt.PointingHandCursor
                 }

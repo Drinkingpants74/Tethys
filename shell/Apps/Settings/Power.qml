@@ -86,6 +86,7 @@ Rectangle {
                             return Theme.colors.blue
                         }
                         property bool isActive: UPower.PowerProfiles.profile === modelData
+                        property bool isDisabled: modelData === "performance" && !UPower.hasPerformanceProfile
 
                         color: isActive ? profileColor + "33" : Theme.get_color(Theme.colors.base)
                         border.width: 1
@@ -119,6 +120,7 @@ Rectangle {
                         MouseArea {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
+                            enabled: !isDisabled
                             onClicked: {
                                 Hyprland.dispatch('hl.dsp.exec_raw "powerprofilesctl set ' + modelData + '"')
                             }
