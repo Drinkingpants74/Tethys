@@ -257,7 +257,7 @@ if [ "$desktop" == "tethys" ]; then
     arch-chroot -S /mnt yay -y --gendb
     rm -r /mnt/home/${userName}/yay-bin
 
-    arch-chroot -S /mnt xdg-user-dirs-update
+    arch-chroot -S -u "${userName}" /mnt xdg-user-dirs-update
 fi
 
 # Enable systemd Services
