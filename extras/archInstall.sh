@@ -224,7 +224,7 @@ trap 'echo -e "\033[1;31m### Failed: No UUID Found ###\033[0m" >&2' ERR
 
 rootLine="options root=UUID=${uuid} rw"
 if [ $doEncrypt ]; then
-    sed -i 's/HOOKS=(base /HOOKS=(base sd-encrypt /' /mnt/etc/mkinitcpio.conf
+    sed -i 's/HOOKS=(base systemd /HOOKS=(base systemd sd-encrypt /' /mnt/etc/mkinitcpio.conf
     arch-chroot -S /mnt mkinitcpio -P
     rootLine="options rd.luks.name=${uuid}=root root=/dev/mapper/root rw"
 fi

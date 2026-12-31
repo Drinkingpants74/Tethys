@@ -399,7 +399,7 @@ Rectangle {
 
                             MouseArea {
                                 anchors.fill: parent
-                                onClicked: root.submitPassword()
+                                onClicked: root.submitPassword(pwField.text)
                                 cursorShape: Qt.PointingHandCursor
                             }
                         }
