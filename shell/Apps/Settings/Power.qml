@@ -68,7 +68,9 @@ Rectangle {
                 Repeater {
                     model: ["power-saver", "balanced", "performance"]
 
-                    Rectangle {
+                    delegate: Rectangle {
+                        required property var modelData
+                        required property int index
                         width: (parent.width - 16) / 3
                         height: 64
                         radius: Theme.config.settings.cornerRadius
@@ -173,7 +175,7 @@ Rectangle {
                     to: 600
                     value: Theme.config.settings.lockTime
                     stepSize: 5
-                    activeFocusOnPress: true
+                    // activeFocusOnPress: true
 
                     handle: Rectangle {
                         x: lockTimeSlider.leftPadding + lockTimeSlider.handlePosition * (lockTimeSlider.availableWidth - width)
@@ -240,7 +242,7 @@ Rectangle {
                     to: 3600
                     value: Theme.config.settings.idleTime
                     stepSize: 30
-                    activeFocusOnPress: true
+                    // activeFocusOnPress: true
 
                     handle: Rectangle {
                         x: idleTimeSlider.leftPadding + idleTimeSlider.handlePosition * (idleTimeSlider.availableWidth - width)
@@ -294,7 +296,9 @@ Rectangle {
                 Repeater {
                     model: ["horizontal", "vertical"]
 
-                    Rectangle {
+                    delegate: Rectangle {
+                        required property var modelData
+                        required property int index
                         width: (parent.width - 8) / 2
                         height: 56
                         radius: Theme.config.settings.cornerRadius
