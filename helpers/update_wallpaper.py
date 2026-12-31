@@ -24,7 +24,7 @@ def _copy_default_config():
         dst.write(content)
 
 
-def _update_wallpaper_block(content, wallpaper_path, monitor_names):
+def _update_wallpaper_block(content, wallpaper_path):
     """Update the wallpaper block in hyprpaper.conf with the new path."""
     new_block = f"wallpaper {{\n    path = {wallpaper_path}\n    fit_mode = cover\n}}"
     return re.sub(
@@ -58,7 +58,7 @@ def update_wallpaper():
         content = f.read()
 
     # Update the wallpaper block with detected monitors
-    content = _update_wallpaper_block(content, wallpaper, monitor_names)
+    content = _update_wallpaper_block(content, wallpaper)
 
     # Ensure file ends with a single newline
     content = content.rstrip("\n") + "\n"

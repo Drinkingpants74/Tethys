@@ -27,7 +27,7 @@ ShellRoot {
         // preload: true
         blockLoading: true
         watchChanges: true
-        blockWrites: true
+        blockWrites: false
         onLoaded: Theme.onConfigLoaded(configFile.text())
         onLoadFailed: Theme.onConfigFailed()
         onFileChanged: configFile.reload()

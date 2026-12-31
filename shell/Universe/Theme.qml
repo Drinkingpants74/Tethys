@@ -81,12 +81,7 @@ Singleton {
 
     // Fonts
     readonly property string textFont: "Sans"
-    property FontLoader iconFont: FontLoader {
-        id: iconsFont
-    }
-
-    // Panel icon size
-    property int icon_size: 18
+    property FontLoader iconFont: FontLoader { id: iconsFont }
 
     // Available Themes — auto-populated from `quickshell/themes/*.json`
     FolderListModel {

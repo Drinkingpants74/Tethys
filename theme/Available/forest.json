@@ -1,5 +1,6 @@
 {
   "name": "Forest",
+  "style": "dark",
   "colors": {
     "base": "#1b2e23",
     "surface": "#0f1f16",

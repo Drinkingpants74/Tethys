@@ -1,5 +1,6 @@
 {
   "name": "Midnight",
+  "style": "dark",
   "colors": {
     "base": "#1a1b26",
     "surface": "#0f0f1a",

@@ -28,6 +28,8 @@ declare magenta="$(json_val '.palette.magenta')"
 declare cyan="$(json_val '.palette.cyan')"
 declare white="$(json_val '.palette.white')"
 
+gsettings set org.gnome.desktop.interface color-scheme "prefer-$(json_val '.style')"
+
 # Get template directory (same directory as this script, relative to script location)
 template_dir="/usr/share/Tethys/theme/Templates"
 

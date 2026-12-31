@@ -1,5 +1,6 @@
 {
   "name": "Dark",
+  "style": "dark",
   "colors": {
     "base": "#1c1c1c",
     "surface": "#262626",

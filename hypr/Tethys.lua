@@ -1,7 +1,5 @@
 -- Learn how to configure Hyprland: https://wiki.hypr.land/Configuring/Start/
 
-hl.env("GDK_SCALE", "2")
-
 -- Launch Quickshell
 hl.on("hyprland.start", function()
     hl.exec_cmd("wl-clip-persist --clipboard regular")
