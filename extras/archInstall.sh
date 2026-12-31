@@ -252,10 +252,10 @@ if [ "$desktop" == "tethys" ]; then
     /mnt/usr/share/Tethys/extras/root-install.sh ${userName} "/mnt"
 
     # Install YAY for Pi Agent + Brave
-    arch-chroot -S /mnt git clone https://aur.archlinux.org/yay-bin.git /home/${userName}/yay-bin
+    arch-chroot -S -u "${userName}" /mnt git clone https://aur.archlinux.org/yay-bin.git /home/${userName}/yay-bin
     arch-chroot -S -u "${userName}" /mnt bash -c 'cd ~/yay-bin && makepkg -s --noconfirm'
-    arch-chroot -S /mnt pacman -U --noconfirm /home/${userName}/yay-bin/*.pkg.tar.zst
-    arch-chroot -S /mnt yay -Y --gendb
+    arch-chroot -S /mnt bash -c "pacman -U --noconfirm /home/${userName}/yay-bin/*.pkg.tar.zst"
+    arch-chroot -S -u "${userName}" /mnt yay -Y --gendb
     rm -r /mnt/home/${userName}/yay-bin
 
     arch-chroot -S -u "${userName}" /mnt xdg-user-dirs-update
@@ -268,7 +268,7 @@ if [ "$installType" == "server" ]; then
     arch-chroot -S /mnt systemctl enable sshd
 else
     arch-chroot -S /mnt systemctl enable upower power-profiles-daemon greetd
-    arch-chroot -S /mnt systemctl --user enable hyprpaper 
+    arch-chroot -S -u "${userName}" /mnt systemctl --user enable hyprpaper 
 fi
 
 echo -e "\033[1;32m### Install Complete! ###\033[0m"
