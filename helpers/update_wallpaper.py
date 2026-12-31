@@ -26,7 +26,7 @@ def _copy_default_config():
 
 def _update_wallpaper_block(content, wallpaper_path):
     """Update the wallpaper block in hyprpaper.conf with the new path."""
-    new_block = f"wallpaper {{\n    path = {wallpaper_path}\n    fit_mode = cover\n}}"
+    new_block = f"wallpaper {{\n    monitor = *\n    path = {wallpaper_path}\n    fit_mode = cover\n}}"
     return re.sub(
         r"wallpaper\s*\{[^}]+\}",
         new_block,

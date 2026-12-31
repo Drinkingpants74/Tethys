@@ -6,7 +6,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("udiskie")
     hl.exec_cmd("/usr/share/Tethys/helpers/loadSettings.sh")
     hl.exec_cmd("qs -p /usr/share/Tethys/shell")
-    hl.exec_cmd("hyprpaper")
+--    hl.exec_cmd("hyprpaper")
 end)
 
 -- External Files

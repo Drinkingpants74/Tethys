@@ -257,9 +257,8 @@ arch-chroot -S /mnt systemctl enable NetworkManager systemd-boot-update systemd-
 if [ "$installType" == "server" ]; then
     arch-chroot -S /mnt systemctl enable sshd
 else
-    arch-chroot -S /mnt systemctl enable upower
-    arch-chroot -S /mnt systemctl enable power-profiles-daemon
-    arch-chroot -S /mnt systemctl enable greetd
+    arch-chroot -S /mnt systemctl enable upower power-profiles-daemon greetd
+    arch-chroot -S /mnt systemctl --user enable hyprpaper 
 fi
 
 echo -e "\033[1;32m### Install Complete! ###\033[0m"

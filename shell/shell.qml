@@ -30,7 +30,10 @@ ShellRoot {
         blockWrites: false
         onLoaded: Theme.onConfigLoaded(configFile.text())
         onLoadFailed: Theme.onConfigFailed()
-        onFileChanged: configFile.reload()
+        onFileChanged: {
+	    configFile.reload()
+	    Hyprland.dispatch('hl.dsp.exec_raw "/usr/share/Tethys/helpers/updateShell.sh"')
+	}
         // onSaved: configFile.reload()
     }
 
