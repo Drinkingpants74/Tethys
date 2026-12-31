@@ -172,7 +172,7 @@ mount --mkdir ${driveName}p1 /mnt/boot
 trap 'echo -e "\033[1;31m### Failed: Mount Failed ###\033[0m" >&2' ERR
 
 # Install Base System
-pacstrap -K /mnt base linux linux-headers linux-firmware networkmanager nano sudo git clang gcc python3 bash-completion ${cpuBrand}-ucode ${extraInstall}
+pacstrap -K /mnt base base-devel linux linux-headers linux-firmware networkmanager nano sudo git clang gcc python3 bash-completion ${cpuBrand}-ucode ${extraInstall}
 
 trap 'echo -e "\033[1;31m### Failed: pacstrap Install ###\033[0m" >&2' ERR
 
@@ -249,6 +249,12 @@ if [ "$desktop" == "tethys" ]; then
     arch-chroot -S /mnt chown -R ${userName}:${userName} /usr/share/Tethys
     arch-chroot -S /mnt git config --global --add safe.directory /usr/share/Tethys
     /mnt/usr/share/Tethys/extras/root-install.sh ${userName} "/mnt"
+
+    # Install YAY for Pi Agent + Brave
+    arch-chroot -S /mnt git clone https://aur.archlinux.org/yay-bin.git /home/${userName}/yay-bin && cd yay-bin && runuser -u ${userName} makepkg
+    arch-chroot -S /mnt pacman -U --noconfirm /home/${userName}/yay-bin/*.pkg.tar.zst
+    arch-chroot -S /mnt yay -y --gendb
+    rm -r /mnt/home/${userName}/yay-bin
 fi
 
 # Enable systemd Services
