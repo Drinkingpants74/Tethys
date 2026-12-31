@@ -252,9 +252,10 @@ if [ "$desktop" == "tethys" ]; then
     /mnt/usr/share/Tethys/extras/root-install.sh ${userName} "/mnt"
 
     # Install YAY for Pi Agent + Brave
-    arch-chroot -S /mnt git clone https://aur.archlinux.org/yay-bin.git /home/${userName}/yay-bin && cd yay-bin && runuser -u ${userName} makepkg
+    arch-chroot -S /mnt git clone https://aur.archlinux.org/yay-bin.git /home/${userName}/yay-bin
+    arch-chroot -S -u "${userName}" /mnt bash -c 'cd ~/yay-bin && makepkg -s --noconfirm'
     arch-chroot -S /mnt pacman -U --noconfirm /home/${userName}/yay-bin/*.pkg.tar.zst
-    arch-chroot -S /mnt yay -y --gendb
+    arch-chroot -S /mnt yay -Y --gendb
     rm -r /mnt/home/${userName}/yay-bin
 
     arch-chroot -S -u "${userName}" /mnt xdg-user-dirs-update
