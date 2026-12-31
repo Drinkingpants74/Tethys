@@ -15,7 +15,7 @@ PanelWindow {
     color: "transparent" // Rectangle is Base
 
     implicitWidth: 300
-    implicitHeight: 520
+    implicitHeight: 480
 
     Rectangle {
         anchors.fill: parent
@@ -52,7 +52,7 @@ PanelWindow {
             anchors.right: parent.right
             anchors.left: parent.left
             anchors.margins: 12
-            height: 100
+            height: 75
             text: "Suspend"
             onClicked: Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:LidClose"')
             // Hyprland.dispatch('hl.dsp.exec_raw "systemctl suspend"')
