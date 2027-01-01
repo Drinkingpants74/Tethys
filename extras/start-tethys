@@ -1,7 +1,11 @@
 #!/bin/bash
 
 ## Update System before Start
-cd /usr/share/Tethys
-git pull
+# cd /usr/share/Tethys
+# git pull
+
+if ! systemctl is-active --quiet --user hyprpaper.service; then
+    systemctl --user enable --now hyprpaper.service
+fi
 
 exec /usr/share/Tethys/extras/launch-tethys

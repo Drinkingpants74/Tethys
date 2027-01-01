@@ -35,6 +35,7 @@ PanelWindow {
     SearchField {
         id: searchField
 
+        focus: visible
         anchors {
             top: parent.top
             left: parent.left
@@ -111,8 +112,7 @@ PanelWindow {
                 id: rect
                 anchors.fill: parent
                 radius: 6
-                color: mouse.containsMouse
-                // resultsList.currentIndex === app.index
+                color: resultsList.currentIndex === app.index
                     ? Theme.get_color(Theme.colors.accent.lighter(1.5))
                     : "transparent"
             }
@@ -176,12 +176,9 @@ PanelWindow {
                     })
                 }
                 onHoveredChanged: {
-                    rect.color = mouse.containsMouse
-                        ? Theme.get_color(Theme.colors.accent.lighter(1.5))
-                        : "transparent"
-                    // Bold the app name text on hover
-                    nameText.font.bold = mouse.containsMouse
-                        ? true : false
+                    if (mouse.containsMouse) {
+                        resultsList.currentIndex = app.index
+                    }
                 }
             }
         }
@@ -200,7 +197,7 @@ PanelWindow {
     function filterApps(query) {
         resultsModel.clear()
 
-        var temp = appList.values || []
+        var temp = DesktopEntries.applications.values || []
 
         var apps = []
 
@@ -351,34 +348,27 @@ PanelWindow {
         searchField.text = ""
         filterApps("")
         // Pre-populate tag suggestions in the placeholder
-        if (availableTags.length > 0) {
-            // Show a few example tags as hints
-            var examples = availableTags.slice(0, 5)
-            var hint = examples.map(cleanupCategory).join(", ")
-            searchField.placeholderText = "Search applications by name, category, or keyword... (" + hint + ")"
-        }
+        // if (availableTags.length > 0) {
+        //     // Show a few example tags as hints
+        //     var examples = availableTags.slice(0, 5)
+        //     var hint = examples.map(cleanupCategory).join(", ")
+        //     searchField.placeholderText = "Search applications by name, category, or keyword... (" + hint + ")"
+        // }
     }
 
     function hide() {
-        visible = false
+        // visible = false
         // enabled = false
-        searchField.text = ""
-        filterApps("")
+        // searchField.text = ""
+        // filterApps("")
+        Hyprland.dispatch('hl.dsp.global "TETHYS_SHELL:OpenLauncher"')
     }
 
     function toggle() {
         visible ? hide() : show()
     }
 
-    Connections {
-        target: DesktopEntries
-        function onApplicationsChanged() {
-            // Desktop entries list changed; re-filter
-            if (root.visible) {
-                root.filterApps(searchField.text)
-            }
-        }
-    }
+
 
     Shortcut {
         sequence: "Escape"
@@ -400,6 +390,24 @@ PanelWindow {
                 }
             }
             root.hide()
+        }
+    }
+
+    Shortcut {
+        sequence: "Up"
+        onActivated: {
+            if (resultsList.count > 0) {
+                resultsList.currentIndex = Math.max(0, resultsList.currentIndex - 1)
+            }
+        }
+    }
+
+    Shortcut {
+        sequence: "Down"
+        onActivated: {
+            if (resultsList.count > 0) {
+                resultsList.currentIndex = Math.min(resultsList.count - 1, resultsList.currentIndex + 1)
+            }
         }
     }
 

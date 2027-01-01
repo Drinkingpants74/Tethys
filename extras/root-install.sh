@@ -20,6 +20,8 @@ if [ ! -f $startingDir/etc/pam.d/tethys-password ]; then
     cp $startingDir/usr/share/Tethys/extras/tethys-password $startingDir/etc/pam.d/
 fi
 
+/usr/share/Tethys/extras/10-fprintd.rules
+
 if [ ! -f $startingDir/etc/pam.d/tethys-fingerprint ]; then
     cp $startingDir/usr/share/Tethys/extras/tethys-fingerprint $startingDir/etc/pam.d/
 fi
@@ -30,6 +32,15 @@ if [ ! -d $startingDir/etc/greetd/ ]; then
     mkdir -p $startingDir/etc/greetd/
 fi
 cp $startingDir/usr/share/Tethys/extras/greetd.toml $startingDir/etc/greetd/config.toml
+
+
+if [ ! -f "$startingDir/etc/polkit-1/rules.d/10-fprintd.rules" ]; then
+    if [ ! -d "$startingDir/etc/polkit-1/rules.d/" ]; then
+        mkdir -p "$startingDir/etc/polkit-1/rules.d/"
+    fi
+    cp $startingDir/usr/share/Tethys/extras/10-fprintd.rules "$startingDir/etc/polkit-1/rules.d/"
+fi
+
 
 if [ ! -d "$startingDir/home/${1}/.config/tethys/" ]; then
     mkdir -p "$startingDir/home/${1}/.config/tethys/"

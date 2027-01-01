@@ -131,7 +131,7 @@ Singleton {
     // Session Lock Timer
     Timer {
         id: suspendTimer
-        interval: 60
+        interval: 60000
         repeat: false
         onTriggered: {
             if ((screensaver.active) && (root.displayOff)) {

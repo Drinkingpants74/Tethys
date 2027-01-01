@@ -63,7 +63,7 @@ if [ "$installType" == "desktop" ]; then
     elif [ "$desktop" == "hyprland" ]; then
         extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper"
     elif [ "$desktop" == "tethys" ]; then
-        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon greetd uwsm gnome-disk-utility noto-fonts-emoji gnome-keyring jq bc wl-clip-persist ntfsprogs dosfstools exfatprogs btrfs-progs xfsprogs xdg-user-dirs featherpad"
+        extraInstall="hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk networkmanager brightnessctl foot fprintd polkit ttf-liberation pipewire wireplumber pipewire-pulse pipewire-alsa qt5-wayland qt6-wayland udiskie luciole quickshell wl-clipboard ffmpeg ffmpegthumbnailer fastfetch btop hyprshot hyprpaper upower power-profiles-daemon greetd uwsm gnome-disk-utility noto-fonts-emoji gnome-keyring jq bc wl-clip-persist ntfsprogs dosfstools exfatprogs btrfs-progs xfsprogs xdg-user-dirs featherpad libatomic"
     else
         echo "No Desktop matched: ${desktop}"
     fi
@@ -126,7 +126,7 @@ done
 echo ""
 
 # Pick Locale
-userLocale="en_US.UTF=8"
+userLocale="en_US.UTF-8"
 
 # Install CUDA/ROCm
 ## To Fix
@@ -281,7 +281,7 @@ if [ "$installType" == "server" ]; then
     arch-chroot -S /mnt systemctl enable sshd
 else
     arch-chroot -S /mnt systemctl enable upower power-profiles-daemon greetd
-    arch-chroot -S -u "${userName}" /mnt systemctl --user enable hyprpaper 
+    arch-chroot -S -u "${userName}" /mnt systemctl --user enable hyprpaper
 fi
 
 echo -e "\033[1;32m### Install Complete! ###\033[0m"

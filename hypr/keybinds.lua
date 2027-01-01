@@ -57,6 +57,7 @@ hl.bind("Super + W", hl.dsp.send_shortcut({ mods = "Ctrl", key = "W" }), { descr
 
 -- App Controls
 hl.bind("Super + S", hl.dsp.send_shortcut({ mods = "Ctrl", key = "S" }))
+hl.bind("Super + R", hl.dsp.send_shortcut({ mods = "Ctrl", key = "R" }))
 hl.bind("Super + T", hl.dsp.send_shortcut({ mods = "Ctrl", key = "T" }))
 hl.bind("Super + B", hl.dsp.send_shortcut({ mods = "Ctrl", key = "B" }))
 hl.bind("Super + F", hl.dsp.send_shortcut({ mods = "Ctrl", key = "F" }))

@@ -1,5 +1,11 @@
 # Changelog
 
+## 12/31/26
+* Display Settings - Hitting "apply" in Settings now saves to `monitors.conf`
+* PAM/Polkit - Improved popup reliability
+* App Launcher - Unified Highlighting | Arrow Keys can now move through list
+* Wallpaper - Added Check to ensure `hyprpaper` systemd service is running on start
+
 ## 12/30/26
 * xdg-portal - Fix Secrets not being linked to Keyring
 * Fingerprint - Add fingerprint support to Settings

@@ -8,7 +8,6 @@ import QtQuick.Controls
 import qs.Apps.Notifications
 
 
-
 PanelWindow {
     id: root
 
@@ -18,6 +17,7 @@ PanelWindow {
     implicitHeight: 128
 
     color: "transparent"
+    visible: true
     focusable: true
     // WlrLayershell.layer: WlrLayer.Overlay
     // WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
@@ -53,6 +53,7 @@ PanelWindow {
             // root.passField.placeholderText = String(message)
         }
     }
+
     Connections {
         id: polConn
         target: PolkitService
@@ -82,41 +83,6 @@ PanelWindow {
             root.passField.placeholderText = message ? message : ""
         }
     }
-//     Connections {
-//         target: IdleScreen
-//
-//         function onGetPassword(prompt) {
-//             root.prompt.text = prompt ? prompt : "Enter Password"
-//             root.passField.placeholderText = prompt ? prompt : "Enter Password"
-//             root.passField.enabled = true
-//             root.passField.focus = true
-//         }
-//
-//         function onAuthSucceeded() {
-//             root.hide()
-//             root.set_service("none")
-//         }
-//
-//         function onAuthFailed() {
-//             root.passField.enabled = true
-//             root.passField.selectAll()
-//             root.prompt.text = "Authentication failed. Try again."
-//             NotificationManager.addNotification({
-//                 id: Date.now(),
-//                 summary: "Idle Screen: Locked",
-//                 body: "Authentication failed",
-//                 appName: "Tethys Shell",
-//                 closed: false,
-//                 dismiss: function() { this.closed = true },
-//                 expire: function() { this.closed = true }
-//             })
-//         }
-//
-//         function onPamError(message) {
-//             root.passField.enabled = true
-//             root.prompt.text = message
-//         }
-//     }
 
     Rectangle {
         id: bkg

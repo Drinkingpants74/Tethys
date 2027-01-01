@@ -58,6 +58,12 @@ Rectangle {
         }
     }
 
+    Process {
+        id: updateMonitorConf
+        running: false
+        command: ["/usr/share/Tethys/helpers/displaySettings.sh"]
+    }
+
     // onCurrentMonitorChanged: set_values()
 
     // ── Layout ──
@@ -290,6 +296,9 @@ Rectangle {
         if (root.pendingColorMode !== root.currentColorMode) {
             Hyprland.dispatch("hl.monitor({ output = '" + monitor + "', mode = '" + mode + "', position = 'auto', scale = " + scale + ", cm = '" + root.pendingColorMode + "' })")
         }
+
+        // Save to monitors.conf
+        updateMonitorConf.running = true
 
         // Re-read monitor state from disk to refresh all values
         monitorInfoProc.running = false

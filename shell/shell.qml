@@ -68,29 +68,43 @@ ShellRoot {
     // Polkit Detector
     Connections {
         target: PolkitService
-        function onGetResponseRequired(responseRequired) {
-            if (responseRequired && !loader_Pass.active) {
-                loader_Pass.active = true
-                Qt.callLater(function() {
-                    loader_Pass.item.show()
-                    loader_Pass.item.set_service("POL")
-                })
+
+        function onGetIsActive(active) {
+            if (active) {
+                if (!loader_Pass.active) {
+                    loader_Pass.active = true
+                    Qt.callLater(function() {
+                        loader_Pass.item.set_service("POL")
+                    })
+                }
+            } else {
+                loader_Pass.active = false
             }
         }
+
+        // function onGetResponseRequired(responseRequired) {
+        //     if (responseRequired && !loader_Pass.active) {
+        //         loader_Pass.active = true
+        //         Qt.callLater(function() {
+        //             loader_Pass.item.show()
+        //             loader_Pass.item.set_service("POL")
+        //         })
+        //     }
+        // }
+
         function onAuthenticated() {
             if (loader_Pass.item) {
-                loader_Pass.item.hide()
-                loader_Pass.item.set_service("none")
                 loader_Pass.active = false
             }
         }
-        function onFailed(reason) {
-            if (loader_Pass.item) {
-                loader_Pass.item.hide()
-                loader_Pass.item.set_service("none")
-                loader_Pass.active = false
-            }
-        }
+        //
+        // function onFailed(reason) {
+        //     if (loader_Pass.item) {
+        //         loader_Pass.item.hide()
+        //         loader_Pass.item.set_service("none")
+        //         loader_Pass.active = false
+        //     }
+        // }
     }
 
     // Pam Detector
@@ -100,23 +114,17 @@ ShellRoot {
         function onStart() {
             if (!loader_Pass.active) {
                 loader_Pass.active = true
-                Qt.callLater(function() {
-                    loader_Pass.item.show()
-                    loader_Pass.item.set_service("PAM")
-                })
             }
         }
         function onStop() {
             if (loader_Pass.active) {
-                loader_Pass.item.set_service("none")
                 loader_Pass.active = false
             }
         }
 
         function onAuthenticated() {
-            if (loader_Pass.item) {
-                loader_Pass.item.hide()
-                loader_Pass.item.set_service("none")
+            if (loader_Pass.active) {
+                loader_Pass.active = false
             }
         }
         function onFailed(reason) {
@@ -128,22 +136,31 @@ ShellRoot {
     }
 
 
-    // App Launcher — always resident, triggered frequently
-    LazyLoader {
+    // App Launcher — loaded on demand, destroyed when hidden
+    Loader {
         id: loader_AppLauncher
-        loading: true
+        active: false
+        source: "Apps/AppLauncher/Launcher.qml"
 
-        Launcher {
-            id: appLauncher
-            WlrLayershell.namespace: "blurPanel"
-
-            onAppLaunchRequested: function(entry) {
-                // entry is a model item {id, name, icon, exec}
+        onActiveChanged: {
+            if (active && item) {
+                item.show()
+                Qt.callLater(function() { item.searchField.forceActiveFocus() })
+            } else {
+                item.hide()
+            }
+        }
+        Connections {
+            target: loader_AppLauncher.item
+            function onAppLaunchRequested(entry) {
                 var desktopEntry = DesktopEntries.byId(entry.id)
                 if (desktopEntry) {
                     desktopEntry.execute()
                 }
-                appLauncher.hide()
+                loader_AppLauncher.active = false
+            }
+            function onHideRequested() {
+                loader_AppLauncher.active = false
             }
         }
     }
@@ -228,7 +245,14 @@ ShellRoot {
         name: "OpenLauncher"
         appid: "TETHYS_SHELL"
         description: "Opens App Launcher"
-        onPressed: loader_AppLauncher.item.toggle()
+        onPressed: function() {
+            if (!loader_AppLauncher.active) {
+                loader_AppLauncher.active = true
+                Qt.callLater(function() { item.show() })
+            } else {
+                loader_AppLauncher.active = false
+            }
+        }
     }
 
     // Settings — load on first open, toggle thereafter, unload on close

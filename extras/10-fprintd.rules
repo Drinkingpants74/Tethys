@@ -1,0 +1,8 @@
+// Grant fingerprint device access to users in the "empower" group.
+// Copy this file to /etc/polkit-1/rules.d/ during installation.
+
+polkit.addRule(function(action, subject) {
+    if (subject.isInGroup("empower") && action.id.indexOf("net.reactivated.fprint.") == 0) {
+        return polkit.Result.YES;
+    }
+});
