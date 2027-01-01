@@ -145,17 +145,29 @@ ShellRoot {
         onActiveChanged: {
             if (active && item) {
                 item.show()
-                Qt.callLater(function() { item.searchField.forceActiveFocus() })
-            } else {
-                item.hide()
             }
         }
+
         Connections {
             target: loader_AppLauncher.item
             function onAppLaunchRequested(entry) {
+                console.log("[Launcher] Launch requested:", JSON.stringify(entry))
                 var desktopEntry = DesktopEntries.byId(entry.id)
+                console.log("[Launcher] DesktopEntry for id '" + entry.id + "':", desktopEntry)
                 if (desktopEntry) {
-                    desktopEntry.execute()
+                    console.log("[Launcher] Exec:", desktopEntry.execString)
+                    console.log("[Launcher] Command (parsed):", desktopEntry.command)
+                    console.log("[Launcher] runInTerminal:", desktopEntry.runInTerminal)
+                    console.log("[Launcher] workingDirectory:", desktopEntry.workingDirectory)
+                    console.log("[Launcher] desktopEntry path:", desktopEntry.path)
+                    try {
+                        desktopEntry.execute()
+                        console.log("[Launcher] execute() returned OK")
+                    } catch (e) {
+                        console.log("[Launcher] execute() threw:", e)
+                    }
+                } else {
+                    console.log("[Launcher] No desktop entry found for id:", entry.id)
                 }
                 loader_AppLauncher.active = false
             }
@@ -235,9 +247,7 @@ ShellRoot {
         name: "TEST"
         appid: "TETHYS_SHELL"
         description: "Used to Test"
-        onPressed: {
-            loader_Login.active = true
-        }
+        // onPressed: { loader_Login.active = true }
     }
 
     // Launcher Open
@@ -245,14 +255,7 @@ ShellRoot {
         name: "OpenLauncher"
         appid: "TETHYS_SHELL"
         description: "Opens App Launcher"
-        onPressed: function() {
-            if (!loader_AppLauncher.active) {
-                loader_AppLauncher.active = true
-                Qt.callLater(function() { item.show() })
-            } else {
-                loader_AppLauncher.active = false
-            }
-        }
+        onPressed: function() { loader_AppLauncher.active = !loader_AppLauncher.active }
     }
 
     // Settings — load on first open, toggle thereafter, unload on close
@@ -260,13 +263,7 @@ ShellRoot {
         name: "OpenSettings"
         appid: "TETHYS_SHELL"
         description: "Opens Settings App"
-        onPressed: function() {
-            if (!loader_SettingsWindow.active) {
-                loader_SettingsWindow.active = true
-            } else {
-                loader_SettingsWindow.active = false
-            }
-        }
+        onPressed: function() { loader_SettingsWindow.active = !loader_SettingsWindow.active }
     }
 
     // Power Menu
@@ -274,40 +271,21 @@ ShellRoot {
         name: "OpenPower"
         appid: "TETHYS_SHELL"
         description: "Opens PowerMenu"
-        onPressed: function() {
-            if (!loader_PowerMenu.active) {
-                loader_PowerMenu.active = true
-            } else {
-                loader_PowerMenu.active = false
-            }
-        }
+        onPressed: function() { loader_PowerMenu.active = !loader_PowerMenu.active }
     }
 
     GlobalShortcut {
         name: "OpenKeybinds"
         appid: "TETHYS_SHELL"
         description: "Opens Keybind Viewer"
-        onPressed: function() {
-            if (!loader_Keybinds.active) {
-                loader_Keybinds.active = true
-            } else {
-                loader_Keybinds.active = false
-            }
-        }
+        onPressed: function() { loader_Keybinds.active = !loader_Keybinds.active }
     }
 
     GlobalShortcut {
         name: "OpenEmojis"
         appid: "TETHYS_SHELL"
         description: "Opens Emoji Picker"
-        onPressed: function() {
-            console.log("PRESSED")
-            if (!loader_Emojis.active) {
-                loader_Emojis.active = true
-            } else {
-                loader_Emojis.active = false
-            }
-        }
+        onPressed: function() { loader_Emojis.active = !loader_Emojis.active }
     }
 
 

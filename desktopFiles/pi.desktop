@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Pi
+GenericName=Agent Harness
+Comment=There are many agent harnesses, but this one is yours
+TryExec=foot
+Terminal=true
+StartupNotify=true
+Exec= foot --hold -e NODE_OPTIONS=--use-system-ca pi
+Icon=~/.pi/agent/bin/icon.png
+Categories=Utility;Development;
+Keywords=pi;agent;ai;

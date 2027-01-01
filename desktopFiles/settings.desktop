@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Settings
+GenericName=Settings
+Comment=Tethys Settings
+StartupNotify=true
+Exec=bash -c "hyprctl dispatch 'hl.dsp.global(\"TETHYS_SHELL:OpenSettings\")'"
+Icon=/usr/share/icons/Adwaita/symbolic/mail-reply-all-symbolic.svg
+Categories=Utility;
+Keywords=Settings

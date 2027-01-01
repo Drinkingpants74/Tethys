@@ -10,9 +10,15 @@ import qs.Widgets as Widgets
 
 PanelWindow {
     id: root
-    visible: false
+    visible: true
     focusable: true
     color: "transparent" // Rectangle is Base
+
+    // Used to hide Test and Service Apps
+    readonly property var hiddenIDs: [
+        "qv4l2", "qvidcap", "qt5ct", "qt6ct",
+        "uuctl", "footclient", "foot-server"
+    ]
 
     property var display: Hyprland.monitorFor(screen)
 
@@ -35,7 +41,7 @@ PanelWindow {
     SearchField {
         id: searchField
 
-        focus: visible
+        // focus: true
         anchors {
             top: parent.top
             left: parent.left
@@ -87,14 +93,8 @@ PanelWindow {
         clip: true
         model: resultsModel
         currentIndex: 0
-        highlightRangeMode: ListView.StrictlyEnforceRange
-        preferredHighlightBegin: 40
-        preferredHighlightEnd: parent.height - 40
-        highlight: Rectangle {
-            radius: 6
-            color: Theme.colors.accent.darker(1.5)
-            opacity: 0.3
-        }
+        snapMode: ListView.SnapToItem
+        boundsBehavior: Flickable.StopAtBounds
 
         delegate: Item {
             id: app
@@ -184,6 +184,17 @@ PanelWindow {
         }
     }
 
+    Timer {
+        id: focusTimer
+        interval: 50
+        repeat: false
+        onTriggered: {
+            if (root.visible) {
+                searchField.forceActiveFocus()
+            }
+        }
+    }
+
 
     // Search text
     property string searchQuery: ""
@@ -202,10 +213,14 @@ PanelWindow {
         var apps = []
 
         for (let i = 0; i < temp.length; i++) {
+            let entry = temp[i]
+            if (!entry || !entry.id || entry.noDisplay || !entry.name) { continue }
+            if (hiddenIDs.indexOf(entry.id) !== -1) { continue }
+            console.log(entry.name + " | " + entry.id)
             apps.push(temp[i])
         }
 
-        apps.sort()
+        apps.sort((a, b) => (a.name || "").localeCompare(b.name || "", undefined, { sensitivity: "base" }))
 
         // Collect available tags/categories for display
         var tagSet = []
@@ -344,9 +359,9 @@ PanelWindow {
 
     function show() {
         visible = true
-        searchField.forceActiveFocus()
         searchField.text = ""
         filterApps("")
+        focusTimer.restart()
         // Pre-populate tag suggestions in the placeholder
         // if (availableTags.length > 0) {
         //     // Show a few example tags as hints
