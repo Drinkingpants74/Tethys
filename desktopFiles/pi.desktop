@@ -5,9 +5,9 @@ Name=Pi
 GenericName=Agent Harness
 Comment=There are many agent harnesses, but this one is yours
 TryExec=foot
-Terminal=true
+Terminal=false
 StartupNotify=true
-Exec= foot --hold -e NODE_OPTIONS=--use-system-ca pi
+Exec=/usr/share/Tethys/desktopFiles/pi-launcher.sh
 Icon=~/.pi/agent/bin/icon.png
 Categories=Utility;Development;
 Keywords=pi;agent;ai;

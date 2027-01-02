@@ -1,2 +1,3 @@
 module qs.Apps.AppLauncher
 Launcher 1.0 Launcher.qml
+FuzzySearch 1.0 FuzzySearch.js

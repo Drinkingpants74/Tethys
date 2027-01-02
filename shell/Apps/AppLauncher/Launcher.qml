@@ -7,6 +7,7 @@ import Quickshell.Wayland
 import Quickshell.Io
 import qs.Universe
 import qs.Widgets as Widgets
+// import FuzzySearch
 
 PanelWindow {
     id: root
@@ -146,7 +147,7 @@ PanelWindow {
                     Text {
                         id: nameText
                         anchors.left: parent.left
-                        text: app.name
+                        text: app.nameHighlight || app.name
                         color: Theme.colors.text
                         font.pixelSize: 14
                         elide: Text.ElideRight
@@ -256,65 +257,19 @@ PanelWindow {
             return
         }
 
-        // Case-insensitive multi-field search
-        var q = query.toLowerCase()
-        for (let i = 0; i < apps.length; i++) {
-            let entry = apps[i]
-            if (!entry || !entry.id || entry.noDisplay || !entry.name) continue
-
-            let nameLower = entry.name.toLowerCase()
-            let idLower = entry.id.toLowerCase()
-            let genericLower = entry.genericName ? entry.genericName.toLowerCase() : ""
-            let commentLower = entry.comment ? entry.comment.toLowerCase() : ""
-
-            let matches = false
-
-            // Name and id always searchable
-            if (nameLower.includes(q) || idLower.includes(q)) {
-                matches = true
-            }
-
-            // Generic name (e.g., "Web Browser")
-            if (!matches && genericLower.includes(q)) {
-                matches = true
-            }
-
-            // Comment / description
-            if (!matches && commentLower.includes(q)) {
-                matches = true
-            }
-
-            // Categories (e.g., "Audio", "Video", "Graphics")
-            if (!matches && entry.categories) {
-                for (let j = 0; j < entry.categories.length; j++) {
-                    if (entry.categories[j].toLowerCase().includes(q)) {
-                        matches = true
-                        break
-                    }
-                }
-            }
-
-            // Keywords (desktop entry keywords)
-            if (!matches && entry.keywords) {
-                for (let j = 0; j < entry.keywords.length; j++) {
-                    if (entry.keywords[j].toLowerCase().includes(q)) {
-                        matches = true
-                        break
-                    }
-                }
-            }
-
-            if (matches) {
-                resultsModel.append({
-                    "id": entry.id,
-                    "name": entry.name,
-                    "icon": entry.icon || "",
-                    "exec": entry.execString || "",
-                    "subtitle": buildSubtitle(entry),
-                    "categories": entry.categories || [],
-                    "keywords": entry.keywords || []
-                })
-            }
+        // Fuzzy search across multiple fields
+        var results = FuzzySearch.fuzzySearchApps(apps, query)
+        for (let i = 0; i < results.length; i++) {
+            var r = results[i]
+            resultsModel.append({
+                "id": r.entry.id,
+                "name": r.entry.name,
+                "icon": r.entry.icon || "",
+                "exec": r.entry.execString || "",
+                "subtitle": r.subtitle,
+                "categories": r.entry.categories || [],
+                "keywords": r.entry.keywords || []
+            })
         }
     }
 
