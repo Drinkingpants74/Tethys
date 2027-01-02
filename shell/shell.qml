@@ -1,8 +1,6 @@
 import QtQuick
-import QtQml.Models
 import Quickshell
 import Quickshell.Hyprland
-import Quickshell.Wayland
 import Quickshell.Io
 
 import qs.Universe
@@ -31,9 +29,9 @@ ShellRoot {
         onLoaded: Theme.onConfigLoaded(configFile.text())
         onLoadFailed: Theme.onConfigFailed()
         onFileChanged: {
-	    configFile.reload()
-	    Hyprland.dispatch('hl.dsp.exec_raw "/usr/share/Tethys/helpers/updateShell.sh"')
-	}
+            configFile.reload()
+	        Hyprland.dispatch('hl.dsp.exec_raw "/usr/share/Tethys/helpers/updateShell.sh"')
+        }
         // onSaved: configFile.reload()
     }
 
@@ -128,10 +126,11 @@ ShellRoot {
             }
         }
         function onFailed(reason) {
-            if (loader_Pass.item) {
-                loader_Pass.item.hide()
-                loader_Pass.item.set_service("none")
-            }
+            console.log("[AUTH] PAM Failed: ", reason)
+            // if (loader_Pass.item) {
+            //     loader_Pass.item.hide()
+            //     loader_Pass.item.set_service("none")
+            // }
         }
     }
 
@@ -250,7 +249,7 @@ ShellRoot {
         // onPressed: { loader_Login.active = true }
     }
 
-    // Launcher Open
+    // App Launcher
     GlobalShortcut {
         name: "OpenLauncher"
         appid: "TETHYS_SHELL"
@@ -258,7 +257,7 @@ ShellRoot {
         onPressed: function() { loader_AppLauncher.active = !loader_AppLauncher.active }
     }
 
-    // Settings — load on first open, toggle thereafter, unload on close
+    // Settings
     GlobalShortcut {
         name: "OpenSettings"
         appid: "TETHYS_SHELL"
@@ -274,6 +273,7 @@ ShellRoot {
         onPressed: function() { loader_PowerMenu.active = !loader_PowerMenu.active }
     }
 
+    // Keybind Viewer
     GlobalShortcut {
         name: "OpenKeybinds"
         appid: "TETHYS_SHELL"
@@ -281,6 +281,7 @@ ShellRoot {
         onPressed: function() { loader_Keybinds.active = !loader_Keybinds.active }
     }
 
+    // Emoji Picker
     GlobalShortcut {
         name: "OpenEmojis"
         appid: "TETHYS_SHELL"
@@ -302,6 +303,7 @@ ShellRoot {
         return true  // OSD already loaded
     }
 
+    // Brightness Contols
     GlobalShortcut {
         name: "BrightnessUp"
         appid: "TETHYS_SHELL"
@@ -322,6 +324,8 @@ ShellRoot {
         }
     }
 
+
+    // Volume Controls
     GlobalShortcut {
         name: "VolumeUp"
         appid: "TETHYS_SHELL"
@@ -352,6 +356,8 @@ ShellRoot {
         }
     }
 
+
+    // Lid Close
     GlobalShortcut {
         name: "LidClose"
         appid: "TETHYS_SHELL"
@@ -370,6 +376,7 @@ ShellRoot {
         }
     }
 
+    // Hide Panel
     GlobalShortcut {
         name: "HidePanel"
         appid: "TETHYS_SHELL"

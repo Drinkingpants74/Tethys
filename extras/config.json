@@ -45,5 +45,5 @@
     "batteryStyle": "horizontal"
   },
   "wallpaper": "/usr/share/Tethys/extras/BKG.png",
-"screensaver": "/usr/share/Tethys/extras/SS.png"
+  "screensaver": "/usr/share/Tethys/extras/SS.png"
 }
