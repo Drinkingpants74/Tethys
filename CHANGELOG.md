@@ -1,6 +1,10 @@
 # Changelog
+
+## 01/01/26
 * App Launcher - Added support for hiding System Apps (Qt Testing, uuctl, etc.) | Fuzzy Searching (Names & Keywords)
+                  Improved Search Bar Theming
 * Desktop Files - Added Settings Desktop file to launch Settings widget
+* Added Keybinds - File Explorer & Web Browser (Will use User Defaults in Future Versions)
 
 ## 12/31/26
 * Display Settings - Hitting "apply" in Settings now saves to `monitors.conf`

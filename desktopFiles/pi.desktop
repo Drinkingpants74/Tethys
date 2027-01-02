@@ -8,6 +8,6 @@ TryExec=foot
 Terminal=false
 StartupNotify=true
 Exec=/usr/share/Tethys/desktopFiles/pi-launcher.sh
-Icon=~/.pi/agent/bin/icon.png
+Icon=/usr/share/Tethys/desktopFiles/pi-icon.png
 Categories=Utility;Development;
 Keywords=pi;agent;ai;

@@ -7,7 +7,6 @@ import Quickshell.Wayland
 import Quickshell.Io
 import qs.Universe
 import qs.Widgets as Widgets
-// import FuzzySearch
 
 PanelWindow {
     id: root
@@ -51,13 +50,21 @@ PanelWindow {
         }
 
         height: 36
-        placeholderText: "Search applications by name, category, or keyword..."
         font.pixelSize: 14
+        contentItem: TextField {
+            background: Rectangle {
+                color: "transparent"//Theme.colors.base.darker(2)
+                radius: Theme.config.settings.cornerRadius
+            }
+            color: Theme.colors.text
+            placeholderText: "Search applications by name, category, or keyword..."
+            selectionColor: Theme.colors.base
+        }
         background: Rectangle {
             color: Theme.colors.base.darker(2)
             border.width: 1
             border.color: Theme.colors.surface
-            radius: 6
+            radius: Theme.config.settings.cornerRadius
         }
         onTextChanged: root.filterApps(text)
         onAccepted: {
